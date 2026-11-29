@@ -59,16 +59,16 @@ const PRODUCTS = [
   {
     id: "bundle-retirement", cat: "bundles", featured: true, featuredRank: 2,
     name: "Police Retirement Gift Bundle",
-    blurb: "Our three most-gifted pieces in one box, all personalized: the large Shield Challenge Coin Display (12 coins, with a POLICE, SHERIFF or custom nameplate), the Personalized EDC Valet Tray XL with charging phone stand and sunglasses stand, and the Thin Blue Line Coaster Set with a two-line name plate. Bought separately at regular price it's $117.97. Ships together for one flat $7.",
-    specs: ["Shield coin display (12 coins)", "EDC tray XL", "TBL coaster set", "All personalized", "Save $27.98 vs. regular"],
-    price: 89.99, ship: 7,
-    images: ["photos/shield_coins.jpg", "edc-tray-xl_1.jpg", "photos/tbl-coasters-1.jpg", "photos/shield_1.jpg", "edc-tray-xl_2.jpg", "photos/tbl-coasters-2.jpg"],
+    blurb: "Our two most-gifted pieces in one box, both personalized: the large Shield Challenge Coin Display (12 coins, with a POLICE, SHERIFF or custom nameplate) and the Personalized EDC Valet Tray XL with charging phone stand and sunglasses stand. Bought separately at regular price it's $92.98. Ships together for one flat $7.",
+    specs: ["Shield coin display (12 coins)", "EDC tray XL", "Both personalized", "Save $22.99 vs. regular"],
+    price: 69.99, ship: 7,
+    images: ["photos/shield_coins.jpg", "edc-tray-xl_1.jpg", "photos/shield_1.jpg", "edc-tray-xl_2.jpg"],
     options: [
       { label: "Shield nameplate", choices: [ { name: "POLICE" }, { name: "SHERIFF" }, { name: "Custom text" } ] },
       { label: "Tray name text color", choices: [ { name: "Blue (on black plate)" }, { name: "Red (on black plate)" }, { name: "Gray (on black plate)" }, { name: "Black (on gray plate)" } ] }
     ],
     notes: true, notesRequired: true,
-    notesHint: "Tray name (up to 20 characters), coaster plate (2 lines), and shield text if custom"
+    notesHint: "Tray name (up to 20 characters), and shield text if custom"
   },
   {
     id: "bundle-desk", cat: "bundles",
