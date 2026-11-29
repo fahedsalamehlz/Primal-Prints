@@ -17,4 +17,8 @@
     if (el.dataset.price) el.innerHTML = from + m(now) + (f < 1 ? "<s>" + m(was) + "</s><span class=\"tag\">" + Math.round((1 - f) * 100) + "% off</span>" : "");
     else el.textContent = from + m(now);
   });
+  // Meta pixel: product view with the catalog ID, so catalog retargeting ads can match it.
+  const one = document.querySelector("[data-price]");
+  if (one && byId[one.dataset.price] && window.fbq) { const p = byId[one.dataset.price];
+    try { window.fbq("track", "ViewContent", { content_ids: [p.id], content_name: p.name, content_type: "product", currency: "USD", value: range(p).lo }); } catch (e) {} }
 })();
