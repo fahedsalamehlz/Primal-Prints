@@ -22,7 +22,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebSite","@id":"https://primalprints3d.com/#website","name":"Primal Prints","alternateName":["Primal Prints 3D"],"url":"https://primalprints3d.com/"},
-{"@type":"Organization","@id":"https://primalprints3d.com/#org","name":"Primal Prints","url":"https://primalprints3d.com/","logo":"https://primalprints3d.com/photos/logo-512.png","email":"hello@primalprints3d.com"}
+{"@type":"Organization","@id":"https://primalprints3d.com/#org","name":"Primal Prints","url":"https://primalprints3d.com/","logo":"https://primalprints3d.com/photos/logo-512.png","email":"hello@primalprints3d.com","address":{"@type":"PostalAddress","addressLocality":"Tempe","addressRegion":"AZ","addressCountry":"US"},"sameAs":["https://www.facebook.com/profile.php?id=61596591183074","https://www.instagram.com/primalprints3d.az/","https://www.tiktok.com/@primalprints3daz","https://www.etsy.com/shop/PrimalPrints3D","https://www.ebay.com/usr/primalprints3dshop"]}
 ]}
 </script>
 <link rel="stylesheet" href="styles.css?v=13">
@@ -40,6 +40,9 @@
 .review-prod{font-size:12.5px;color:var(--dim);margin-top:auto}
 .review-prod .src{display:inline-block;margin-left:6px;background:#222;border:1px solid var(--line2);border-radius:3px;padding:1px 6px;font-size:11px;color:var(--muted)}
 .reviews-etsy{margin-top:14px}
+.platforms{margin-top:8px;font-size:14px;color:var(--muted)}.platforms a{color:#fff;text-decoration:none;font-weight:600}.platforms .stars{font-size:12px}
+.m-trust{font-size:12.5px;color:var(--dim);margin-top:10px}
+.footer .social a{color:#fff;font-weight:600;margin:0 8px;text-decoration:none}.footer .legal a{color:var(--muted);margin:0 8px}
 .review-form-wrap{margin-top:48px;scroll-margin-top:80px}
 .form select{background:#101010;border:1px solid var(--line2);border-radius:5px;padding:10px 11px;font-size:14.5px;color:var(--text);width:100%}
 .form select:focus{outline:none;border-color:var(--red)}
@@ -83,6 +86,7 @@
       <li><a href="#custom">Custom Orders</a></li>
       <li><a href="#reviews">Reviews</a></li>
       <li><a href="#faq">FAQ</a></li>
+      <li><a href="/about.html">About</a></li>
       <li><a href="#newsletter">Deals</a></li>
     </ul>
     <button class="cart-btn" id="cart-open" type="button" aria-label="Open cart">
@@ -210,6 +214,7 @@
     </article>
   </div>
   <p class="fine reviews-etsy">Every review is from a real, verified order.</p>
+  <p class="platforms">Also shop Primal Prints on <a href="https://www.etsy.com/shop/PrimalPrints3D" target="_blank" rel="noopener">Etsy <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></a> · <a href="https://www.ebay.com/usr/primalprints3dshop" target="_blank" rel="noopener">eBay</a> · <a href="https://www.tiktok.com/@primalprints3daz" target="_blank" rel="noopener">TikTok Shop</a></p>
 
   <div class="custom-wrap review-form-wrap" id="review-form-wrap">
     <div class="custom-copy">
@@ -279,15 +284,16 @@
 
 <footer class="footer">
   <svg class="footer-mark"><use href="#mark"/></svg>
-  <p>Primal Prints · Made to order in Arizona · <a href="mailto:hello@primalprints3d.com">hello@primalprints3d.com</a></p>
+  <p class="social"><a href="https://www.facebook.com/profile.php?id=61596591183074" target="_blank" rel="noopener me">Facebook</a><a href="https://www.instagram.com/primalprints3d.az/" target="_blank" rel="noopener me">Instagram</a><a href="https://www.tiktok.com/@primalprints3daz" target="_blank" rel="noopener me">TikTok</a><a href="https://www.etsy.com/shop/PrimalPrints3D" target="_blank" rel="noopener me">Etsy</a><a href="https://www.ebay.com/usr/primalprints3dshop" target="_blank" rel="noopener me">eBay</a></p>
+  <p>Primal Prints · Made to order in Tempe, Arizona · <a href="mailto:hello@primalprints3d.com">hello@primalprints3d.com</a></p>
+  <p class="legal"><a href="/about.html">About</a><a href="/policies.html">Shipping &amp; Returns</a><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a></p>
   <!-- SEO-LINKS -->
   <nav class="seo-links" aria-label="Gift guides and products" style="max-width:1000px;margin:6px auto 14px;font-size:13px;line-height:1.9">
     <p><b style="color:#fff">Gift guides:</b> <a href="/police-gifts.html" style="color:var(--muted);margin:0 8px">Police Gifts &amp; Thin Blue Line Gifts</a><a href="/police-retirement-gifts.html" style="color:var(--muted);margin:0 8px">Police Retirement Gifts</a><a href="/first-responder-gifts.html" style="color:var(--muted);margin:0 8px">Gifts for Firefighters, EMS &amp; First Responders</a><a href="/gun-safe-organizers.html" style="color:var(--muted);margin:0 8px">Gun Safe Organizers &amp; Ammo Can Organizers</a></p>
     <p><b style="color:#fff">Products:</b> <a href="/magnetic-gun-safe-door-organizer.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Gun Safe Door Organizer — Full Set</a><a href="/magnetic-molle-safe-door-panel.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Magnetic MOLLE Safe Panel — Tile Only</a><a href="/molle-magazine-holders-gun-safe.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Clip-On Holders &amp; Add-Ons</a><a href="/wall-mount-pistol-holder-mag-pouch.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Wall-Mount Pistol Holder with Spare Mag Pouch</a><a href="/556-ammo-can-organizer.html" style="color:var(--dim);margin:0 7px;text-decoration:none">5.56 Ammo Can Organizer System</a><a href="/9mm-ammo-can-organizer.html" style="color:var(--dim);margin:0 7px;text-decoration:none">9mm Ammo Can Organizer — Full Set with T-Key</a><a href="/9mm-ammo-can-trays.html" style="color:var(--dim);margin:0 7px;text-decoration:none">9mm Ammo Can Organizer — Trays, Lids &amp; T-Key</a><a href="/9mm-ammo-box-50-round.html" style="color:var(--dim);margin:0 7px;text-decoration:none">9mm Ammo Box</a><a href="/light-up-thin-blue-line-flag.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Light-Up Thin Blue Line Flag</a><a href="/police-badge-challenge-coin-display.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Shield Challenge Coin Display (Custom Nameplate)</a><a href="/firefighter-halligan-challenge-coin-display.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Halligan Bar Challenge Coin Display</a><a href="/personalized-challenge-coin-display.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Personalized Challenge Coin Display</a><a href="/axon-body-4-charging-dock.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Body Camera Charging Dock — Axon Body 4</a><a href="/narcan-visor-holder.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Narcan / Naloxone Visor Holder</a><a href="/thin-blue-line-light-switch-cover.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Thin Blue Line Light Switch Cover</a><a href="/pistol-business-card-holder.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Tactical Pistol Business Card Holder</a><a href="/light-up-thin-blue-line-christmas-tree.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Light-Up Thin Blue Line Christmas Tree</a><a href="/thin-blue-line-spiral-christmas-tree.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Thin Blue Line Spiral Christmas Tree</a><a href="/personalized-thin-blue-line-mantel-tree.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Personalized Thin Blue Line Mantel Tree</a><a href="/ar-magazine-stocking-holder.html" style="color:var(--dim);margin:0 7px;text-decoration:none">AR Mag Stocking Holder</a><a href="/personalized-police-badge-ornament.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Personalized Police Badge Ornament</a><a href="/mini-ammo-can-gift-card-holder.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Mini Ammo Can Gift Card Holder</a><a href="/personalized-edc-valet-tray.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Personalized EDC Valet Tray with Charging Phone Stand</a><a href="/personalized-edc-valet-tray-xl.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Personalized EDC Valet Tray XL</a><a href="/ipsc-target-coaster-set.html" style="color:var(--dim);margin:0 7px;text-decoration:none">IPSC Target Coaster Set</a><a href="/ammo-can-coaster-set.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Ammo Can Coaster Set</a><a href="/thin-blue-line-coaster-set.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Thin Blue Line Coaster Set</a><a href="/personalized-coaster-holder.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Personalized Coaster Holder</a><a href="/molle-seat-back-panel-kit.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Rigid MOLLE Seat Back Panel Kit (4-Pack)</a><a href="/rigid-molle-grid-tile.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Rigid MOLLE Grid Tile</a><a href="/weekly-syringe-holder-stand.html" style="color:var(--dim);margin:0 7px;text-decoration:none">7-Day Syringe Holder Stand</a><a href="/weekly-syringe-vial-organizer.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Weekly Syringe &amp; Vial Organizer</a><a href="/fridge-door-syringe-vial-organizer.html" style="color:var(--dim);margin:0 7px;text-decoration:none">Fridge Door Syringe &amp; Vial Insert</a></p>
   </nav>
 <!-- /SEO-LINKS -->
-  <p class="footer-news"><a href="/policies.html">Shipping &amp; Returns</a></p>
-  <p class="footer-news"><a href="#newsletter">Join the Primal Prints list</a>: monthly deals and new gear first.</p>
+    <p class="footer-news"><a href="#newsletter">Join the Primal Prints list</a>: monthly deals and new gear first.</p>
   <p class="fine">Decorative and storage products only. Ammunition, magazines and firearms are not sold or included.</p>
   <p class="fine">&copy; 2026 Primal Prints</p>
 </footer>
@@ -318,6 +324,7 @@
           <label class="qty"><span class="sr-only">Quantity</span><input id="m-qty" type="number" min="1" max="20" value="1"></label>
           <button class="btn" type="submit">Add to cart</button>
         </div>
+        <p class="m-trust">&#128274; Secure PayPal checkout (PayPal, Venmo or card) · 30-day returns · Made to order in Arizona</p>
       </form>
     </div>
   </div>
