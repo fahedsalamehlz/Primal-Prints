@@ -5,19 +5,19 @@
    If an item is in two live groups, the bigger discount wins.
    ===================================================================== */
 const SALE_GROUPS = [
-  { percent: 25, start: "2026-11-25", end: "2026-12-08", ids: [                                     // Etsy BIGITEMS25B
+  { percent: 25, start: "2026-11-25", end: "2026-12-24", ids: [                                     // Etsy BIGITEMS25B
       "edc-valet-tray-xl", "edc-valet-tray", "halligan-coin", "shield-coin", "tbl-flag",
       "tbl-tree-light", "tbl-tree-name", "safe-set", "mag-stocking", "seat-kit"] },
-  { percent: 10, start: "2026-11-27", end: "2026-12-08", ids: ["9mm-can-set"] },                    // Website $10 off ($99.99 -> $89.99)
+  { percent: 10, start: "2026-11-27", end: "2026-12-24", ids: ["9mm-can-set"] },                    // Website $10 off ($99.99 -> $89.99)
   { percent: 20, start: "2026-11-19", end: "2026-11-27", ids: ["safe-set"] },                       // Etsy SAFESET20BF
   { percent: 15, start: "2026-11-18", end: "2026-12-02", ids: ["halligan-coin"] },                  // Etsy HALLIGAN15
-  { percent: 15, start: "2026-11-12", end: "2026-12-08", ids: [                                     // Etsy HOLIDAY15B
+  { percent: 15, start: "2026-11-12", end: "2026-12-24", ids: [                                     // Etsy HOLIDAY15B
       "tbl-coasters", "card-holder", "seat-tile", "name-coasters", "ammo-coasters", "ipsc-coasters",
       "ammo-can", "badge-ornament", "bodycam-dock", "tbl-tree-name", "tbl-tree", "coin-rack",
       "tbl-tree-light", "narcan-visor", "syringe-organizer", "syringe-stand", "seat-kit"] }
 ];
 const SALE_BANNER = {
-  label: "BLACK FRIDAY SALE IS ON",
+  label: (new Date(Date.now() - 7 * 3600e3).toISOString().slice(0, 10) <= "2026-11-30") ? "BLACK FRIDAY SALE IS ON" : "HOLIDAY SALE IS ON",   // switches Dec 1 (Arizona time)
   sub: (top) => "Up to " + top + "% off select gear. Marked prices are already discounted, no code needed."
 };
 
