@@ -64,11 +64,12 @@ const PRODUCTS = [
     price: 69.99, ship: 7,
     images: ["photos/shield_coins.jpg", "edc-tray-xl_1.jpg", "photos/shield_1.jpg", "edc-tray-xl_2.jpg"],
     options: [
-      { label: "Shield nameplate", choices: [ { name: "POLICE" }, { name: "SHERIFF" }, { name: "Custom text" } ] },
       { label: "Tray name text color", choices: [ { name: "Blue (on black plate)" }, { name: "Red (on black plate)" }, { name: "Gray (on black plate)" }, { name: "Black (on gray plate)" } ] }
     ],
-    notes: true, notesRequired: true,
-    notesHint: "Tray name (up to 20 characters), and shield text if custom"
+    texts: [
+      { label: "Shield nameplate text", short: "Shield", hint: "e.g. POLICE, SHERIFF or your agency", max: 20 },
+      { label: "Name on EDC tray", short: "Tray name", hint: "e.g. J. SMITH #1234 (up to 20)", max: 20 }
+    ]
   },
   {
     id: "bundle-desk", cat: "bundles",

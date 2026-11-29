@@ -141,7 +141,8 @@ function openProduct(id) {
     `<button type="button" data-photo="${i}" aria-current="${i === 0}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("") : "";
   $("#m-options").innerHTML = (p.options || []).map((o, i) => `<label><span>${esc(o.label)} <em class="req">*</em></span>
       <select data-opt="${i}" required><option value="" selected disabled>Select ${esc(o.label.toLowerCase())}…</option>${o.choices.map((c, k) => `<option value="${k}">${esc(c.name)}${"price" in c ? " — " + money(c.price) : ""}${"add" in c ? " (+" + money(c.add) + ")" : ""}</option>`).join("")}</select>
-    </label>`).join("");
+    </label>`).join("") + (p.texts || []).map((t, i) => `<label><span>${esc(t.label)} <em class="req">*</em></span>
+      <input type="text" data-text="${i}" maxlength="${t.max || 20}" placeholder="${esc(t.hint || "")}" required></label>`).join("");
   $("#m-notes-wrap").hidden = !p.notes;
   $("#m-notes").value = "";
   $("#m-notes").placeholder = p.notesHint || "";
@@ -186,6 +187,10 @@ function missingFields() {
     const bad = s.value === ""; s.classList.toggle("invalid", bad);
     if (bad) missing.push(current.options[i].label);
   });
+  document.querySelectorAll("#m-options input[data-text]").forEach((el) => {
+    const bad = !clean(el.value, 40); el.classList.toggle("invalid", bad);
+    if (bad) missing.push(current.texts[+el.dataset.text].label);
+  });
   const needNotes = notesRequired(current, picksNow()) && !clean($("#m-notes").value, 100);
   $("#m-notes").classList.toggle("invalid", needNotes);
   if (needNotes) missing.push((current.notesHint || "personalization").replace(/\.$/, ""));
@@ -227,7 +232,8 @@ function addToCart() {
   }
   $("#m-error").hidden = true;
   const picks = picksNow();
-  const notes = clean($("#m-notes").value, 100);
+  const texts = [...document.querySelectorAll("#m-options input[data-text]")].map((el) => (current.texts[+el.dataset.text].short || current.texts[+el.dataset.text].label) + ": " + clean(el.value, 40));
+  const notes = clean(texts.concat(current.notes ? [$("#m-notes").value] : []).filter(Boolean).join(" | "), 100);
   if (current.sold) { toast("Sorry, that one has sold."); return; }
   const cap = maxQty(current);
   const qty = Math.min(cap, Math.max(1, parseInt($("#m-qty").value, 10) || 1));
@@ -478,6 +484,7 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!$("#modal").hidden) hide("#modal"); else if (!$("#cart").hidden) hide("#cart"); } });
 $("#m-options").addEventListener("change", (e) => { e.target.classList.remove("invalid"); updateModalPrice(); });
 $("#m-notes").addEventListener("input", (e) => e.target.classList.remove("invalid"));
+$("#m-options").addEventListener("input", (e) => { if (e.target.dataset.text) e.target.classList.remove("invalid"); });
 $("#m-form").addEventListener("submit", (e) => { e.preventDefault(); addToCart(); });
 $("#cart-open").addEventListener("click", openCart);
 $("#email-order").addEventListener("click", emailOrder);
