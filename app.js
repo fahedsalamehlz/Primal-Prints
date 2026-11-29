@@ -311,7 +311,7 @@ function setupCheckout() {
         armanetPurchase(details && details.id, t0, aItems);
         cart = []; saveCart(); hide("#cart");
         toast("Order placed — thank you!");
-        setTimeout(() => alert("Thank you! Your order is confirmed. You'll get a PayPal receipt by email, and we'll email you when it ships."), 300);
+        setTimeout(() => { alert("Thank you! Your order is confirmed. You'll get a PayPal receipt by email, and we'll email you when it ships."); gcrOptIn(details); }, 300);
       });
       },
       onError: () => toast("Payment didn't go through. Please try again.")
@@ -324,6 +324,26 @@ function setupCheckout() {
   s.onload = () => { paypalLoaded = true; render(); };
   s.onerror = () => { $("#checkout-fallback").hidden = false; };
   document.head.appendChild(s);
+}
+
+/* ---------- Google Customer Reviews survey opt-in (shown after a completed order) ---------- */
+function gcrOptIn(d) {
+  try {
+    const pu = (d && d.purchase_units && d.purchase_units[0]) || {};
+    const email = d && d.payer && d.payer.email_address;
+    if (!email || !d.id) return;
+    const country = (pu.shipping && pu.shipping.address && pu.shipping.address.country_code) || "US";
+    const eta = new Date(Date.now() + 10 * 864e5).toISOString().slice(0, 10);
+    window.renderOptIn = function () {
+      window.gapi.load("surveyoptin", function () {
+        window.gapi.surveyoptin.render({ merchant_id: 5920287460, order_id: String(d.id), email: email,
+          delivery_country: country, estimated_delivery_date: eta });
+      });
+    };
+    const s = document.createElement("script");
+    s.src = "https://apis.google.com/js/platform.js?onload=renderOptIn"; s.async = true; s.defer = true;
+    document.head.appendChild(s);
+  } catch (e) { /* never block the thank-you */ }
 }
 
 /* ---------- order notification email (to SETTINGS.ORDER_EMAIL via FormSubmit) ---------- */
