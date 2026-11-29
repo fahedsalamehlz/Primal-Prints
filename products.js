@@ -34,6 +34,7 @@ const img = (h) => ETSY + h.split("/")[0] + "/" + h.split("/")[1].split("_")[0] 
                    "/il_794xN." + h.split("/")[1] + ".jpg";
 
 const CATEGORIES = [
+  { id: "bundles",   name: "Gift Bundles" },
   { id: "safe",      name: "Gun Safe Organizer" },
   { id: "seconds",   name: "OH SHOOT Bin" },
   { id: "range",     name: "Range & Ammo" },
@@ -54,6 +55,35 @@ function SET_HOLDERS() {
 }
 
 const PRODUCTS = [
+  /* ---------------- GIFT BUNDLES (fixed price, never in a sale group, so no stacking) ---------------- */
+  {
+    id: "bundle-retirement", cat: "bundles", featured: true, featuredRank: 2,
+    name: "Police Retirement Gift Bundle",
+    blurb: "Our three most-gifted pieces in one box, all personalized: the large Shield Challenge Coin Display (12 coins, with a POLICE, SHERIFF or custom nameplate), the Personalized EDC Valet Tray XL with charging phone stand and sunglasses stand, and the Thin Blue Line Coaster Set with a two-line name plate. Bought separately at regular price it's $117.97. Ships together for one flat $7.",
+    specs: ["Shield coin display (12 coins)", "EDC tray XL", "TBL coaster set", "All personalized", "Save $27.98 vs. regular"],
+    price: 89.99, ship: 7,
+    images: ["photos/shield_coins.jpg", "edc-tray-xl_1.jpg", "photos/tbl-coasters-1.jpg", "photos/shield_1.jpg", "edc-tray-xl_2.jpg", "photos/tbl-coasters-2.jpg"],
+    options: [
+      { label: "Shield nameplate", choices: [ { name: "POLICE" }, { name: "SHERIFF" }, { name: "Custom text" } ] },
+      { label: "Tray name text color", choices: [ { name: "Blue (on black plate)" }, { name: "Red (on black plate)" }, { name: "Gray (on black plate)" }, { name: "Black (on gray plate)" } ] }
+    ],
+    notes: true, notesRequired: true,
+    notesHint: "Tray name (up to 20 characters), coaster plate (2 lines), and shield text if custom"
+  },
+  {
+    id: "bundle-desk", cat: "bundles",
+    name: "Thin Blue Line Desk Gift Set",
+    blurb: "A personalized desk setup for an officer, deputy or police family: the Personalized EDC Valet Tray with charging phone stand, the Thin Blue Line Coaster Set with a two-line name plate, and the 7-coin Personalized Challenge Coin Display. Bought separately at regular price it's $76.97. Ships together for one flat $7.",
+    specs: ["EDC valet tray", "TBL coaster set", "7-coin display", "All personalized", "Save $16.98 vs. regular"],
+    price: 59.99, ship: 7,
+    images: ["edc-tray_1.jpg", "photos/tbl-coasters-1.jpg", "https://i.etsystatic.com/67938469/r/il/f5f127/8818935265/il_794xN.8818935265_c9ih.jpg", "edc-tray_2.jpg", "photos/tbl-coasters-3.jpg"],
+    options: [
+      { label: "Tray name text color", choices: [ { name: "Blue (on black plate)" }, { name: "Red (on black plate)" }, { name: "Gray (on black plate)" }, { name: "Black (on gray plate)" } ] }
+    ],
+    notes: true, notesRequired: true,
+    notesHint: "Tray name (up to 20 characters), coaster plate (2 lines), and coin display name"
+  },
+
   /* ---------------- GUN SAFE ORGANIZER ---------------- */
   {
     id: "safe-set", cat: "safe", featured: true,
