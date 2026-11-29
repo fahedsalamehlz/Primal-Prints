@@ -468,7 +468,7 @@ renderFeatured(); renderTabs(); renderGrid(); renderSeconds(); renderBench(); re
 
 /* ---------- direct product links (e.g. primalprints3d.com/#shield-coin) ---------- */
 function openFromHash() {
-  const id = decodeURIComponent(location.hash.slice(1));
+  const id = decodeURIComponent(location.hash.slice(1)) || new URLSearchParams(location.search).get("item") || "";
   if (!byId[id]) return;
   const card = document.querySelector('#grid [data-open="' + id + '"]');
   if (card) card.scrollIntoView({ block: "center" });
