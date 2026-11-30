@@ -60,8 +60,8 @@ const PRODUCTS = [
     id: "bundle-retirement", cat: "bundles", featured: true, featuredRank: 2,
     name: "Police Retirement Gift Bundle",
     blurb: "Our two most-gifted pieces in one box, both personalized: the large Shield Challenge Coin Display (12 coins, with a POLICE, SHERIFF or custom nameplate) and the Personalized EDC Valet Tray XL with charging phone stand and sunglasses stand. Bought separately at regular price it's $92.98. Ships together for one flat $7.",
-    specs: ["Shield coin display (12 coins)", "EDC tray XL", "Both personalized", "Save $22.99 vs. regular"],
-    price: 69.99, ship: 7,
+    specs: ["Shield coin display (12 coins)", "EDC tray XL", "Both personalized", "Save $17.99 vs. regular"],
+    price: 74.99, ship: 7,
     images: ["photos/shield_coins.jpg", "edc-tray-xl_1.jpg", "photos/shield_1.jpg", "edc-tray-xl_2.jpg"],
     options: [
       { label: "Tray name text color", choices: [ { name: "Blue (on black plate)" }, { name: "Red (on black plate)" }, { name: "Gray (on black plate)" }, { name: "Black (on gray plate)" } ] }
