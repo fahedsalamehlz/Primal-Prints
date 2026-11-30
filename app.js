@@ -172,7 +172,9 @@ function notesRequired(p, picks) {
 }
 function updateNotesLabel() {
   const req = notesRequired(current, picksNow());
-  $("#m-notes-label").innerHTML = (current.notesHint ? "Personalization / notes" : "Notes") + (req ? ' <em class="req">* required</em>' : " (optional)");
+  /* products with notesOnlyIfNeeded show the text box only when a chosen option needs it (e.g. Custom text) */
+  if (current.notesOnlyIfNeeded) { $("#m-notes-wrap").hidden = !req; if (!req) $("#m-notes").value = ""; }
+  $("#m-notes-label").innerHTML = esc(current.notesLabel || (current.notesHint ? "Personalization / notes" : "Notes")) + (req ? ' <em class="req">* required</em>' : " (optional)");
 }
 function updateModalPrice() {
   const picks = picksNow();

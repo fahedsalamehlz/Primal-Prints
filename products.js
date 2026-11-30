@@ -239,7 +239,7 @@ const PRODUCTS = [
     options: [
       { label: "Nameplate", choices: [ { name: "FIRE" }, { name: "Custom text", add: 5, requiresNotes: true } ] }
     ],
-    notes: true, notesHint: "Custom nameplate text, up to 14 letters (e.g. ENGINE 7, LADDER 12, STATION 3)"
+    notes: true, notesOnlyIfNeeded: true, notesLabel: "Custom nameplate text", notesHint: "Up to 14 letters (e.g. ENGINE 7, LADDER 12, STATION 3)"
   },
   {
     id: "coin-rack", cat: "duty",
@@ -526,4 +526,10 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
   const t = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Phoenix" }).format(new Date());
   const p = PRODUCTS.find((x) => x.id === "halligan-coin");
   if (p && t >= "2026-11-21" && t <= "2026-12-02") p.price = 33.99;
+})();
+
+/* TEMP: $1 test order for the owner (Nov 30, 2026). Remove right after the test order. */
+(function () {
+  const p = PRODUCTS.find((x) => x.id === "gift-card-can");
+  if (p) { p.price = 1; p.options[0].choices[0].price = 1; }
 })();
