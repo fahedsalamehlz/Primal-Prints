@@ -59,8 +59,8 @@ const PRODUCTS = [
   {
     id: "bundle-retirement", cat: "bundles", featured: true, featuredRank: 2,
     name: "Police Retirement Gift Bundle",
-    blurb: "Our two most-gifted pieces in one box, both personalized: the large Shield Challenge Coin Display (12 coins, with a POLICE, SHERIFF or custom nameplate) and the Personalized EDC Valet Tray XL with charging phone stand and sunglasses stand. Bought separately at regular price it's $92.98. Ships together for one flat $7.",
-    specs: ["Shield coin display (12 coins)", "EDC tray XL", "Both personalized", "Save $17.99 vs. regular"],
+    blurb: "Our two most-gifted pieces in one box, both personalized: the large Shield Challenge Coin Display (12 coins, with a POLICE, SHERIFF or custom nameplate) and the Personalized EDC Valet Tray XL with charging phone stand and sunglasses stand. Ships together for one flat $7.",
+    specs: ["Shield coin display (12 coins)", "EDC tray XL", "Both personalized"],
     price: 74.99, ship: 7,
     images: ["photos/shield_coins.jpg", "edc-tray-xl_1.jpg", "photos/shield_1.jpg", "edc-tray-xl_2.jpg"],
     options: [
@@ -74,8 +74,8 @@ const PRODUCTS = [
   {
     id: "bundle-desk", cat: "bundles",
     name: "Thin Blue Line Desk Gift Set",
-    blurb: "A personalized desk setup for an officer, deputy or police family: the Personalized EDC Valet Tray with charging phone stand, the Thin Blue Line Coaster Set with a two-line name plate, and the 7-coin Personalized Challenge Coin Display. Bought separately at regular price it's $76.97. Ships together for one flat $7.",
-    specs: ["EDC valet tray", "TBL coaster set", "7-coin display", "All personalized", "Save $16.98 vs. regular"],
+    blurb: "A personalized desk setup for an officer, deputy or police family: the Personalized EDC Valet Tray with charging phone stand, the Thin Blue Line Coaster Set with a two-line name plate, and the 7-coin Personalized Challenge Coin Display. Ships together for one flat $7.",
+    specs: ["EDC valet tray", "TBL coaster set", "7-coin display", "All personalized"],
     price: 59.99, ship: 7,
     images: ["edc-tray_1.jpg", "photos/tbl-coasters-1.jpg", "https://i.etsystatic.com/67938469/r/il/f5f127/8818935265/il_794xN.8818935265_c9ih.jpg", "edc-tray_2.jpg", "photos/tbl-coasters-3.jpg"],
     options: [
@@ -366,7 +366,7 @@ const PRODUCTS = [
     name: "Personalized EDC Valet Tray with Charging Phone Stand",
     blurb: "Keeps your phone, wallet, keys, watch, knife and flashlight in one place on the nightstand or desk, and charges your phone while it sits. Your cable runs under the tray and comes up through the floor of the stand, so the phone sits right on its plug. Fits large phones in most cases, including rugged cases. Wide flashlight / knife channel, big wallet and watch pockets that run back past the stand, and a small pocket for pens or change. Snap-in Thin Blue Line flag and custom name plate, no glue. Charging cable not included.",
     specs: ["Charging phone stand", "Snap-in TBL flag + name plate", "8.5 x 6.7 x 2.9 in", "PETG"],
-    price: 34.99, ship: 6,
+    price: 34.99, ship: 7,
     images: ["edc-tray_1.jpg", "edc-tray_2.jpg", "edc-tray_3.jpg"],
     options: [
       { label: "Name text color", choices: [ { name: "Blue (on black plate)" }, { name: "Red (on black plate)" }, { name: "Gray (on black plate)" }, { name: "Black (on gray plate)" } ] }
@@ -379,7 +379,7 @@ const PRODUCTS = [
     name: "Personalized EDC Valet Tray XL with Charging Phone Stand + Sunglasses Stand",
     blurb: "Everything the original tray does, plus a built-in sunglasses stand. Your phone charges in the stand: the cable runs under the tray and comes up through the floor, so the phone sits right on its plug, and it fits large phones in most cases, including rugged cases. The nose-shaped glasses post in the back corner holds folded sunglasses by the bridge, with the folded arms resting on its back slope so they don't tip, and it fits Ray-Ban and Oakley style frames. Wider flashlight / knife channel, big wallet and watch pockets, and a pocket for pens or change. Snap-in Thin Blue Line flag and custom name plate, no glue. Charging cable not included.",
     specs: ["Charging phone stand", "Sunglasses stand", "Snap-in TBL flag + name plate", "9.9 x 6.7 x 3.5 in", "PETG"],
-    price: 44.99, ship: 6,
+    price: 44.99, ship: 7,
     images: ["edc-tray-xl_1.jpg", "edc-tray-xl_2.jpg", "edc-tray-xl_3.jpg"],
     options: [
       { label: "Name text color", choices: [ { name: "Blue (on black plate)" }, { name: "Red (on black plate)" }, { name: "Gray (on black plate)" }, { name: "Black (on gray plate)" } ] }
