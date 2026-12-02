@@ -255,7 +255,7 @@ const PRODUCTS = [
     name: "Body Camera Charging Dock — Axon Body 4",
     blurb: "Drop the camera in and it seats straight onto the charger — no fumbling with cables at the end of a shift. Uses the USB-C cable you already have.",
     specs: ["Axon Body 4", "USB-C cable not included"],
-    price: 20.99, ship: 7,
+    price: 24.99, ship: 7,
     images: ["103617/8717523664_gvap", "105c3c/8717523662_ab0l", "3c7c73/8765351331_a1s1", "b1be2b/8765351333_sfvh"].map(img)
   },
   {
