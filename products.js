@@ -148,6 +148,20 @@ const PRODUCTS = [
 
   /* ---------------- RANGE & AMMO ---------------- */
   {
+    id: "cr2032-keychain", cat: "range",
+    name: "CR2032 Battery Keychain with Carabiner",
+    blurb: "Your red dot dies at the range, or your key fob quits in a parking lot, and the only spare CR2032 is buried in a range bag or sealed in a hard plastic blister pack. This keychain keeps 2 spare CR2032 batteries on your keys or bag, out of the package and ready to go. Press a battery in and it clicks into place; push your thumb through the hole in the back and it pops right out. Built-in spring fingers lock each battery in on its own. We threw it on the ground and the batteries didn't budge. Carabiner included. A great gift for shooters, police officers, military, first responders, hunters, moms and dads. Safety notice: Coin batteries can cause serious internal injury if swallowed. Keep batteries and this product away from children and pets. If you think a battery has been swallowed, get medical help immediately. This holder is for storing and carrying spare batteries only; it does not power or charge anything. Check it regularly and stop using it if it is cracked or damaged. Primal Prints is not responsible for lost or damaged batteries, or for injury or damage caused by misuse of this product.",
+    specs: ["Holds 2 CR2032", "Carabiner included", "Batteries not included", "2.6 x 1.1 x 0.22 in", "ASA"],
+    price: 9.99, ship: 7,
+    images: ["photos/cr2032-keychain-1.jpg", "photos/cr2032-keychain-2.jpg", "photos/cr2032-keychain-3.jpg", "photos/cr2032-keychain-4.jpg", "photos/cr2032-keychain-5.jpg", "photos/cr2032-keychain-6.jpg"],
+    options: [
+      { label: "Pack", choices: [
+        { name: "Single", price: 9.99 },
+        { name: "2-Pack", price: 17.99 },
+        { name: "3-Pack", price: 24.99 } ] }
+    ]
+  },
+  {
     id: "ammo-can", cat: "range", featured: true,
     name: "5.56 Ammo Can Organizer System",
     blurb: "Snap trays and vertical inserts that stack and mix inside a steel 50 cal M2A1 can — up to 732 rounds. Each round clicks into place, so a tipped tray doesn't spill.",
