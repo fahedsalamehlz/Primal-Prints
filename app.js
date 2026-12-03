@@ -283,6 +283,12 @@ function orderSummary() {
 
 let paypalLoaded = false, paypalRendered = false;
 function setupCheckout() {
+  const ph = document.getElementById("c-phone");
+  if (ph && !ph.dataset.wired) {
+    ph.dataset.wired = "1";
+    try { ph.value = localStorage.getItem("pp_phone") || ""; } catch (e) {}
+    ph.addEventListener("change", () => { try { localStorage.setItem("pp_phone", custPhone()); } catch (e) {} });
+  }
   if (!SETTINGS.PAYPAL_CLIENT_ID) { $("#checkout-fallback").hidden = false; return; }
   if (paypalRendered || !cart.length) return;
   const render = () => {
@@ -373,6 +379,7 @@ function notifyOrder(summary, total, d, data) {
         "Order": summary,
         "Customer": buyer,
         "Customer email": payer.email_address || "",
+        "Customer phone": custPhone() || (payer.phone && payer.phone.phone_number && payer.phone.phone_number.national_number) || "Not given",
         "Ship to": shipTo || "See PayPal transaction",
         "PayPal transaction ID": cap.id || "",
         "PayPal order ID": (d && d.id) || (data && data.orderID) || "",
@@ -382,8 +389,13 @@ function notifyOrder(summary, total, d, data) {
   } catch (e) { /* the sale already went through; never block the thank-you */ }
 }
 
+function custPhone() {
+  const el = document.getElementById("c-phone");
+  return el ? el.value.replace(/[^\d+()\- .]/g, "").trim().slice(0, 20) : "";
+}
+
 function emailOrder() {
-  const body = "Hi, I'd like to order:\n\n" + orderSummary() + "\n\nMy name:\nShip to address:\n";
+  const body = "Hi, I'd like to order:\n\n" + orderSummary() + "\n\nMy name:\nShip to address:\nPhone: " + custPhone() + "\n";
   location.href = "mailto:" + SETTINGS.ORDER_EMAIL + "?subject=" + encodeURIComponent("Order request — " + SETTINGS.BRAND) + "&body=" + encodeURIComponent(body);
 }
 

@@ -340,6 +340,9 @@
       <div class="sum"><span>Subtotal</span><span id="c-sub"></span></div>
       <div class="sum"><span>Shipping</span><span id="c-ship"></span></div>
       <div class="sum total"><span>Total</span><span id="c-total"></span></div>
+      <label class="c-phone" style="display:grid;gap:4px;font-size:13.5px;margin-top:6px">Phone number <span class="fine" style="display:inline">(optional, only used if we have a question about your order)</span>
+        <input id="c-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(480) 555-0123" style="background:#101010;border:1px solid var(--line2);border-radius:5px;padding:10px 11px;font-size:15px;color:var(--text);width:100%">
+      </label>
       <div id="paypal-buttons"></div>
       <div id="checkout-fallback" hidden>
         <button class="btn wide" type="button" id="email-order">Email this order</button>
@@ -356,7 +359,7 @@
 <script src="sale.js?v=9"></script>
 <script src="holiday.js?v=1"></script>
 <script src="uet.js?v=1"></script>
-<script src="app.js?v=25"></script>
+<script src="app.js?v=26"></script>
 <script src="omnisend.js?v=2"></script>
 </body>
 </html>
