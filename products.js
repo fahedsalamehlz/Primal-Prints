@@ -162,6 +162,14 @@ const PRODUCTS = [
     ]
   },
   {
+    id: "target-stand-brackets", cat: "range",
+    name: "Target Stand Brackets for 2x4 & 1x2 Furring Strip (Pair)",
+    blurb: "Build your own target stand from cheap hardware-store lumber. These brackets slide onto a 2x4 base and hold a 1x2 furring strip upright. Add cardboard and a target and you're ready for the range. Made from ASA, not PLA: ASA is a tough outdoor plastic that's UV resistant and stays rigid up to about 200°F, so it won't warp in the Arizona sun or a hot truck. Small ridges inside the bracket grip the 2x4 tight, so it holds without screws. What you get: 2 brackets (enough for one stand). What you need (not included): one 18\" piece of 2x4 for each bracket, two 1x2 furring strips, cardboard and targets, and optional #8 x 1-1/4\" washer head or pan head wood screws (pocket-hole screws work great). Use the right screws: do NOT use flat head (cone-shaped) screws. The cone acts like a wedge and can split the plastic. The screw holes have a flat seat made for washer head or pan head screws. Please read before using screws: these brackets are plastic, and like any plastic part they WILL crack if the screws are overtightened. Push the bracket all the way onto the board first, drill a pilot hole, set your drill's clutch low or finish the last turn by hand, and tighten until snug, then stop. Fits standard 2x4 (1.5\" thick) and 1x2 furring strips (0.75\" x 1.5\").",
+    specs: ["Pair (2 brackets)", "Fits 2x4 + 1x2 furring strip", "Wood & screws not included", "2.8 x 2.3 x 3.9 in each", "ASA"],
+    price: 19.99, ship: 7,
+    images: ["photos/target-stand-bracket-1.jpg", "photos/target-stand-bracket-2.jpg", "photos/target-stand-bracket-3.jpg", "photos/target-stand-bracket-4.jpg"]
+  },
+  {
     id: "ammo-can", cat: "range", featured: true,
     name: "5.56 Ammo Can Organizer System",
     blurb: "Snap trays and vertical inserts that stack and mix inside a steel 50 cal M2A1 can — up to 732 rounds. Each round clicks into place, so a tipped tray doesn't spill.",
