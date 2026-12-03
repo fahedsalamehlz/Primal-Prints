@@ -252,9 +252,9 @@ const PRODUCTS = [
   },
   {
     id: "bodycam-dock", cat: "duty",
-    name: "Body Camera Charging Dock — Axon Body 4",
-    blurb: "Drop the camera in and it seats straight onto the charger — no fumbling with cables at the end of a shift. Uses the USB-C cable you already have.",
-    specs: ["Axon Body 4", "USB-C cable not included"],
+    name: "Body Camera Dock — Axon Body 4 (Uses Your USB-C Cable)",
+    blurb: "A desk stand only, with no charger or electronics inside. Push the USB-C cable you already use up through the base, drop the camera in, and it charges. Cable not included.",
+    specs: ["Axon Body 4", "Stand only, no charger inside", "USB-C cable not included"],
     price: 24.99, ship: 7,
     images: ["103617/8717523664_gvap", "105c3c/8717523662_ab0l", "3c7c73/8765351331_a1s1", "b1be2b/8765351333_sfvh"].map(img).concat(["photos/bodycam-dock-green_1.jpg", "photos/bodycam-dock-green_2.jpg"]),
     options: [ { label: "Color", choices: [ { name: "Matte Black" }, { name: "OD Green" } ] } ]
