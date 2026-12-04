@@ -147,8 +147,9 @@ function openProduct(id) {
   $("#m-notes").value = "";
   $("#m-notes").placeholder = p.notesHint || "";
   $("#m-error").hidden = true;
-  updateNotesLabel();
+  extraVals = {};
   $("#m-qty").value = 1;
+  updateNotesLabel();
   $("#m-qty").max = maxQty(p) || 1;
   $("#m-qty").closest("label").hidden = maxQty(p) === 1;
   $("#m-flaw").hidden = !p.second;
@@ -174,7 +175,47 @@ function updateNotesLabel() {
   const req = notesRequired(current, picksNow());
   /* products with notesOnlyIfNeeded show the text box only when a chosen option needs it (e.g. Custom text) */
   if (current.notesOnlyIfNeeded) { $("#m-notes-wrap").hidden = !req; if (!req) $("#m-notes").value = ""; }
-  $("#m-notes-label").innerHTML = esc(current.notesLabel || (current.notesHint ? "Personalization / notes" : "Notes")) + (req ? ' <em class="req">* required</em>' : " (optional)");
+  const n = itemCount();
+  $("#m-notes-label").innerHTML = (n > 1 ? "Item 1 &ndash; " : "") + esc(current.notesLabel || (current.notesHint ? "Personalization / notes" : "Notes")) + (req ? ' <em class="req">* required</em>' : " (optional)");
+  renderExtras();
+}
+
+/* ---------- one personalization box per item when buying more than one ---------- */
+let extraVals = {};               /* typed values kept while the quantity changes: "k:n" notes, "k:t:i" texts */
+const notesShown = () => !!(current && current.notes) && !$("#m-notes-wrap").hidden;
+const isPersonalized = () => !!current && (notesShown() || (current.texts || []).length > 0);
+function itemCount() {
+  if (!isPersonalized()) return 1;
+  return Math.min(maxQty(current) || 1, Math.max(1, parseInt($("#m-qty").value, 10) || 1));
+}
+function saveExtras() {
+  document.querySelectorAll("#m-more [data-xkey]").forEach(el => { extraVals[el.dataset.xkey] = el.value; });
+}
+function renderExtras() {
+  saveExtras();
+  const box = $("#m-more"), n = itemCount();
+  /* item 1 uses the regular boxes; label the custom text fields too */
+  document.querySelectorAll("#m-options input[data-text]").forEach(el => {
+    const sp = el.closest("label").querySelector("span"), t = current.texts[+el.dataset.text];
+    sp.innerHTML = (n > 1 ? "Item 1 &ndash; " : "") + esc(t.label) + ' <em class="req">*</em>';
+  });
+  if (n < 2) { box.innerHTML = ""; return; }
+  const req = notesRequired(current, picksNow()), noteLbl = current.notesLabel || (current.notesHint ? "Personalization / notes" : "Notes");
+  let html = "";
+  for (let k = 2; k <= n; k++) {
+    html += (current.texts || []).map((t, i) => `<label><span>Item ${k} &ndash; ${esc(t.label)} <em class="req">*</em></span>
+      <input type="text" data-xkey="${k}:t:${i}" maxlength="${t.max || 20}" placeholder="${esc(t.hint || "")}" value="${esc(extraVals[k + ":t:" + i] || "")}"></label>`).join("");
+    if (notesShown()) html += `<label><span>Item ${k} &ndash; ${esc(noteLbl)} ${req ? '<em class="req">* required</em>' : "(optional)"}</span>
+      <textarea data-xkey="${k}:n" maxlength="100" rows="2" placeholder="${esc(current.notesHint || "")}">${esc(extraVals[k + ":n"] || "")}</textarea></label>`;
+  }
+  box.innerHTML = html;
+}
+/* the personalization text for item k (1 = the regular boxes) */
+function itemNotes(k) {
+  const get = (sel) => { const el = document.querySelector(sel); return el ? el.value : ""; };
+  const texts = (current.texts || []).map((t, i) => (t.short || t.label) + ": " + clean(k === 1 ? get(`#m-options input[data-text="${i}"]`) : get(`#m-more [data-xkey="${k}:t:${i}"]`), 40));
+  const note = current.notes ? (k === 1 ? $("#m-notes").value : get(`#m-more [data-xkey="${k}:n"]`)) : "";
+  return clean(texts.concat(note ? [note] : []).filter(Boolean).join(" | "), 100);
 }
 function updateModalPrice() {
   const picks = picksNow();
@@ -196,6 +237,13 @@ function missingFields() {
   const needNotes = notesRequired(current, picksNow()) && !clean($("#m-notes").value, 100);
   $("#m-notes").classList.toggle("invalid", needNotes);
   if (needNotes) missing.push((current.notesHint || "personalization").replace(/\.$/, ""));
+  const reqNotes = notesRequired(current, picksNow());
+  document.querySelectorAll("#m-more [data-xkey]").forEach(el => {
+    const isText = el.dataset.xkey.includes(":t:");
+    const bad = (isText || reqNotes) && !clean(el.value, 40);
+    el.classList.toggle("invalid", bad);
+    if (bad) missing.push("item " + el.dataset.xkey.split(":")[0] + " " + (isText ? current.texts[+el.dataset.xkey.split(":")[2]].label.toLowerCase() : "personalization"));
+  });
   return missing;
 }
 
@@ -234,15 +282,19 @@ function addToCart() {
   }
   $("#m-error").hidden = true;
   const picks = picksNow();
-  const texts = [...document.querySelectorAll("#m-options input[data-text]")].map((el) => (current.texts[+el.dataset.text].short || current.texts[+el.dataset.text].label) + ": " + clean(el.value, 40));
-  const notes = clean(texts.concat(current.notes ? [$("#m-notes").value] : []).filter(Boolean).join(" | "), 100);
   if (current.sold) { toast("Sorry, that one has sold."); return; }
   const cap = maxQty(current);
   const qty = Math.min(cap, Math.max(1, parseInt($("#m-qty").value, 10) || 1));
   const inCart = cart.filter(l => l.id === current.id).reduce((n, l) => n + l.qty, 0);
   if (inCart >= cap) { hide("#modal"); toast(cap === 1 ? "That one-of-a-kind item is already in your cart" : "Already at the limit in your cart"); return; }
-  const same = cart.find(l => l.id === current.id && l.notes === notes && JSON.stringify(l.picks) === JSON.stringify(picks));
-  if (same) same.qty = Math.min(cap, same.qty + qty); else cart.push({ id: current.id, picks, notes, qty: Math.min(qty, cap - inCart) });
+  /* personalized items get one cart line per item, each with its own text; identical ones merge */
+  const lines = isPersonalized() && qty > 1 ? Array.from({ length: qty }, (_, i) => ({ notes: itemNotes(i + 1), qty: 1 })) : [{ notes: itemNotes(1), qty }];
+  let room = cap - inCart;
+  lines.forEach(({ notes, qty: q }) => {
+    q = Math.min(q, room); if (q < 1) return; room -= q;
+    const same = cart.find(l => l.id === current.id && l.notes === notes && JSON.stringify(l.picks) === JSON.stringify(picks));
+    if (same) same.qty = Math.min(cap, same.qty + q); else cart.push({ id: current.id, picks, notes, qty: q });
+  });
   saveCart(); hide("#modal"); toast("Added to cart");
   track("AddToCart", { content_ids: [current.id], content_name: current.name, content_type: "product", value: Math.round(priceFor(current, picks) * qty * 100) / 100 });
 }
@@ -498,6 +550,9 @@ document.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if (!$("#modal").hidden) hide("#modal"); else if (!$("#cart").hidden) hide("#cart"); } });
 $("#m-options").addEventListener("change", (e) => { e.target.classList.remove("invalid"); updateModalPrice(); });
 $("#m-notes").addEventListener("input", (e) => e.target.classList.remove("invalid"));
+$("#m-qty").addEventListener("input", () => { if (current) updateNotesLabel(); });
+$("#m-qty").addEventListener("change", () => { if (current) updateNotesLabel(); });
+$("#m-more").addEventListener("input", (e) => { e.target.classList.remove("invalid"); if (e.target.dataset.xkey) extraVals[e.target.dataset.xkey] = e.target.value; });
 $("#m-options").addEventListener("input", (e) => { if (e.target.dataset.text) e.target.classList.remove("invalid"); });
 $("#m-form").addEventListener("submit", (e) => { e.preventDefault(); addToCart(); });
 $("#cart-open").addEventListener("click", openCart);

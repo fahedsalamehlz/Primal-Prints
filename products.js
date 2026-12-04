@@ -254,11 +254,12 @@ const PRODUCTS = [
   {
     id: "halligan-coin", cat: "duty", featured: true, featuredRank: 2,
     name: "Halligan Bar Challenge Coin Display",
-    blurb: "A challenge coin display built around the fire service's most iconic tool. A red Halligan bar rides on two posts above 5 angled coin slots, with a snap-in red FIRE nameplate up front, or your own station, engine or ladder number. A strong academy graduation, promotion, retirement or station gift.",
-    specs: ["Holds 5 coins", "Coins 1.5–2 in", "Snap-in nameplate", "9.4 x 3.9 x 5.2 in"],
+    blurb: "A challenge coin display built around the fire service's most iconic tool. A red Halligan bar rides on two posts above angled coin slots, with a snap-in red FIRE nameplate up front, or your own station, engine or ladder number. Small holds 5 coins in one row; Large holds 10 in two staggered rows so every coin shows. A strong academy graduation, promotion, retirement or station gift.",
+    specs: ["5 or 10 coins", "Coins 1.5–2 in", "Snap-in nameplate"],
     price: 39.99, ship: 7,
-    images: ["halligan_1.jpg", "halligan_2.jpg", "halligan_3.jpg", "halligan_4.jpg"],
+    images: ["halligan_1.jpg", "halligan_5.jpg", "halligan_2.jpg", "halligan_3.jpg", "halligan_4.jpg"],
     options: [
+      { label: "Size", choices: [ { name: "Small - 5 coins (9.4 x 5.2 in)", price: 39.99 }, { name: "Large - 10 coins (10.3 x 6.4 in)", price: 54.99 } ] },
       { label: "Nameplate", choices: [ { name: "FIRE" }, { name: "Custom text", add: 5, requiresNotes: true } ] }
     ],
     notes: true, notesOnlyIfNeeded: true, notesLabel: "Custom nameplate text", notesHint: "Up to 14 letters (e.g. ENGINE 7, LADDER 12, STATION 3)"

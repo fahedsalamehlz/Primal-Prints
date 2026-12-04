@@ -164,7 +164,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .chips{list-style:none;display:flex;gap:6px;flex-wrap:wrap}
 .chips li{font-size:11.5px;letter-spacing:.4px;text-transform:uppercase;color:#bdbdbd;border:1px solid var(--line2);border-radius:3px;padding:3px 8px}
 #m-form{display:grid;gap:12px;margin-top:4px}
-#m-options{display:grid;gap:12px}
+#m-options,#m-more{display:grid;gap:12px}#m-more:empty{display:none}
 .m-body small{font-size:11.5px;color:var(--dim)}
 .m-buy{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
 .m-price{display:flex;flex-direction:column;margin-right:auto}
@@ -280,3 +280,4 @@ s.was{color:var(--muted);font-weight:500;font-size:.72em;margin-right:6px;text-d
 /* checkbox row */
 .form .check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--muted);cursor:pointer;line-height:1.4}
 .form .check input{width:18px;height:18px;margin:1px 0 0;flex:0 0 18px;accent-color:var(--red)}
+.form.c-phone{padding:0;background:none;border:0;gap:4px;margin:6px 0 12px}.form.c-phone .fine{margin:0}
