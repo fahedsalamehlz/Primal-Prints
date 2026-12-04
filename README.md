@@ -25,3 +25,6 @@ Add an entry to `IDEAS` at the bottom of `products.js` (name, status, blurb, opt
 
 ## Updating
 When you change app.js, products.js or styles.css, bump the ?v= number on them in index.html so visitors get the new version right away.
+
+## Product feeds (Google, Microsoft, Pinterest)
+`google-feed.txt`, `microsoft-feed.txt` and `products.tsv` are tab-separated product feeds. The last column, `google_product_category`, is a numeric Google product category ID (e.g. 2363 = Coasters, 636 = Storage & Organization). Give every new product one, or Pinterest flags it.
