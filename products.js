@@ -257,7 +257,7 @@ const PRODUCTS = [
     blurb: "A challenge coin display built around the fire service's most iconic tool. A red Halligan bar rides on two posts above angled coin slots, with a snap-in red FIRE nameplate up front, or your own station, engine or ladder number. Small holds 5 coins in one row; Large holds 10 in two staggered rows so every coin shows. A strong academy graduation, promotion, retirement or station gift.",
     specs: ["5 or 10 coins", "Coins 1.5–2 in", "Snap-in nameplate"],
     price: 39.99, ship: 7,
-    images: ["halligan_1.jpg", "halligan_5.jpg", "halligan_2.jpg", "halligan_3.jpg", "halligan_4.jpg"],
+    images: ["halligan_5.jpg", "halligan_1.jpg", "halligan_2.jpg", "halligan_3.jpg", "halligan_4.jpg"],
     options: [
       { label: "Size", choices: [ { name: "Small - 5 coins (9.4 x 5.2 in)", price: 39.99 }, { name: "Large - 10 coins (10.3 x 6.4 in)", price: 54.99 } ] },
       { label: "Nameplate", choices: [ { name: "FIRE" }, { name: "Custom text", add: 5, requiresNotes: true } ] }
