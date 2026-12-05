@@ -8,6 +8,7 @@ const SALE_GROUPS = [
   { percent: 25, start: "2026-11-25", end: "2026-12-24", ids: [                                     // Etsy BIGITEMS25B
       "edc-valet-tray-xl", "edc-valet-tray", "halligan-coin", "shield-coin", "tbl-flag",
       "tbl-tree-light", "tbl-tree-name", "safe-set", "mag-stocking", "seat-kit"] },
+  { percent: 25, start: "2026-12-05", end: "2026-12-08", ids: ["bundle-shield-set"] },              // Etsy SHIELDSET25
   { percent: 10, start: "2026-11-27", end: "2026-12-24", ids: ["9mm-can-set"] },                    // Website $10 off ($99.99 -> $89.99)
   { percent: 20, start: "2026-11-19", end: "2026-11-27", ids: ["safe-set"] },                       // Etsy SAFESET20BF
   { percent: 15, start: "2026-11-18", end: "2026-12-02", ids: ["halligan-coin"] },                  // Etsy HALLIGAN15
