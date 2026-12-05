@@ -50,7 +50,7 @@ let activeCat = "all";
 
 function cardHTML(p) {
   const from = hasRange(p) ? "<small>from</small>" : "";
-  const badge = p.ship === 0 ? '<span class="badge free">Free shipping</span>' : "";
+  const badge = p.ship === 0 ? '<span class="badge free">Free U.S. shipping</span>' : "";
   return `<article class="card">
     <button class="ph" type="button" data-open="${p.id}" aria-label="View ${esc(p.name)}">
       <img src="${esc(p.images[0])}" alt="${esc(p.name)}" loading="lazy">${badge}</button>
@@ -155,7 +155,7 @@ function openProduct(id) {
   $("#m-flaw").hidden = !p.second;
   $("#m-flaw").innerHTML = p.second ? "<b>OH SHOOT:</b> " + esc(p.flaw || "Cosmetic flaw.") + " Works 100%. Only one available, final sale." : "";
   $("#m-form button[type=submit]").disabled = !!p.sold;
-  $("#m-ship").textContent = p.ship === 0 ? "Free shipping" : "+ " + money(p.ship) + " shipping";
+  $("#m-ship").textContent = p.ship === 0 ? "Free U.S. shipping (U.S. addresses only)" : "+ " + money(p.ship) + " shipping";
   updateModalPrice();
   show("#modal");
 }
@@ -265,6 +265,22 @@ const lineInfo = (l) => {
   const opts = (p.options || []).map((o, i) => o.label + ": " + o.choices[l.picks[i] || 0].name);
   return { p, opts, unit: priceFor(p, l.picks) };
 };
+const FREE_US_ONLY_MSG = "Free-shipping items ship to U.S. addresses only. For an international order, please order through our Etsy shop or message us.";
+function hasFreeShipItem() { return cart.some(l => ((lineInfo(l).p || {}).ship || 0) === 0); }
+function approveOrder(data, actions) {
+        const summary = orderSummary(), total = totals().total;
+        const ids = cart.map(l => l.id), items = cart.reduce((n, l) => n + l.qty, 0);
+        const t0 = totals(), aItems = cart.map(l => { const { p, unit } = lineInfo(l); return { itemId: l.id, itemName: p.name.slice(0, 100), sku: l.id, price: +unit.toFixed(2), quantity: l.qty }; });
+        return actions.order.capture().then((details) => {
+        notifyOrder(summary, total, details, data);
+        track("Purchase", { content_ids: ids, content_type: "product", num_items: items, value: total });
+        armanetPurchase(details && details.id, t0, aItems);
+        cart = []; saveCart(); hide("#cart");
+        toast("Order placed — thank you!");
+        setTimeout(() => { alert("Thank you! Your order is confirmed. You'll get a PayPal receipt by email, and we'll email you when it ships."); gcrOptIn(details); }, 300);
+      });
+      }
+
 function totals() {
   let sub = 0, ship = 0;
   cart.forEach(l => { const { p, unit } = lineInfo(l); sub += unit * l.qty; ship = Math.max(ship, p.ship || 0); });
@@ -320,7 +336,7 @@ function renderCart() {
   }).join("");
   const t = totals();
   $("#c-sub").textContent = money(t.sub);
-  $("#c-ship").textContent = t.ship ? money(t.ship) : "Free";
+  $("#c-ship").textContent = t.ship ? money(t.ship) : "Free (U.S. only)";
   $("#c-total").textContent = money(t.total);
 }
 
@@ -367,19 +383,19 @@ function setupCheckout() {
           application_context: { brand_name: SETTINGS.BRAND, shipping_preference: "GET_FROM_FILE", user_action: "PAY_NOW" }
         });
       },
-      onApprove: (data, actions) => {
-        const summary = orderSummary(), total = totals().total;
-        const ids = cart.map(l => l.id), items = cart.reduce((n, l) => n + l.qty, 0);
-        const t0 = totals(), aItems = cart.map(l => { const { p, unit } = lineInfo(l); return { itemId: l.id, itemName: p.name.slice(0, 100), sku: l.id, price: +unit.toFixed(2), quantity: l.qty }; });
-        return actions.order.capture().then((details) => {
-        notifyOrder(summary, total, details, data);
-        track("Purchase", { content_ids: ids, content_type: "product", num_items: items, value: total });
-        armanetPurchase(details && details.id, t0, aItems);
-        cart = []; saveCart(); hide("#cart");
-        toast("Order placed — thank you!");
-        setTimeout(() => { alert("Thank you! Your order is confirmed. You'll get a PayPal receipt by email, and we'll email you when it ships."); gcrOptIn(details); }, 300);
-      });
+      onShippingAddressChange: (data, actions) => {
+        const cc = data && data.shippingAddress && data.shippingAddress.countryCode;
+        if (cc && cc !== "US" && hasFreeShipItem()) {
+          toast(FREE_US_ONLY_MSG);
+          return actions.reject(data.errors && data.errors.COUNTRY_ERROR);
+        }
       },
+      onApprove: (data, actions) => actions.order.get().then((o) => {
+        const pu0 = (o && o.purchase_units && o.purchase_units[0]) || {};
+        const cc = pu0.shipping && pu0.shipping.address && pu0.shipping.address.country_code;
+        if (cc && cc !== "US" && hasFreeShipItem()) { alert(FREE_US_ONLY_MSG); return; }
+        return approveOrder(data, actions);
+      }),
       onError: () => toast("Payment didn't go through. Please try again.")
     }).render("#paypal-buttons");
   };
