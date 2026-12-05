@@ -72,6 +72,19 @@ const PRODUCTS = [
     ]
   },
   {
+    id: "bundle-shield-set", cat: "bundles",
+    name: "Challenge Coin Collector Set — Large + Small Shields",
+    blurb: "Both sizes of our Shield Challenge Coin Display in one box: the large shield (12 coins) and the small shield (9 coins), 21 coins in all. Each one gets its own nameplate: POLICE, SHERIFF, a last name, an agency, anything up to 12 letters. Stands on its kickstand or hangs on the wall. Great for a big coin collection, or one for the office and one for home. Bought separately it's $82.98. Ships together for one flat $7.",
+    specs: ["Large shield (12 coins)", "Small shield (9 coins)", "21 coins total", "2 custom nameplates", "Save $7.99 vs. separate"],
+    price: 74.99, ship: 7,
+    images: ["photos/shield_bundle.jpg", "photos/shield_coins.jpg", "photos/shield_6.jpg", "photos/shield_sheriff.jpg", "photos/shield_4.jpg"],
+    options: [],
+    texts: [
+      { label: "Large shield nameplate", short: "Large", hint: "e.g. POLICE, SHERIFF or a last name (up to 12)", max: 12 },
+      { label: "Small shield nameplate", short: "Small", hint: "e.g. POLICE, SHERIFF or a last name (up to 12)", max: 12 }
+    ]
+  },
+  {
     id: "bundle-desk", cat: "bundles",
     name: "Thin Blue Line Desk Gift Set",
     blurb: "A personalized desk setup for an officer, deputy or police family: the Personalized EDC Valet Tray with charging phone stand, the Thin Blue Line Coaster Set with a two-line name plate, and the 7-coin Personalized Challenge Coin Display. Ships together for one flat $7.",
