@@ -255,7 +255,7 @@
   <div class="section-head"><h2>Good to know</h2></div>
   <div class="faq-grid">
     <details open><summary>How long until it ships?</summary><p>Everything is printed to order. Most orders ship within 3–5 business days by USPS, with tracking. Custom orders get a timeline with the quote.</p></details>
-    <details><summary>How much is shipping?</summary><p>Flat $7 shipping per order, no matter how many items you get — we pack them together.</p></details>
+    <details><summary>How much is shipping?</summary><p>Flat $7 shipping per order to U.S. addresses, no matter how many items you get — we pack them together. Our website ships within the U.S. only; international buyers can order through our <a href="https://www.etsy.com/shop/PrimalPrints3D" target="_blank" rel="noopener">Etsy shop</a>, which calculates shipping to your country.</p></details>
     <details><summary>Is checkout secure?</summary><p>Payments go through PayPal's own secure checkout. We never see or store your card number — you can pay with PayPal, Venmo, or a debit or credit card without a PayPal account.</p></details>
     <details><summary>What if something isn't right?</summary><p>Standard items can be returned within 30 days of delivery (buyer pays return shipping). Personalized and custom items can't be returned unless they arrive damaged or wrong, in which case we'll reprint them. <a href="/policies.html#returns">Full shipping &amp; returns policy</a>.</p></details>
     <details><summary>What is the OH SHOOT Bin?</summary><p>Prints that came out with a cosmetic flaw but work exactly like a perfect one. We photograph and describe the flaw, sell each one once at a discount, and treat them as final sale unless the item arrives broken.</p></details>
@@ -344,6 +344,8 @@
       <label class="c-phone" style="display:grid;gap:4px;font-size:13.5px;margin-top:6px">Phone number <span class="fine" style="display:inline">(optional, only used if we have a question about your order)</span>
         <input id="c-phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="(480) 555-0123" style="background:#101010;border:1px solid var(--line2);border-radius:5px;padding:10px 11px;font-size:15px;color:var(--text);width:100%">
       </label>
+      <p class="fine" style="margin:6px 0 0">Ships to U.S. addresses only. International? <a href="https://www.etsy.com/shop/PrimalPrints3D" target="_blank" rel="noopener">Order on our Etsy shop</a>.</p>
+      <p id="intl-note" hidden style="margin:6px 0;padding:8px 10px;border:1px solid #b33;border-radius:5px;font-size:13.5px">We can't ship to that address from our website. <a href="https://www.etsy.com/shop/PrimalPrints3D" target="_blank" rel="noopener">Order on our Etsy shop</a> instead — it calculates shipping to your country.</p>
       <div id="paypal-buttons"></div>
       <div id="checkout-fallback" hidden>
         <button class="btn wide" type="button" id="email-order">Email this order</button>
@@ -360,7 +362,7 @@
 <script src="sale.js?v=10"></script>
 <script src="holiday.js?v=1"></script>
 <script src="uet.js?v=1"></script>
-<script src="app.js?v=28"></script>
+<script src="app.js?v=29"></script>
 <script src="omnisend.js?v=2"></script>
 </body>
 </html>

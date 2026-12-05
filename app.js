@@ -265,7 +265,9 @@ const lineInfo = (l) => {
   const opts = (p.options || []).map((o, i) => o.label + ": " + o.choices[l.picks[i] || 0].name);
   return { p, opts, unit: priceFor(p, l.picks) };
 };
-const FREE_US_ONLY_MSG = "Free-shipping items ship to U.S. addresses only. For an international order, please order through our Etsy shop or message us.";
+const ETSY_SHOP_URL = "https://www.etsy.com/shop/PrimalPrints3D";
+const FREE_US_ONLY_MSG = "Our website ships to U.S. addresses only. International buyers, please order through our Etsy shop (it calculates shipping to your country).";
+function showIntlNote() { const n = document.getElementById("intl-note"); if (n) n.hidden = false; }
 function hasFreeShipItem() { return cart.some(l => ((lineInfo(l).p || {}).ship || 0) === 0); }
 function approveOrder(data, actions) {
         const summary = orderSummary(), total = totals().total;
@@ -336,7 +338,7 @@ function renderCart() {
   }).join("");
   const t = totals();
   $("#c-sub").textContent = money(t.sub);
-  $("#c-ship").textContent = t.ship ? money(t.ship) : "Free (U.S. only)";
+  $("#c-ship").textContent = t.ship ? money(t.ship) : "Free";
   $("#c-total").textContent = money(t.total);
 }
 
@@ -385,15 +387,15 @@ function setupCheckout() {
       },
       onShippingAddressChange: (data, actions) => {
         const cc = data && data.shippingAddress && data.shippingAddress.countryCode;
-        if (cc && cc !== "US" && hasFreeShipItem()) {
-          toast(FREE_US_ONLY_MSG);
+        if (cc && cc !== "US") {
+          toast(FREE_US_ONLY_MSG); showIntlNote();
           return actions.reject(data.errors && data.errors.COUNTRY_ERROR);
         }
       },
       onApprove: (data, actions) => actions.order.get().then((o) => {
         const pu0 = (o && o.purchase_units && o.purchase_units[0]) || {};
         const cc = pu0.shipping && pu0.shipping.address && pu0.shipping.address.country_code;
-        if (cc && cc !== "US" && hasFreeShipItem()) { alert(FREE_US_ONLY_MSG); return; }
+        if (cc && cc !== "US") { showIntlNote(); alert(FREE_US_ONLY_MSG); return; }
         return approveOrder(data, actions);
       }),
       onError: () => toast("Payment didn't go through. Please try again.")
