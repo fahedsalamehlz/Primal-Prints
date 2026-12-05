@@ -85,6 +85,22 @@ const PRODUCTS = [
     ]
   },
   {
+    id: "bundle-mancave", cat: "bundles",
+    name: "Man Cave Gift Bundle — Safe Door Tile, 3 Holders + Custom Flag Coasters",
+    blurb: "One gift that covers the safe and the bar. A rigid 9 x 8 in MOLLE gun safe door tile with a single AR mag holder, a single pistol mag holder and a flashlight holder (clips and lock pins included), plus our subdued American flag coaster set: 4 tan cork-backed coasters in a round caddy with a custom 2-line name plate, like SGT. J. SMITH / U.S. ARMY or THE MARTINEZ FAMILY / EST. 2026. Pick a magnetic back for bare steel safe doors or Velcro for felt-lined safes, in Black, Gray or Tan.",
+    specs: ["9 x 8 in MOLLE tile", "AR, pistol & flashlight holders", "4 cork-backed coasters", "Custom 2-line name plate", "PETG"],
+    price: 49.99, ship: 7,
+    images: ["photos/mancave_bundle.jpg", "photos/mancave_included.jpg", "photos/mancave_colors.jpg", "photos/mancave_coasters.jpg", "photos/mancave_coaster.jpg"],
+    options: [
+      { label: "Tile backing", choices: [ { name: "Magnetic (steel doors)" }, { name: "Velcro (felt-lined safes)" } ] },
+      { label: "Tile color", choices: [ { name: "Black" }, { name: "Gray" }, { name: "Tan", add: 5 } ] }
+    ],
+    texts: [
+      { label: "Name plate line 1", short: "Line 1", hint: "e.g. SGT. J. SMITH (up to 18)", max: 18 },
+      { label: "Name plate line 2", short: "Line 2", hint: "e.g. U.S. ARMY (up to 18)", max: 18 }
+    ]
+  },
+  {
     id: "bundle-desk", cat: "bundles",
     name: "Thin Blue Line Desk Gift Set",
     blurb: "A personalized desk setup for an officer, deputy or police family: the Personalized EDC Valet Tray with charging phone stand, the Thin Blue Line Coaster Set with a two-line name plate, and the 7-coin Personalized Challenge Coin Display. Ships together for one flat $7.",
