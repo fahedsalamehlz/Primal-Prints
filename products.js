@@ -580,3 +580,47 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
   const p = PRODUCTS.find((x) => x.id === "halligan-coin");
   if (p && t >= "2026-11-21" && t <= "2026-12-02") p.price = 33.99;
 })();
+
+/* Etsy listing for each product (international buyers order there) */
+(function () {
+  const ETSY = {
+    "bundle-retirement": "4629215070",
+    "bundle-shield-set": "4633186920",
+    "bundle-mancave": "4633200520",
+    "safe-set": "4600524482",
+    "safe-tile": "4615283000",
+    "safe-holders": "4615283000",
+    "cr2032-keychain": "4629909521",
+    "target-stand-brackets": "4630841188",
+    "ammo-can": "4591281149",
+    "9mm-can-set": "4617333749",
+    "9mm-can-parts": "4617335721",
+    "9mm-box": "4592086667",
+    "tbl-flag": "4612804280",
+    "shield-coin": "4617384551",
+    "halligan-coin": "4620656453",
+    "coin-rack": "4606621583",
+    "bodycam-dock": "4600268026",
+    "narcan-visor": "4610699249",
+    "tbl-switch-plate": "4622250734",
+    "card-holder": "4572398753",
+    "tbl-tree-light": "4606664442",
+    "tbl-tree": "4603462307",
+    "tbl-tree-name": "4601869823",
+    "mag-stocking": "4595346045",
+    "badge-ornament": "4592922499",
+    "gift-card-can": "4596937388",
+    "edc-valet-tray": "4624880741",
+    "edc-valet-tray-xl": "4625187553",
+    "ipsc-coasters": "4590410110",
+    "ammo-coasters": "4590386871",
+    "tbl-coasters": "4622858499",
+    "name-coasters": "4590216800",
+    "seat-kit": "4574884079",
+    "seat-tile": "4574901372",
+    "syringe-stand": "4611954835",
+    "syringe-organizer": "4611728296",
+    "fridge-insert": "4614213858"
+  };
+  PRODUCTS.forEach((p) => { if (ETSY[p.id]) p.etsy = "https://www.etsy.com/listing/" + ETSY[p.id]; });
+})();

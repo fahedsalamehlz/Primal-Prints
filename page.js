@@ -17,6 +17,14 @@
     if (el.dataset.price) el.innerHTML = from + m(now) + (f < 1 ? "<s>" + m(was) + "</s><span class=\"tag\">" + Math.round((1 - f) * 100) + "% off</span>" : "");
     else el.textContent = from + m(now);
   });
+  // Etsy link under the Add to cart button
+  document.querySelectorAll('a.btn.wide[href^="/?item="]').forEach((b) => {
+    const p = byId[(b.getAttribute("href").split("item=")[1] || "").split("&")[0]];
+    if (!p || !p.etsy || b.parentNode.querySelector(".pp-etsy")) return;
+    const e = document.createElement("p"); e.className = "pp-etsy"; e.style.cssText = "margin:8px 0 0;font-size:14px";
+    e.innerHTML = 'Outside the U.S.? <a href="' + p.etsy + '" target="_blank" rel="noopener">Buy this item on our Etsy shop &rarr;</a>';
+    b.insertAdjacentElement("afterend", e);
+  });
   // Meta pixel: product view with the catalog ID, so catalog retargeting ads can match it.
   const one = document.querySelector("[data-price]");
   if (one && byId[one.dataset.price] && window.fbq) { const p = byId[one.dataset.price];
