@@ -7,6 +7,7 @@ const SETTINGS = {
   // Leave "" until you have it: the cart will offer "Email this order" instead.
   PAYPAL_CLIENT_ID: "BAAMHccgP5Muyl98v7GubKzWv0eY1DmBstWONgrNZsY6RoL7FibP1GdMLk2LXZrUcMVjzWXo7DtfacP4-E",
   ORDER_EMAIL: "orders@primalprints3d.com",
+  WEB3FORMS_KEY: "669ec221-2130-4f5b-a39d-048bfd3c1759",   // Web3Forms public access key (emails go to orders@primalprints3d.com)
   CUSTOM_EMAIL: "custom@primalprints3d.com",
   BRAND: "Primal Prints",
   CART_KEY: "pp_cart_v2"
@@ -441,7 +442,17 @@ function gcrOptIn(d) {
   } catch (e) { /* never block the thank-you */ }
 }
 
-/* ---------- order notification email (to SETTINGS.ORDER_EMAIL via FormSubmit) ---------- */
+/* ---------- send an email to the shop through Web3Forms (retries once) ---------- */
+function sendShopEmail(fields) {
+  const body = JSON.stringify(Object.assign({ access_key: SETTINGS.WEB3FORMS_KEY, from_name: "Primal Prints Website" }, fields));
+  const go = () => fetch("https://api.web3forms.com/submit", {
+    method: "POST", keepalive: true,
+    headers: { "Content-Type": "application/json", "Accept": "application/json" }, body
+  }).then(r => r.json()).then(j => { if (!j || !j.success) throw new Error("send failed"); return j; });
+  return go().catch(() => new Promise(res => setTimeout(res, 2000)).then(go));
+}
+
+/* ---------- order notification email (to SETTINGS.ORDER_EMAIL via Web3Forms) ---------- */
 function notifyOrder(summary, total, d, data) {
   try {
     const pu = (d && d.purchase_units && d.purchase_units[0]) || {};
@@ -451,12 +462,8 @@ function notifyOrder(summary, total, d, data) {
       [payer.name && payer.name.given_name, payer.name && payer.name.surname].filter(Boolean).join(" ") || "Customer";
     const shipTo = [sh.name && sh.name.full_name, a.address_line_1, a.address_line_2,
       [a.admin_area_2, a.admin_area_1, a.postal_code].filter(Boolean).join(", "), a.country_code].filter(Boolean).join("\n");
-    fetch("https://formsubmit.co/ajax/" + SETTINGS.ORDER_EMAIL, {
-      method: "POST", keepalive: true,
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({
-        _subject: "New order: " + buyer + " (" + money(total) + ")",
-        _template: "box", _captcha: "false",
+    sendShopEmail({
+        subject: "New order: " + buyer + " (" + money(total) + ")",
         "Order": summary,
         "Customer": buyer,
         "Customer email": payer.email_address || "",
@@ -465,7 +472,6 @@ function notifyOrder(summary, total, d, data) {
         "PayPal transaction ID": cap.id || "",
         "PayPal order ID": (d && d.id) || (data && data.orderID) || "",
         "Payment status": cap.status || (d && d.status) || ""
-      })
     }).catch(() => {});
   } catch (e) { /* the sale already went through; never block the thank-you */ }
 }
@@ -526,24 +532,15 @@ function submitCustom(e) {
     toast("Quote request sent");
   };
   const fail = () => { if (settled) return; settled = true; fallback(); };
-  fetch("https://formsubmit.co/ajax/" + SETTINGS.ORDER_EMAIL, {
-    method: "POST", keepalive: true,
-    headers: { "Content-Type": "application/json", "Accept": "application/json" },
-    body: JSON.stringify({
-      _subject: "Custom quote request: " + v("name"),
-      _replyto: v("email"),
-      _template: "box", _captcha: "false",
-      _autoresponse: "Thanks for your custom order request with Primal Prints! We got your details and will reply with a quote within 24-48 hours. If you need to add anything, just reply to this email or write to " + SETTINGS.CUSTOM_EMAIL + ". - Primal Prints, Tempe, AZ",
+  sendShopEmail({
+      subject: "Custom quote request: " + v("name"),
+      replyto: v("email"),
       "Name": v("name"), email: v("email"),
       "Newsletter": wantsNews ? "Yes - add to list" : "No",
       "Quantity": v("qty") || "1", "Colors": v("colors") || "-",
       "Needed by": v("date") || "-", "Reference": v("link") || "-",
       "What to make": v("details")
-    })
-  }).then(r => r.json()).then(j => {
-    if (!j || String(j.success) !== "true") throw new Error("send failed");
-    showDone();
-  }).catch(fail);
+  }).then(showDone).catch(fail);
   setTimeout(showDone, 3500);
 }
 
