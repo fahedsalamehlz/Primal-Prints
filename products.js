@@ -345,18 +345,6 @@ const PRODUCTS = [
 
   /* ---------------- CHRISTMAS & GIFTS ---------------- */
   {
-    id: "tbl-tree-light", cat: "christmas", featured: true,
-    name: "Light-Up Thin Blue Line Christmas Tree",
-    blurb: "A glowing thin blue line tree with ornaments. Full size or mini, USB or battery powered.",
-    specs: ["14 in or 8.5 in", "USB or 3 AA"],
-    price: 51.99, ship: 7,
-    images: ["f4f86e/8771550658_2u3i", "edda8e/8771551898_mlza", "9ba5b6/8858333823_icwk", "745b5c/8858333827_8hdr"].map(img),
-    options: [
-      { label: "Size", choices: [ { name: "Full size — 14 in", price: 51.99 }, { name: "Mini — 8.5 in", price: 38.99 } ] },
-      { label: "Power", choices: [ { name: "USB plug-in" }, { name: "Battery (3 AA)" } ] }
-    ]
-  },
-  {
     id: "tbl-tree", cat: "christmas",
     name: "Thin Blue Line Spiral Christmas Tree",
     blurb: "A tabletop spiral tree in black with a thin blue line, with ornaments included.",
@@ -374,16 +362,6 @@ const PRODUCTS = [
     images: ["e9079e/8783706909_552v", "94c289/8735879398_a2ih", "e138f0/8783706879_ewrc", "748938/8735879402_qrla"].map(img),
     options: [ { label: "Base", choices: [ { name: "No engraving", price: 43.99 }, { name: "Custom engraved base", price: 55.99, requiresNotes: true } ] } ],
     notes: true, notesHint: "Engraving text (if you chose the engraved base)"
-  },
-  {
-    id: "mag-stocking", cat: "christmas",
-    name: "AR Mag Stocking Holder",
-    blurb: "A weighted rifle-mag stocking hook with your name on the front plate. Holds a loaded stocking on the mantel. Decorative — not a functional magazine.",
-    specs: ["Weighted", "6 mag colors", "Custom name"],
-    price: 34.99, ship: 7,
-    images: ["7688bc/8725200223_gt0q", "7b625e/8677379834_zzvr", "ea88e1/8725201439_e0mu", "d3d4de/8677379814_jogd"].map(img),
-    options: [ { label: "Mag color", choices: ["Black", "OD Green", "Green", "Red", "Orange", "Yellow"].map(n => ({ name: n })) } ],
-    notes: true, notesRequired: true, notesHint: "Name for the plate"
   },
   {
     id: "badge-ornament", cat: "christmas",
@@ -495,24 +473,6 @@ const PRODUCTS = [
     notes: true, notesRequired: true, notesHint: "Name plate text + coaster design"
   },
 
-  /* ---------------- VEHICLE MOLLE ---------------- */
-  {
-    id: "seat-kit", cat: "vehicle",
-    name: "Rigid MOLLE Seat Back Panel Kit (4-Pack)",
-    blurb: "Four tiles that assemble into an 18 x 16 in seat-back panel with true PALS spacing on a hard surface that won't sag under loaded pouches.",
-    specs: ["18 x 16 in", "True PALS spacing", "4-pack"],
-    price: 41.99, ship: 7,
-    images: ["579a13/8520550812_np3j", "2712d3/8520550762_7x8y", "c3eff3/8568424499_mlfo", "96848c/8520550758_2e9i"].map(img)
-  },
-  {
-    id: "seat-tile", cat: "vehicle",
-    name: "Rigid MOLLE Grid Tile",
-    blurb: "A single tile for a seat back, wall or workbench. Real PALS spacing so the pouches you own thread on straight, plus M3 bolt holes.",
-    specs: ["Single tile", "True PALS spacing", "M3 bolt grid"],
-    price: 15.99, ship: 7,
-    images: ["521aa9/8520509092_qnko", "e2bdd0/8568382493_csq5", "50091c/8568382495_9p5b", "60016e/8520509080_fut3"].map(img)
-  },
-
   /* ---------------- HOME & HEALTH ---------------- */
   {
     id: "syringe-stand", cat: "home",
@@ -605,10 +565,8 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "narcan-visor": "4610699249",
     "tbl-switch-plate": "4622250734",
     "card-holder": "4572398753",
-    "tbl-tree-light": "4606664442",
     "tbl-tree": "4603462307",
     "tbl-tree-name": "4601869823",
-    "mag-stocking": "4595346045",
     "badge-ornament": "4592922499",
     "gift-card-can": "4596937388",
     "edc-valet-tray": "4624880741",
@@ -617,8 +575,6 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "ammo-coasters": "4590386871",
     "tbl-coasters": "4622858499",
     "name-coasters": "4590216800",
-    "seat-kit": "4574884079",
-    "seat-tile": "4574901372",
     "syringe-stand": "4611954835",
     "syringe-organizer": "4611728296",
     "fridge-insert": "4614213858"
