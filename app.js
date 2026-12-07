@@ -316,7 +316,7 @@ function addToCart() {
     const same = cart.find(l => l.id === current.id && l.notes === notes && JSON.stringify(l.picks) === JSON.stringify(picks));
     if (same) same.qty = Math.min(cap, same.qty + q); else cart.push({ id: current.id, picks, notes, qty: q });
   });
-  saveCart(); hide("#modal"); toast("Added to cart");
+  saveCart(); hide("#modal"); toast("Added to cart"); nextMetaItem();
   track("AddToCart", { content_ids: [current.id], content_name: current.name, content_type: "product", value: Math.round(priceFor(current, picks) * qty * 100) / 100 });
 }
 
@@ -584,7 +584,22 @@ $("#search").addEventListener("input", renderGrid);
 renderFeatured(); renderTabs(); renderGrid(); renderSeconds(); renderBench(); renderCart();
 
 /* ---------- direct product links (e.g. primalprints3d.com/#shield-coin) ---------- */
+/* Meta / Instagram Shop checkout links: /?products=ID:QTY,ID:QTY — open each product so the buyer picks options */
+let metaQueue = [], metaActive = false;
+function openFromMetaCheckout() {
+  const raw = new URLSearchParams(location.search).get("products");
+  if (raw) { try { history.replaceState(null, "", location.pathname); } catch (e) {} }
+  if (!raw) return false;
+  metaQueue = raw.split(",").map(s => decodeURIComponent(s.split(":")[0] || "").trim()).filter(id => byId[id]);
+  if (!metaQueue.length) return false;
+  metaActive = true;
+  if (metaQueue.length > 1) toast("Choose your options for each item, then add it to your cart");
+  openProduct(metaQueue.shift());
+  return true;
+}
+function nextMetaItem() { if (!metaActive) return; if (metaQueue.length) setTimeout(() => openProduct(metaQueue.shift()), 400); else { metaActive = false; setTimeout(openCart, 400); } }
 function openFromHash() {
+  if (openFromMetaCheckout()) return;
   const id = decodeURIComponent(location.hash.slice(1)) || new URLSearchParams(location.search).get("item") || "";
   if (!byId[id]) return;
   const card = document.querySelector('#grid [data-open="' + id + '"]');
