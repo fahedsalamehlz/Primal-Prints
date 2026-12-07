@@ -130,7 +130,7 @@ const track = (ev, data) => { try { if (window.fbq) window.fbq("track", ev, Obje
 const armanetPurchase = (orderId, t, items) => { try { if (window.Armanet && window.Armanet.sendEvent) window.Armanet.sendEvent("purchased", { orderNumber: String(orderId || Date.now()), subtotal: +t.sub.toFixed(2), shipping: +t.ship.toFixed(2), orderTotal: +t.total.toFixed(2), currency: "USD", items: items }); } catch (e) {} };
 
 function openProduct(id) {
-  const p = byId[id]; if (!p) return; current = p;
+  const p = byId[id]; if (!p) return; current = p; fixIdx = null;
   track("ViewContent", { content_ids: [p.id], content_name: p.name, content_type: "product", value: lowPrice(p) });
   $("#m-cat").textContent = catName(p.cat);
   $("#m-title").textContent = p.name;
@@ -256,11 +256,12 @@ function loadCart() {
     const raw = JSON.parse(localStorage.getItem(SETTINGS.CART_KEY) || "[]");
     return Array.isArray(raw) ? raw.filter(l => byId[l.id]).map(l => ({
       id: l.id, picks: Array.isArray(l.picks) ? l.picks.map(n => Math.max(0, n | 0)) : [],
-      notes: clean(l.notes, 100), qty: Math.min(maxQty(byId[l.id]) || 1, Math.max(1, l.qty | 0))
+      notes: clean(l.notes, 100), qty: Math.min(maxQty(byId[l.id]) || 1, Math.max(1, l.qty | 0)), need: !!l.need
     })).filter(l => !byId[l.id].sold).filter(l => (byId[l.id].options || []).every((o, i) => (l.picks[i] || 0) < o.choices.length)) : [];
   } catch (e) { return []; }
 }
 let cart = loadCart();
+let fixIdx = null;
 function saveCart() { try { localStorage.setItem(SETTINGS.CART_KEY, JSON.stringify(cart)); } catch (e) {} renderCart(); }
 
 const lineInfo = (l) => {
@@ -313,10 +314,13 @@ function addToCart() {
   let room = cap - inCart;
   lines.forEach(({ notes, qty: q }) => {
     q = Math.min(q, room); if (q < 1) return; room -= q;
-    const same = cart.find(l => l.id === current.id && l.notes === notes && JSON.stringify(l.picks) === JSON.stringify(picks));
+    const same = cart.find(l => !l.need && l.id === current.id && l.notes === notes && JSON.stringify(l.picks) === JSON.stringify(picks));
     if (same) same.qty = Math.min(cap, same.qty + q); else cart.push({ id: current.id, picks, notes, qty: q });
   });
-  saveCart(); hide("#modal"); toast("Added to cart"); nextMetaItem();
+  if (fixIdx !== null && cart[fixIdx] && cart[fixIdx].need && cart[fixIdx].id === current.id) cart.splice(fixIdx, 1);
+  const wasFix = fixIdx !== null; fixIdx = null;
+  saveCart(); hide("#modal"); toast("Added to cart");
+  if (wasFix) { const n = cart.findIndex(l => l.need); if (n >= 0) setTimeout(() => fixLine(n), 400); else setTimeout(openCart, 400); }
   track("AddToCart", { content_ids: [current.id], content_name: current.name, content_type: "product", value: Math.round(priceFor(current, picks) * qty * 100) / 100 });
 }
 
@@ -333,7 +337,7 @@ function renderCart() {
     const { p, opts, unit } = lineInfo(l);
     return `<div class="ci"><img src="${esc(p.images[0])}" alt="">
       <div><h4>${esc(p.name)}</h4>
-        ${opts.map(o => `<div class="opt">${esc(o)}</div>`).join("")}
+        ${l.need ? `<div class="opt" style="color:#ffb74d">Options and personalization not chosen yet</div><button type="button" class="btn small" data-fix="${i}" style="margin:6px 0">Choose options</button>` : opts.map(o => `<div class="opt">${esc(o)}</div>`).join("")}
         ${l.notes ? `<div class="opt">Notes: ${esc(l.notes)}</div>` : ""}
         <div class="q"><button type="button" data-dec="${i}" aria-label="Fewer">−</button><span>${l.qty}</span><button type="button" data-inc="${i}" aria-label="More"${l.qty >= maxQty(p) ? " disabled" : ""}>+</button>
           <button class="rm" type="button" data-rm="${i}">Remove</button></div></div>
@@ -369,6 +373,7 @@ function setupCheckout() {
     paypalRendered = true;
     window.paypal.Buttons({
       style: { layout: "vertical", color: "gold", shape: "rect", label: "paypal" },
+      onClick: (data, actions) => { if (cart.some(l => l.need)) { toast("Choose options for every item in your cart first"); return actions.reject(); } return actions.resolve(); },
       createOrder: (data, actions) => {
         const t = totals();
         return actions.order.create({
@@ -468,6 +473,7 @@ function custPhone() {
 }
 
 function emailOrder() {
+  if (cart.some(l => l.need)) { toast("Choose options for every item in your cart first"); return; }
   const body = "Hi, I'd like to order:\n\n" + orderSummary() + "\n\nMy name:\nShip to address:\nPhone: " + custPhone() + "\n";
   location.href = "mailto:" + SETTINGS.ORDER_EMAIL + "?subject=" + encodeURIComponent("Order request — " + SETTINGS.BRAND) + "&body=" + encodeURIComponent(body);
 }
@@ -549,7 +555,7 @@ function openCart() {
 
 /* ---------- events ---------- */
 document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-open],[data-photo],[data-cat],[data-close],[data-inc],[data-dec],[data-rm],[data-idea],[data-close-cart]");
+  const t = e.target.closest("[data-open],[data-photo],[data-cat],[data-close],[data-inc],[data-dec],[data-rm],[data-idea],[data-close-cart],[data-fix]");
   if (t) {
     if (t.dataset.open) openProduct(t.dataset.open);
     else if (t.dataset.photo) setPhoto(+t.dataset.photo);
@@ -559,6 +565,7 @@ document.addEventListener("click", (e) => {
     else if (t.dataset.inc) { const l = cart[+t.dataset.inc]; l.qty = Math.min(maxQty(byId[l.id]) || 1, l.qty + 1); saveCart(); }
     else if (t.dataset.dec) { const l = cart[+t.dataset.dec]; if (l.qty > 1) { l.qty--; saveCart(); } }
     else if (t.dataset.rm) { cart.splice(+t.dataset.rm, 1); saveCart(); }
+    else if (t.dataset.fix) { fixLine(+t.dataset.fix); }
     else if (t.dataset.idea) {
       const idea = IDEAS[+t.dataset.idea];
       const f = $("#custom-form"); f.elements.details.value = "I'm interested in: " + idea.name + ". ";
@@ -584,30 +591,30 @@ $("#search").addEventListener("input", renderGrid);
 renderFeatured(); renderTabs(); renderGrid(); renderSeconds(); renderBench(); renderCart();
 
 /* ---------- direct product links (e.g. primalprints3d.com/#shield-coin) ---------- */
-/* Meta / Instagram Shop checkout links: /?products=ID:QTY,ID:QTY — open each product so the buyer picks options */
-let metaQueue = [], metaActive = false;
+/* Meta / Instagram Shop checkout links: /checkout?products=ID:QTY,ID:QTY
+   Everything goes straight into the cart and the cart opens. Items that need a size, color or
+   personalization are marked "Choose options" and must be finished before PayPal will open. */
+function fixLine(i) {
+  const l = cart[i]; if (!l) return;
+  hide("#cart");
+  openProduct(l.id); fixIdx = i;
+  const q = document.getElementById("m-qty"); if (q) q.value = l.qty;
+}
 function openFromMetaCheckout() {
   const raw = new URLSearchParams(location.search).get("products");
-  if (raw) { try { history.replaceState(null, "", location.pathname); } catch (e) {} }
   if (!raw) return false;
+  try { history.replaceState(null, "", location.pathname); } catch (e) {}
   const want = raw.split(",").map(s => { const [a, b] = s.split(":"); return { id: decodeURIComponent(a || "").trim(), qty: Math.max(1, parseInt(b, 10) || 1) }; }).filter(w => byId[w.id] && !byId[w.id].sold);
   if (!want.length) return false;
-  /* items with no choices to make go straight into the cart; items with options or personalization open so the buyer can choose */
-  want.forEach(w => { const p = byId[w.id];
-    if (!(p.options || []).length && !(p.texts || []).length && !notesRequired(p, [])) {
-      const q = Math.min(maxQty(p) || 1, w.qty), same = cart.find(l => l.id === w.id && !l.notes);
-      if (same) same.qty = Math.min(maxQty(p) || 1, same.qty + q); else cart.push({ id: w.id, picks: [], notes: "", qty: q });
-    } else metaQueue.push(w);
+  want.forEach(w => { const p = byId[w.id], q = Math.min(maxQty(p) || 1, w.qty);
+    const need = !!((p.options || []).length || (p.texts || []).length || notesRequired(p, []));
+    const same = cart.find(l => l.id === w.id && !l.notes && !!l.need === need && (need || !(l.picks || []).length));
+    if (same) same.qty = Math.min(maxQty(p) || 1, same.qty + q);
+    else cart.push({ id: w.id, picks: (p.options || []).map(() => 0), notes: "", qty: q, need });
   });
-  saveCart(); metaActive = true;
-  if (metaQueue.length > 1) toast("Choose your options for each item, then add it to your cart");
-  nextMetaItem(true);
+  saveCart(); openCart();
+  if (cart.some(l => l.need)) toast("Tap \"Choose options\" on each item to finish your order");
   return true;
-}
-function nextMetaItem(first) {
-  if (!metaActive) return;
-  if (metaQueue.length) { const w = metaQueue.shift(); setTimeout(() => { openProduct(w.id); const q = document.getElementById("m-qty"); if (q) q.value = Math.min(maxQty(byId[w.id]) || 1, w.qty); }, first ? 0 : 400); }
-  else { metaActive = false; setTimeout(openCart, first ? 0 : 400); }
 }
 function openFromHash() {
   if (openFromMetaCheckout()) return;
