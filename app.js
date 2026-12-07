@@ -385,9 +385,12 @@ function setupCheckout() {
                            shipping: { currency_code: "USD", value: t.ship.toFixed(2) } } },
             items: cart.map(l => {
               const { p, opts, unit } = lineInfo(l);
-              return { name: p.name.slice(0, 127), quantity: String(l.qty), category: "PHYSICAL_GOODS",
+              /* options + nameplate text go in the item NAME too, because PayPal's payment email shows the name but not the description */
+              const extra = clean(opts.map(o => o.split(": ")[1]).join(", ") + (l.notes ? " | " + l.notes : ""), 127);
+              const nm = extra ? (p.name.slice(0, Math.max(20, 124 - extra.length)) + " - " + extra).slice(0, 127) : p.name.slice(0, 127);
+              return { name: nm, quantity: String(l.qty), category: "PHYSICAL_GOODS",
                 unit_amount: { currency_code: "USD", value: unit.toFixed(2) },
-                description: clean(opts.map(o => o.split(": ")[1]).join(", ") + (l.notes ? " | " + l.notes : ""), 127) };
+                description: extra };
             })
           }],
           application_context: { brand_name: SETTINGS.BRAND, shipping_preference: "GET_FROM_FILE", user_action: "PAY_NOW" }
