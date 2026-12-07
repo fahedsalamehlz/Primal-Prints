@@ -459,6 +459,18 @@ const PRODUCTS = [
     notes: true, notesRequired: true, notesHint: "Name plate text, 2 lines (e.g. Ofc. J. Smith / Badge 1234)"
   },
   {
+    id: "subdued-coasters", cat: "desk",
+    name: "Subdued American Flag Coaster Set",
+    blurb: "Four tan subdued American flag coasters in a round caddy with a custom two-line name plate, like SGT. J. SMITH / U.S. ARMY or THE MARTINEZ FAMILY / EST. 2026. PETG, cork backed.",
+    specs: ["4 tan coasters", "Cork backed", "2-line name plate", "PETG"],
+    price: 30.00, ship: 7,
+    images: ["photos/mancave_coasters.jpg", "photos/mancave_coaster.jpg"],
+    texts: [
+      { label: "Name plate line 1", short: "Line 1", hint: "e.g. SGT. J. SMITH (up to 18)", max: 18 },
+      { label: "Name plate line 2", short: "Line 2", hint: "e.g. U.S. ARMY (up to 18)", max: 18 }
+    ]
+  },
+  {
     id: "name-coasters", cat: "desk",
     name: "Personalized Coaster Holder",
     blurb: "A round coaster caddy with a two-line name plate — name, rank, badge number or unit. Reticle, bullseye or thin blue line coasters.",
