@@ -590,14 +590,25 @@ function openFromMetaCheckout() {
   const raw = new URLSearchParams(location.search).get("products");
   if (raw) { try { history.replaceState(null, "", location.pathname); } catch (e) {} }
   if (!raw) return false;
-  metaQueue = raw.split(",").map(s => decodeURIComponent(s.split(":")[0] || "").trim()).filter(id => byId[id]);
-  if (!metaQueue.length) return false;
-  metaActive = true;
+  const want = raw.split(",").map(s => { const [a, b] = s.split(":"); return { id: decodeURIComponent(a || "").trim(), qty: Math.max(1, parseInt(b, 10) || 1) }; }).filter(w => byId[w.id] && !byId[w.id].sold);
+  if (!want.length) return false;
+  /* items with no choices to make go straight into the cart; items with options or personalization open so the buyer can choose */
+  want.forEach(w => { const p = byId[w.id];
+    if (!(p.options || []).length && !(p.texts || []).length && !notesRequired(p, [])) {
+      const q = Math.min(maxQty(p) || 1, w.qty), same = cart.find(l => l.id === w.id && !l.notes);
+      if (same) same.qty = Math.min(maxQty(p) || 1, same.qty + q); else cart.push({ id: w.id, picks: [], notes: "", qty: q });
+    } else metaQueue.push(w);
+  });
+  saveCart(); metaActive = true;
   if (metaQueue.length > 1) toast("Choose your options for each item, then add it to your cart");
-  openProduct(metaQueue.shift());
+  nextMetaItem(true);
   return true;
 }
-function nextMetaItem() { if (!metaActive) return; if (metaQueue.length) setTimeout(() => openProduct(metaQueue.shift()), 400); else { metaActive = false; setTimeout(openCart, 400); } }
+function nextMetaItem(first) {
+  if (!metaActive) return;
+  if (metaQueue.length) { const w = metaQueue.shift(); setTimeout(() => { openProduct(w.id); const q = document.getElementById("m-qty"); if (q) q.value = Math.min(maxQty(byId[w.id]) || 1, w.qty); }, first ? 0 : 400); }
+  else { metaActive = false; setTimeout(openCart, first ? 0 : 400); }
+}
 function openFromHash() {
   if (openFromMetaCheckout()) return;
   const id = decodeURIComponent(location.hash.slice(1)) || new URLSearchParams(location.search).get("item") || "";
