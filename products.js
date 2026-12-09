@@ -281,6 +281,20 @@ const PRODUCTS = [
     notes: true, notesHint: "Custom nameplate text, up to 12 letters (e.g. DETENTION, ARMY, NAVY)"
   },
   {
+    id: "shield-coin-11", cat: "duty",
+    name: "Thin Line Challenge Coin Display Stand (11 Coins, Custom Name)",
+    blurb: "A shield-shaped desk stand that holds 11 challenge coins on three shelves, with a thin line across the top and your name and badge or unit number on a raised nameplate. Pick the nameplate, lettering and thin line colors. Top row fits coins up to about 2 in and shaped coins; the middle and bottom rows fit standard coins up to 1.75 in only. Coins not included.",
+    specs: ["Holds 11 coins", "Top row up to 2 in", "Lower rows up to 1.75 in", "Custom name"],
+    price: 49.99, ship: 7,
+    images: ["photos/coin-stand-11_1.jpg", "photos/coin-stand-11_2.jpg", "photos/coin-stand-11_3.jpg", "photos/coin-stand-11_4.jpg"],
+    options: [
+      { label: "Nameplate Color", choices: [ { name: "Black" }, { name: "Wood" } ] },
+      { label: "Name Text Color", choices: ["Blue", "Red", "Gray", "Wood", "Green"].map((name) => ({ name })) },
+      { label: "Thin Line Color", choices: ["Blue", "Red", "Gray", "Wood", "Green"].map((name) => ({ name })) }
+    ],
+    notes: true, notesRequired: true, notesLabel: "Nameplate text", notesHint: "Name and badge or unit number, up to 16 characters (e.g. Sgt. Smith #1234)"
+  },
+  {
     id: "halligan-coin", cat: "duty", featured: true, featuredRank: 2,
     name: "Halligan Bar Challenge Coin Display",
     blurb: "A challenge coin display built around the fire service's most iconic tool. A Halligan bar in red, gray or wood tone rides on two posts above angled coin slots, with a matching snap-in FIRE nameplate up front, or your own station, engine or ladder number. Small holds 5 coins in one row; Large holds 10 in two staggered rows so every coin shows. A strong academy graduation, promotion, retirement or station gift.",
@@ -571,6 +585,7 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "9mm-box": "4592086667",
     "tbl-flag": "4612804280",
     "shield-coin": "4617384551",
+    "shield-coin-11": "4635706586",
     "halligan-coin": "4620656453",
     "coin-rack": "4606621583",
     "bodycam-dock": "4600268026",
