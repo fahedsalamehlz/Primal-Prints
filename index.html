@@ -345,7 +345,14 @@
     <div class="drawer-head"><h3 id="cart-title">Your cart</h3><button class="x" type="button" data-close aria-label="Close">&times;</button></div>
     <div class="drawer-items" id="cart-items"></div>
     <div class="drawer-foot" id="cart-foot">
+      <form id="c-code-form" style="display:flex;gap:6px;margin-bottom:6px">
+        <label for="c-code" class="sr-only" style="position:absolute;left:-9999px">Coupon code</label>
+        <input id="c-code" type="text" autocomplete="off" autocapitalize="characters" maxlength="30" placeholder="Coupon code" style="flex:1;min-width:0;background:#101010;border:1px solid var(--line2);border-radius:5px;padding:9px 11px;font-size:15px;color:var(--text)">
+        <button class="btn small" type="submit">Apply</button>
+      </form>
+      <p id="c-code-msg" class="fine" role="status" style="margin:0 0 6px"></p>
       <div class="sum"><span>Subtotal</span><span id="c-sub"></span></div>
+      <div class="sum" id="c-disc-row" hidden><span id="c-disc-label">Coupon</span><span id="c-disc" style="color:#7bd88f"></span></div>
       <div class="sum"><span>Shipping</span><span id="c-ship"></span></div>
       <div class="sum total"><span>Total</span><span id="c-total"></span></div>
       <label class="c-phone" style="display:grid;gap:4px;font-size:13.5px;margin-top:6px">Phone number <span class="fine" style="display:inline">(optional, only used if we have a question about your order)</span>
@@ -369,7 +376,7 @@
 <script src="sale.js?v=10"></script>
 <script src="holiday.js?v=1"></script>
 <script src="uet.js?v=1"></script>
-<script src="app.js?v=35"></script>
+<script src="app.js?v=36"></script>
 <script src="omnisend.js?v=2"></script>
 </body>
 </html>

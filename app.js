@@ -288,11 +288,39 @@ function approveOrder(data, actions) {
       });
       }
 
+/* ---------- coupon codes ----------
+   Codes are stored only as SHA-256 hashes, so the code itself never appears in this file.
+   off = dollars off the subtotal, min = minimum subtotal (after any sale prices). */
+const COUPONS = [
+  { h: "e8a026af04d796aef39990759da91ae99332b5d294bb404ece9f5e532b88eb02", off: 40, min: 200 }
+];
+let coupon = null;
+try { coupon = JSON.parse(localStorage.getItem("pp_coupon") || "null"); } catch (e) {}
+if (coupon && !COUPONS.some(c => c.h === coupon.h)) coupon = null;
+async function hashCode(code) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(code));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+async function applyCoupon() {
+  const inp = $("#c-code"), msg = $("#c-code-msg");
+  const code = (inp.value || "").trim().toUpperCase();
+  if (!code) { msg.textContent = "Enter a code."; return; }
+  const h = await hashCode(code), c = COUPONS.find(x => x.h === h);
+  if (!c) { msg.textContent = "That code isn't valid."; return; }
+  coupon = { h: c.h, code };
+  try { localStorage.setItem("pp_coupon", JSON.stringify(coupon)); } catch (e) {}
+  inp.value = ""; renderCart();
+}
+function removeCoupon() { coupon = null; try { localStorage.removeItem("pp_coupon"); } catch (e) {} renderCart(); }
+function couponInfo() { return coupon ? COUPONS.find(c => c.h === coupon.h) || null : null; }
+
 function totals() {
   let sub = 0, ship = 0;
   cart.forEach(l => { const { p, unit } = lineInfo(l); sub += unit * l.qty; ship = Math.max(ship, p.ship || 0); });
   sub = Math.round(sub * 100) / 100;
-  return { sub, ship, total: Math.round((sub + ship) * 100) / 100 };
+  const c = couponInfo();
+  const disc = c && sub >= c.min ? Math.min(c.off, sub) : 0;
+  return { sub, ship, disc, total: Math.round((sub - disc + ship) * 100) / 100 };
 }
 
 function addToCart() {
@@ -348,6 +376,15 @@ function renderCart() {
   $("#c-sub").textContent = money(t.sub);
   $("#c-ship").textContent = t.ship ? money(t.ship) : "Free";
   $("#c-total").textContent = money(t.total);
+  const c = couponInfo(), row = $("#c-disc-row"), msg = $("#c-code-msg");
+  if (row) {
+    row.hidden = !c;
+    if (c) {
+      $("#c-disc-label").innerHTML = "Coupon " + esc(coupon.code) + ' <button type="button" data-rm-coupon style="background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:12px;padding:0 4px">remove</button>';
+      $("#c-disc").textContent = t.disc ? "−" + money(t.disc) : "—";
+      msg.textContent = t.disc ? "" : "Code " + coupon.code + " needs a subtotal of " + money(c.min) + " or more.";
+    } else if (msg.textContent.startsWith("Code ")) msg.textContent = "";
+  }
 }
 
 /* ---------- checkout ---------- */
@@ -356,7 +393,7 @@ function orderSummary() {
   return cart.map(l => {
     const { p, opts, unit } = lineInfo(l);
     return `${l.qty} x ${p.name} — ${money(unit)} each\n   ${opts.join("; ")}${l.notes ? "\n   Notes: " + l.notes : ""}`;
-  }).join("\n\n") + `\n\nSubtotal: ${money(t.sub)}\nShipping: ${t.ship ? money(t.ship) : "Free"}\nTotal: ${money(t.total)}`;
+  }).join("\n\n") + `\n\nSubtotal: ${money(t.sub)}${t.disc ? `\nCoupon ${coupon.code}: -${money(t.disc)}` : ""}\nShipping: ${t.ship ? money(t.ship) : "Free"}\nTotal: ${money(t.total)}`;
 }
 
 let paypalLoaded = false, paypalRendered = false;
@@ -380,10 +417,11 @@ function setupCheckout() {
         return actions.order.create({
           intent: "CAPTURE",
           purchase_units: [{
-            description: SETTINGS.BRAND + " order",
+            description: SETTINGS.BRAND + " order" + (t.disc ? " (coupon " + coupon.code + ")" : ""),
             amount: { currency_code: "USD", value: t.total.toFixed(2),
               breakdown: { item_total: { currency_code: "USD", value: t.sub.toFixed(2) },
-                           shipping: { currency_code: "USD", value: t.ship.toFixed(2) } } },
+                           shipping: { currency_code: "USD", value: t.ship.toFixed(2) },
+                           ...(t.disc ? { discount: { currency_code: "USD", value: t.disc.toFixed(2) } } : {}) } },
             items: cart.map(l => {
               const { p, opts, unit } = lineInfo(l);
               /* options + nameplate text go in the item NAME too, because PayPal's payment email shows the name but not the description */
@@ -585,6 +623,8 @@ $("#m-options").addEventListener("input", (e) => { if (e.target.dataset.text) e.
 $("#m-form").addEventListener("submit", (e) => { e.preventDefault(); addToCart(); });
 $("#cart-open").addEventListener("click", openCart);
 $("#email-order").addEventListener("click", emailOrder);
+$("#c-code-form").addEventListener("submit", (e) => { e.preventDefault(); applyCoupon(); });
+$("#c-disc-row").addEventListener("click", (e) => { if (e.target.closest("[data-rm-coupon]")) removeCoupon(); });
 $("#custom-form").addEventListener("submit", submitCustom);
 $("#search").addEventListener("input", renderGrid);
 
