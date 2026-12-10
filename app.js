@@ -263,7 +263,7 @@ function loadCart() {
 }
 let cart = loadCart();
 let fixIdx = null;
-function saveCart() { try { localStorage.setItem(SETTINGS.CART_KEY, JSON.stringify(cart)); } catch (e) {} renderCart(); }
+function saveCart() { try { localStorage.setItem(SETTINGS.CART_KEY, JSON.stringify(cart)); } catch (e) {} if (typeof cartSinceTrack === "function") cartSinceTrack(); renderCart(); }
 
 const lineInfo = (l) => {
   const p = byId[l.id];
@@ -282,6 +282,8 @@ function approveOrder(data, actions) {
         notifyOrder(summary, total, details, data);
         track("Purchase", { content_ids: ids, content_type: "product", num_items: items, value: total });
         armanetPurchase(details && details.id, t0, aItems);
+        if (coupon && coupon.code === CART5.code) { const o = lsGet("pp_cart5"); if (o) { o.used = true; lsSet("pp_cart5", o); } }
+        coupon = null; lsSet("pp_coupon", null);
         cart = []; saveCart(); hide("#cart");
         toast("Order placed — thank you!");
         setTimeout(() => { alert("Thank you! Your order is confirmed. You'll get a PayPal receipt by email, and we'll email you when it ships."); gcrOptIn(details); }, 300);
@@ -291,12 +293,49 @@ function approveOrder(data, actions) {
 /* ---------- coupon codes ----------
    Codes are stored only as SHA-256 hashes, so the code itself never appears in this file.
    off = dollars off the subtotal, min = minimum subtotal (after any sale prices). */
+/* ---------- left-in-cart 5% offer ----------
+   If a shopper comes back 3+ hours after first adding to their cart (cart still full), they get
+   code CART5: 5% off full-price items only (never stacks with a sale), good 7 days, this browser only.
+   Turns on Dec 25, 2026 (Arizona) once the holiday sale is over. */
+const CART5 = { code: "CART5", pct: 5, starts: Date.parse("2026-12-25T00:00:00-07:00"), delayMs: 3 * 3600e3, validMs: 7 * 86400e3 };
+const lsGet = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const cart5Offer = () => { const o = lsGet("pp_cart5"); return o && !o.used && Date.now() < o.exp ? o : null; };
+const onSale = (p) => !!(window.SALE_ACTIVE && p.saleF && p.saleF < 1);
+function cartSinceTrack() { if (!cart.length) lsSet("pp_cart_since", null); else if (!lsGet("pp_cart_since")) lsSet("pp_cart_since", Date.now()); }
+function checkCart5() {
+  cartSinceTrack();
+  const now = Date.now(), since = lsGet("pp_cart_since");
+  if (!cart.length || now < CART5.starts) return;
+  if (!lsGet("pp_cart5") && since && now - since >= CART5.delayMs) lsSet("pp_cart5", { exp: now + CART5.validMs });
+  const o = cart5Offer();
+  if (!o || (coupon && coupon.code === CART5.code)) return;
+  try { if (sessionStorage.getItem("pp_cart5_seen")) return; sessionStorage.setItem("pp_cart5_seen", "1"); } catch (e) {}
+  showCart5Banner(o);
+}
+function showCart5Banner(o) {
+  if (document.getElementById("cart5-bar")) return;
+  const d = new Date(o.exp).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const bar = document.createElement("div");
+  bar.id = "cart5-bar"; bar.setAttribute("role", "status");
+  bar.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;max-width:560px;margin:0 auto;background:#141414;color:#f4f4f4;border:1px solid #d32f2f;border-radius:10px;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-shadow:0 8px 24px rgba(0,0,0,.5);font-size:15px";
+  bar.innerHTML = '<div style="flex:1;min-width:200px"><b>Still thinking it over?</b> Here\'s 5% off the full-price items in your cart with code <b>CART5</b>, good through ' + esc(d) + '.</div>' +
+    '<button type="button" data-c5-apply class="btn small">Apply 5% off</button>' +
+    '<button type="button" data-c5-close aria-label="Close" style="background:none;border:0;color:#bbb;font-size:22px;cursor:pointer;padding:0 4px">&times;</button>';
+  bar.addEventListener("click", (e) => {
+    if (e.target.closest("[data-c5-apply]")) { useCart5(); bar.remove(); openCart(); }
+    else if (e.target.closest("[data-c5-close]")) bar.remove();
+  });
+  document.body.appendChild(bar);
+}
+function useCart5() { coupon = { code: CART5.code }; lsSet("pp_coupon", coupon); renderCart(); }
+
 const COUPONS = [
   { h: "b1a84f796f327f1fcb3d902bfad3659669b296f09852001545dfb57f2e2c8d85", off: 40, min: 0 }  /* one-time $40 code, Dec 2026 — remove after it is used */
 ];
 let coupon = null;
 try { coupon = JSON.parse(localStorage.getItem("pp_coupon") || "null"); } catch (e) {}
-if (coupon && !COUPONS.some(c => c.h === coupon.h)) coupon = null;
+if (coupon && coupon.code !== CART5.code && !COUPONS.some(c => c.h === coupon.h)) coupon = null;
 async function hashCode(code) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(code));
   return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
@@ -305,6 +344,7 @@ async function applyCoupon() {
   const inp = $("#c-code"), msg = $("#c-code-msg");
   const code = (inp.value || "").trim().toUpperCase();
   if (!code) { msg.textContent = "Enter a code."; return; }
+  if (code === CART5.code) { if (cart5Offer()) { inp.value = ""; useCart5(); } else msg.textContent = "That code isn't valid or has expired."; return; }
   const h = await hashCode(code), c = COUPONS.find(x => x.h === h);
   if (!c) { msg.textContent = "That code isn't valid."; return; }
   coupon = { h: c.h, code };
@@ -312,14 +352,21 @@ async function applyCoupon() {
   inp.value = ""; renderCart();
 }
 function removeCoupon() { coupon = null; try { localStorage.removeItem("pp_coupon"); } catch (e) {} renderCart(); }
-function couponInfo() { return coupon ? COUPONS.find(c => c.h === coupon.h) || null : null; }
+function couponInfo() {
+  if (!coupon) return null;
+  if (coupon.code === CART5.code) return cart5Offer() ? { pct: CART5.pct, min: 0, fullPriceOnly: true } : null;
+  return COUPONS.find(c => c.h === coupon.h) || null;
+}
 
 function totals() {
   let sub = 0, ship = 0;
   cart.forEach(l => { const { p, unit } = lineInfo(l); sub += unit * l.qty; ship = Math.max(ship, p.ship || 0); });
   sub = Math.round(sub * 100) / 100;
   const c = couponInfo();
-  const disc = c && sub >= c.min ? Math.min(c.off, sub) : 0;
+  let disc = 0;
+  if (c && c.pct) cart.forEach(l => { const { p, unit } = lineInfo(l); if (!(c.fullPriceOnly && onSale(p))) disc += unit * l.qty * c.pct / 100; });
+  else if (c && sub >= c.min) disc = Math.min(c.off, sub);
+  disc = Math.round(disc * 100) / 100;
   return { sub, ship, disc, total: Math.round((sub - disc + ship) * 100) / 100 };
 }
 
@@ -382,7 +429,7 @@ function renderCart() {
     if (c) {
       $("#c-disc-label").innerHTML = "Coupon " + esc(coupon.code) + ' <button type="button" data-rm-coupon style="background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:12px;padding:0 4px">remove</button>';
       $("#c-disc").textContent = t.disc ? "−" + money(t.disc) : "—";
-      msg.textContent = t.disc ? "" : "Code " + coupon.code + " needs a subtotal of " + money(c.min) + " or more.";
+      msg.textContent = t.disc ? "" : (c.pct ? "Code " + coupon.code + " only applies to items that aren't already on sale." : "Code " + coupon.code + " needs a subtotal of " + money(c.min) + " or more.");
     } else if (msg.textContent.startsWith("Code ")) msg.textContent = "";
   }
 }
@@ -629,6 +676,8 @@ $("#custom-form").addEventListener("submit", submitCustom);
 $("#search").addEventListener("input", renderGrid);
 
 renderFeatured(); renderTabs(); renderGrid(); renderSeconds(); renderBench(); renderCart();
+checkCart5();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkCart5(); });
 
 /* ---------- direct product links (e.g. primalprints3d.com/#shield-coin) ---------- */
 /* Meta / Instagram Shop checkout links: /checkout?products=ID:QTY,ID:QTY
