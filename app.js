@@ -292,7 +292,7 @@ function approveOrder(data, actions) {
    Codes are stored only as SHA-256 hashes, so the code itself never appears in this file.
    off = dollars off the subtotal, min = minimum subtotal (after any sale prices). */
 const COUPONS = [
-  { h: "e8a026af04d796aef39990759da91ae99332b5d294bb404ece9f5e532b88eb02", off: 40, min: 200 }
+  { h: "258e75c69a5d13b1ead91b470d8ecb8ab94009245ff32627330cca942073489e", off: 40, min: 0 }  /* one-time $40 code, Dec 2026 — remove after it is used */
 ];
 let coupon = null;
 try { coupon = JSON.parse(localStorage.getItem("pp_coupon") || "null"); } catch (e) {}
