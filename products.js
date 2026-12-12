@@ -378,19 +378,6 @@ const PRODUCTS = [
     notes: true, notesHint: "Engraving text (if you chose the engraved base)"
   },
   {
-    id: "badge-ornament", cat: "christmas",
-    name: "Personalized Police Badge Ornament",
-    blurb: "A two-color badge ornament with name, badge number and year. Shield or 7-point star, with a clip included.",
-    specs: ["8 colors", "Clip included"],
-    price: 11.99, ship: 7,
-    images: ["6e6918/8705596927_pl6h", "f51e3f/8657771858_fu45", "01ace7/8705596901_kav8", "6a7278/8705596899_ocav"].map(img),
-    options: [
-      { label: "Color", choices: ["Black", "Blue", "Red", "Green", "White", "Pink", "Yellow", "Orange"].map(n => ({ name: n })) },
-      { label: "Shape", choices: [ { name: "Shield" }, { name: "7-Point Star" } ] }
-    ],
-    notes: true, notesRequired: true, notesHint: "Name, badge number and year"
-  },
-  {
     id: "gift-card-can", cat: "christmas",
     name: "Mini Ammo Can Gift Card Holder",
     blurb: "A mini ammo can that holds a gift card or cash, with a holiday saying on the front. Great stocking stuffer.",
@@ -594,7 +581,6 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "card-holder": "4572398753",
     "tbl-tree": "4603462307",
     "tbl-tree-name": "4601869823",
-    "badge-ornament": "4592922499",
     "gift-card-can": "4596937388",
     "edc-valet-tray": "4624880741",
     "edc-valet-tray-xl": "4625187553",

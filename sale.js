@@ -14,7 +14,7 @@ const SALE_GROUPS = [
   { percent: 15, start: "2026-11-18", end: "2026-12-02", ids: ["halligan-coin"] },                  // Etsy HALLIGAN15
   { percent: 15, start: "2026-11-12", end: "2026-12-24", ids: [                                     // Etsy HOLIDAY15B
       "tbl-coasters", "card-holder", "name-coasters", "ammo-coasters", "ipsc-coasters",
-      "ammo-can", "badge-ornament", "bodycam-dock", "tbl-tree-name", "tbl-tree", "coin-rack",
+      "ammo-can", "bodycam-dock", "tbl-tree-name", "tbl-tree", "coin-rack",
       "narcan-visor", "syringe-organizer", "syringe-stand"] }
 ];
 const SALE_BANNER = {
