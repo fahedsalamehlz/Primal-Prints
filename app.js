@@ -281,6 +281,7 @@ function approveOrder(data, actions) {
         return actions.order.capture().then((details) => {
         notifyOrder(summary, total, details, data);
         track("Purchase", { content_ids: ids, content_type: "product", num_items: items, value: total });
+        try { if (window.gtag) window.gtag("event", "conversion", { send_to: "AW-18624368202/VUkcCM-Cn80dEMqc5bBF", value: +(+total).toFixed(2), currency: "USD", transaction_id: (details && details.id) || "" }); } catch (e) {}
         armanetPurchase(details && details.id, t0, aItems);
         if (coupon && coupon.code === CART5.code) { const o = lsGet("pp_cart5"); if (o) { o.used = true; lsSet("pp_cart5", o); } }
         coupon = null; lsSet("pp_coupon", null);
