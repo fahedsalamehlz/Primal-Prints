@@ -397,7 +397,7 @@ const PRODUCTS = [
   {
     id: "edc-valet-tray", cat: "desk", featured: true, featuredRank: 0,
     name: "Personalized EDC Valet Tray with Charging Phone Stand",
-    blurb: "Keeps your phone, wallet, keys, watch, knife and flashlight in one place on the nightstand or desk, and charges your phone while it sits. Your cable runs under the tray and comes up through the floor of the stand, so the phone sits right on its plug. Fits large phones in most cases, including rugged cases. Wide flashlight / knife channel, big wallet and watch pockets that run back past the stand, and a small pocket for pens or change. Snap-in Thin Blue Line flag and custom name plate, no glue. Charging cable not included.",
+    blurb: "Keeps your phone, wallet, keys, watch, knife and flashlight in one place on the nightstand or desk, and charges your phone while it sits. Your cable runs under the tray and comes up through the floor of the stand, so the phone sits right on its plug. Fits large phones in most cases, including rugged cases. Wide flashlight / knife channel, big wallet and watch pockets that run back past the stand, and a small pocket for pens or change. Snap-in flag (Thin Blue Line or American red, white & blue) and custom name plate, no glue. Charging cable not included.",
     specs: ["Charging phone stand", "Snap-in TBL flag + name plate", "8.5 x 6.7 x 2.9 in", "PETG"],
     price: 34.99, ship: 7,
     images: ["edc-tray_1.jpg", "edc-tray_2.jpg", "edc-tray_3.jpg"],
@@ -410,11 +410,12 @@ const PRODUCTS = [
   {
     id: "edc-valet-tray-xl", cat: "desk",
     name: "Personalized EDC Valet Tray XL with Charging Phone Stand + Sunglasses Stand",
-    blurb: "Everything the original tray does, plus a built-in sunglasses stand. Your phone charges in the stand: the cable runs under the tray and comes up through the floor, so the phone sits right on its plug, and it fits large phones in most cases, including rugged cases. The nose-shaped glasses post in the back corner holds folded sunglasses by the bridge, with the folded arms resting on its back slope so they don't tip, and it fits Ray-Ban and Oakley style frames. Wider flashlight / knife channel, big wallet and watch pockets, and a pocket for pens or change. Snap-in Thin Blue Line flag and custom name plate, no glue. Charging cable not included.",
-    specs: ["Charging phone stand", "Sunglasses stand", "Snap-in TBL flag + name plate", "9.9 x 6.7 x 3.5 in", "PETG"],
+    blurb: "Everything the original tray does, plus a built-in sunglasses stand. Your phone charges in the stand: the cable runs under the tray and comes up through the floor, so the phone sits right on its plug, and it fits large phones in most cases, including rugged cases. The glasses post in the back corner holds sunglasses two ways: balance them on the nose, or hang them by the arms in the back nook, with a lip that keeps them from sliding out. Fits Ray-Ban and Oakley style frames. Wider flashlight / knife channel, big wallet and watch pockets, and a pocket for pens or change. Snap-in flag (Thin Blue Line or American red, white & blue) and custom name plate, no glue. Charging cable not included.",
+    specs: ["Charging phone stand", "Sunglasses stand", "Snap-in TBL or US flag + name plate", "9.9 x 6.7 x 3.5 in", "PETG"],
     price: 44.99, ship: 7,
-    images: ["edc-tray-xl_1.jpg", "edc-tray-xl_2.jpg", "edc-tray-xl_3.jpg"],
+    images: ["edc-tray-xl_4.jpg", "edc-tray-xl_5.jpg", "edc-tray-xl_6.jpg", "edc-tray-xl_7.jpg", "edc-tray-xl_8.jpg", "edc-tray-xl_1.jpg", "edc-tray-xl_2.jpg", "edc-tray-xl_3.jpg"],
     options: [
+      { label: "Flag", choices: [ { name: "Thin Blue Line" }, { name: "American (red, white & blue)" } ] },
       { label: "Name text color", choices: [ { name: "Blue (on black plate)" }, { name: "Red (on black plate)" }, { name: "Gray (on black plate)" }, { name: "Black (on gray plate)" } ] }
     ],
     notes: true, notesRequired: true,
