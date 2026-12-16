@@ -1,0 +1,74 @@
+/* =====================================================================
+   PRIMAL PRINTS — LIVE SHIPPING RATES (Cloudflare Worker)
+   The website asks this worker for a USPS rate; the worker asks Shippo.
+   Your Shippo key lives ONLY here, as a Worker secret — never on the site.
+
+   Set in Cloudflare (Workers > your worker > Settings > Variables):
+     SHIPPO_KEY  (Secret)  your Shippo LIVE API token  "shippo_live_..."
+     FROM_ZIP    (Text)    ZIP you ship from, e.g. 85284
+     FROM_CITY   (Text)    e.g. Tempe
+     FROM_STATE  (Text)    e.g. AZ
+   ===================================================================== */
+const ALLOWED_ORIGINS = ["https://primalprints3d.com", "https://www.primalprints3d.com"];
+const PREFERRED = ["usps_ground_advantage", "usps_priority"];   // first one found wins
+
+export default {
+  async fetch(request, env, ctx) {
+    const origin = request.headers.get("Origin") || "";
+    const cors = {
+      "Access-Control-Allow-Origin": ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0],
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
+      "Vary": "Origin"
+    };
+    const reply = (obj, status = 200) =>
+      new Response(JSON.stringify(obj), { status, headers: { ...cors, "Content-Type": "application/json" } });
+
+    if (request.method === "OPTIONS") return new Response(null, { headers: cors });
+    if (request.method !== "POST") return reply({ error: "POST only" }, 405);
+    if (!ALLOWED_ORIGINS.includes(origin)) return reply({ error: "origin not allowed" }, 403);
+
+    let q;
+    try { q = await request.json(); } catch (e) { return reply({ error: "bad json" }, 400); }
+    const zip = String(q.zip || "").trim().slice(0, 5);
+    const oz = Number(q.oz), l = Number(q.l), w = Number(q.w), h = Number(q.h);
+    if (!/^\d{5}$/.test(zip)) return reply({ error: "Enter a 5-digit U.S. ZIP code" }, 400);
+    if (!(oz > 0 && oz <= 1120 && l > 0 && w > 0 && h > 0 && l <= 60 && w <= 60 && h <= 60))
+      return reply({ error: "bad package" }, 400);
+
+    // cache identical quotes for 12 hours (saves Shippo calls)
+    const cacheKey = new Request("https://rates.cache/" + [zip, Math.ceil(oz), Math.ceil(l), Math.ceil(w), Math.ceil(h)].join("/"));
+    const cache = caches.default;
+    const hit = await cache.match(cacheKey);
+    if (hit) { const j = await hit.json(); return reply(j); }
+
+    const body = {
+      address_from: { city: env.FROM_CITY, state: env.FROM_STATE, zip: env.FROM_ZIP, country: "US" },
+      address_to: { zip, country: "US" },
+      parcels: [{ length: String(l), width: String(w), height: String(h), distance_unit: "in",
+                  weight: String(Math.ceil(oz)), mass_unit: "oz" }],
+      async: false
+    };
+    let data;
+    try {
+      const r = await fetch("https://api.goshippo.com/shipments/", {
+        method: "POST",
+        headers: { "Authorization": "ShippoToken " + env.SHIPPO_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      data = await r.json();
+    } catch (e) { return reply({ error: "rate service unavailable" }, 502); }
+
+    const rates = (data && data.rates) || [];
+    const usps = rates.filter(r => (r.provider || "").toUpperCase() === "USPS");
+    let pick = null;
+    for (const tok of PREFERRED) { pick = usps.find(r => r.servicelevel && r.servicelevel.token === tok); if (pick) break; }
+    if (!pick && usps.length) pick = usps.sort((a, b) => a.amount - b.amount)[0];
+    if (!pick) return reply({ error: "no USPS rate for that ZIP" }, 502);
+
+    const out = { zip, amount: Math.round(Number(pick.amount) * 100) / 100,
+                  service: (pick.servicelevel && pick.servicelevel.name) || "USPS", days: pick.estimated_days || null };
+    ctx.waitUntil(cache.put(cacheKey, new Response(JSON.stringify(out), { headers: { "Cache-Control": "max-age=43200" } })));
+    return reply(out);
+  }
+};

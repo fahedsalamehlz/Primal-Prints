@@ -10,7 +10,10 @@ const SETTINGS = {
   WEB3FORMS_KEY: "669ec221-2130-4f5b-a39d-048bfd3c1759",   // Web3Forms public access key (emails go to orders@primalprints3d.com)
   CUSTOM_EMAIL: "custom@primalprints3d.com",
   BRAND: "Primal Prints",
-  CART_KEY: "pp_cart_v2"
+  CART_KEY: "pp_cart_v2",
+  // Live USPS shipping: paste your Cloudflare Worker URL here (see shipping-worker/README.md).
+  // Leave "" to keep the flat shipping from products.js.
+  SHIP_RATE_URL: ""
 };
 
 /* ---------- helpers ---------- */
@@ -359,9 +362,40 @@ function couponInfo() {
   return COUPONS.find(c => c.h === coupon.h) || null;
 }
 
+/* ---------- live shipping (only when SETTINGS.SHIP_RATE_URL is set and every item has a pkg) ---------- */
+let shipQuote = null; try { shipQuote = JSON.parse(localStorage.getItem("pp_shipq") || "null"); } catch (e) {}
+function liveShipOn() { return !!SETTINGS.SHIP_RATE_URL && cart.length > 0 && cart.every(l => (lineInfo(l).p || {}).pkg) && !hasFreeShipItem(); }
+function cartPkg() {
+  let oz = 0, L = 0, W = 0, H = 0;
+  cart.forEach(x => { const k = lineInfo(x).p.pkg, d = [k.l, k.w, k.h].sort((a, b) => b - a);
+    oz += k.oz * x.qty; L = Math.max(L, d[0]); W = Math.max(W, d[1]); H += d[2] * x.qty; });
+  return { oz, l: L, w: W, h: Math.min(H, 60) };
+}
+function cartSig() { const k = cartPkg(); return [k.oz, k.l, k.w, k.h].join("x"); }
+function liveShip() { return liveShipOn() && shipQuote && shipQuote.sig === cartSig() ? shipQuote.amount : null; }
+function flatShip() { let s = 0; cart.forEach(l => { s = Math.max(s, (lineInfo(l).p || {}).ship || 0); }); return s; }
+function getShipQuote() {
+  const inp = document.getElementById("c-zip"), zip = ((inp && inp.value) || "").replace(/\D/g, "").slice(0, 5);
+  const note = document.getElementById("c-ship-note");
+  if (zip.length !== 5) { if (note) note.textContent = "Enter a 5-digit U.S. ZIP code."; return; }
+  if (note) note.textContent = "Getting USPS rate…";
+  const sig = cartSig(), k = cartPkg();
+  fetch(SETTINGS.SHIP_RATE_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ zip, oz: k.oz, l: k.l, w: k.w, h: k.h }) })
+    .then(r => r.json().then(j => ({ ok: r.ok, j })))
+    .then(({ ok, j }) => {
+      if (!ok || typeof j.amount !== "number") throw new Error((j && j.error) || "rate error");
+      shipQuote = { zip, sig, amount: j.amount, service: j.service || "USPS" };
+    })
+    .catch(() => { shipQuote = { zip, sig, amount: flatShip(), service: "Standard shipping", fallback: true }; })
+    .then(() => { try { localStorage.setItem("pp_shipq", JSON.stringify(shipQuote)); } catch (e) {} renderCart(); });
+}
+document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("[data-ship-quote]")) { e.preventDefault(); getShipQuote(); } });
+document.addEventListener("keydown", (e) => { if (e.target && e.target.id === "c-zip" && e.key === "Enter") { e.preventDefault(); getShipQuote(); } });
+
 function totals() {
   let sub = 0, ship = 0;
   cart.forEach(l => { const { p, unit } = lineInfo(l); sub += unit * l.qty; ship = Math.max(ship, p.ship || 0); });
+  if (liveShipOn()) { const ls = liveShip(); ship = ls === null ? 0 : ls; }
   sub = Math.round(sub * 100) / 100;
   const c = couponInfo();
   let disc = 0;
@@ -422,8 +456,11 @@ function renderCart() {
   }).join("");
   const t = totals();
   $("#c-sub").textContent = money(t.sub);
-  $("#c-ship").textContent = t.ship ? money(t.ship) : "Free";
-  $("#c-total").textContent = money(t.total);
+  if (liveShipOn()) {
+    const q = liveShip(), z = (shipQuote && shipQuote.zip) || "";
+    $("#c-ship").innerHTML = `<span style="display:inline-flex;gap:6px;align-items:center"><input id="c-zip" inputmode="numeric" maxlength="5" placeholder="ZIP" value="${esc(z)}" style="width:70px;padding:4px 6px;border-radius:6px;border:1px solid var(--line);background:var(--panel);color:#fff"><button type="button" class="btn small" data-ship-quote style="padding:4px 10px">${q === null ? "Get rate" : "Update"}</button><b>${q === null ? "" : money(q)}</b></span><div id="c-ship-note" class="fine" style="margin-top:4px">${q === null ? "Enter your ZIP for the exact USPS shipping cost." : esc(shipQuote.service) + " to " + esc(z)}</div>`;
+  } else $("#c-ship").textContent = t.ship ? money(t.ship) : "Free";
+  $("#c-total").textContent = money(t.total) + (liveShipOn() && liveShip() === null ? " + shipping" : "");
   const c = couponInfo(), row = $("#c-disc-row"), msg = $("#c-code-msg");
   if (row) {
     row.hidden = !c;
@@ -459,7 +496,9 @@ function setupCheckout() {
     paypalRendered = true;
     window.paypal.Buttons({
       style: { layout: "vertical", color: "gold", shape: "rect", label: "paypal" },
-      onClick: (data, actions) => { if (cart.some(l => l.need)) { toast("Choose options for every item in your cart first"); return actions.reject(); } return actions.resolve(); },
+      onClick: (data, actions) => { if (cart.some(l => l.need)) { toast("Choose options for every item in your cart first"); return actions.reject(); }
+        if (liveShipOn() && liveShip() === null) { toast("Enter your ZIP code in the cart to get the shipping cost first"); return actions.reject(); }
+        return actions.resolve(); },
       createOrder: (data, actions) => {
         const t = totals();
         return actions.order.create({
@@ -489,11 +528,18 @@ function setupCheckout() {
           toast(FREE_US_ONLY_MSG); showIntlNote();
           return actions.reject(data.errors && data.errors.COUNTRY_ERROR);
         }
+        const pz = String((data && data.shippingAddress && data.shippingAddress.postalCode) || "").slice(0, 5);
+        if (liveShipOn() && shipQuote && pz && pz !== shipQuote.zip) {
+          toast("Shipping was priced for ZIP " + shipQuote.zip + ". Close PayPal and update the ZIP in your cart.");
+          return actions.reject(data.errors && data.errors.ADDRESS_ERROR);
+        }
       },
       onApprove: (data, actions) => actions.order.get().then((o) => {
         const pu0 = (o && o.purchase_units && o.purchase_units[0]) || {};
         const cc = pu0.shipping && pu0.shipping.address && pu0.shipping.address.country_code;
         if (cc && cc !== "US") { showIntlNote(); alert(FREE_US_ONLY_MSG); return; }
+        const pz = String((pu0.shipping && pu0.shipping.address && pu0.shipping.address.postal_code) || "").slice(0, 5);
+        if (liveShipOn() && shipQuote && pz && pz !== shipQuote.zip) { alert("Shipping was priced for ZIP " + shipQuote.zip + " but your PayPal address is ZIP " + pz + ". Please update the ZIP in your cart and check out again. You have not been charged."); return; }
         return approveOrder(data, actions);
       }),
       onError: () => toast("Payment didn't go through. Please try again.")
