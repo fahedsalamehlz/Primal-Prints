@@ -31,4 +31,4 @@ When you change app.js, products.js or styles.css, bump the ?v= number on them i
 
 ## Pack Proof (packing photos)
 `pack.html` + `pack.js` – a phone tool for proving what went into each box. Open https://primalprints3d.com/pack.html on your phone and use Share → Add to Home Screen. It is not linked from the shop and is hidden from search engines.
-For each order: enter the order number and items, photograph each item, everything in the open box, and the sealed box with the label (an optional packing video too). Every photo gets the order number, item and date/time stamped into it. "Mark box sealed" makes a one-page proof sheet. Photos stay only on the phone, so tap **Share / Save** after each order to back them up.
+Tap **Pack a box**: the camera stays open, so snap each item and the packed box, then tap the label button and snap the shipping label. Each photo gets a box code and the date/time stamped into it, and the tracking number is read from the label's barcode (`zxing.min.js`, a patched copy of @zxing/library). Typing an order number is optional. Photos stay only on the phone, so tap **Share / Save proof** after each box to back them up.
