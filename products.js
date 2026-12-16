@@ -218,6 +218,14 @@ const PRODUCTS = [
     ]
   },
   {
+    id: "223-can-set", cat: "range",
+    name: ".223 / 5.56 Ammo Can Organizer — Full-Length Trays with T-Key",
+    blurb: "Two full-length trays for one steel 50 cal M2A1 can, 285 rounds each and 570 in all, standing upright case-head down. A lock-down lid keeps every round seated even if the can tips, and the T-key lifts each tray straight out: drop it in, quarter turn, lift.",
+    specs: ["M2A1 50 cal can", "570 rds", "T-key lift", "Lock-down lid", "ASA", "Ammo not included"],
+    price: 67.99, ship: 7,
+    images: ["photos/223-set-tray-in-can.jpg", "photos/223-set-loaded.jpg", "photos/223-set-included.jpg", "photos/223-set-tray.jpg", "photos/223-set-tray-2.jpg", "photos/223-set-tray-bottom.jpg", "photos/223-set-lid-top.jpg", "photos/223-set-lid-inside.jpg"]
+  },
+  {
     id: "9mm-can-set", cat: "range", featured: true,
     name: "9mm Ammo Can Organizer — Full Set with T-Key",
     blurb: "Everything for one steel 50 cal M2A1 can: 10 stacking trays, 2 top lids and a twist-lock T-key. Every 9mm round stands upright in its own pocket. Drop the key through the keyhole, quarter turn, and lift any layer straight out.",
@@ -568,6 +576,7 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "cr2032-keychain": "4629909521",
     "target-stand-brackets": "4630841188",
     "ammo-can": "4591281149",
+    "223-can-set": "4641907924",
     "9mm-can-set": "4617333749",
     "9mm-can-parts": "4617335721",
     "9mm-box": "4592086667",
