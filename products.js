@@ -222,7 +222,7 @@ const PRODUCTS = [
     name: ".223 / 5.56 Ammo Can Organizer — Full-Length Trays with T-Key",
     blurb: "Two full-length trays for one steel 50 cal M2A1 can, 285 rounds each and 570 in all, standing upright case-head down. A lock-down lid keeps every round seated even if the can tips, and the T-key lifts each tray straight out: drop it in, quarter turn, lift.",
     specs: ["M2A1 50 cal can", "570 rds", "T-key lift", "Lock-down lid", "ASA", "Ammo not included"],
-    price: 67.99, ship: 7,
+    price: 79.99, ship: 7,
     images: ["photos/223-set-tray-in-can.jpg", "photos/223-set-loaded.jpg", "photos/223-set-included.jpg", "photos/223-set-tray.jpg", "photos/223-set-tray-2.jpg", "photos/223-set-tray-bottom.jpg", "photos/223-set-lid-top.jpg", "photos/223-set-lid-inside.jpg"]
   },
   {
