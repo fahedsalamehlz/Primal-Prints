@@ -159,7 +159,7 @@ function openProduct(id) {
   $("#m-flaw").hidden = !p.second;
   $("#m-flaw").innerHTML = p.second ? "<b>OH SHOOT:</b> " + esc(p.flaw || "Cosmetic flaw.") + " Works 100%. Only one available, final sale." : "";
   $("#m-form button[type=submit]").disabled = !!p.sold;
-  $("#m-ship").textContent = p.ship === 0 ? "Free U.S. shipping (U.S. addresses only)" : "+ " + money(p.ship) + " shipping";
+  $("#m-ship").textContent = (SETTINGS.SHIP_RATE_URL && p.pkg) ? "+ USPS shipping (exact cost for your ZIP in the cart)" : (p.ship === 0 ? "Free U.S. shipping (U.S. addresses only)" : "+ " + money(p.ship) + " shipping");
   { let e = document.getElementById("m-etsy"); const t = document.querySelector(".m-trust");
     if (!e && t) { e = document.createElement("p"); e.id = "m-etsy"; e.style.cssText = "margin:6px 0 0;font-size:13.5px"; t.insertAdjacentElement("afterend", e); }
     if (e) { if (p.etsy) { e.hidden = false; e.innerHTML = 'Outside the U.S.? <a href="' + p.etsy + '" target="_blank" rel="noopener">Buy this item on our Etsy shop &rarr;</a>'; } else e.hidden = true; } }
