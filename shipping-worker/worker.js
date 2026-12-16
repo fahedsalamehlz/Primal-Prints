@@ -53,11 +53,24 @@ export default {
     try {
       const r = await fetch("https://api.goshippo.com/shipments/", {
         method: "POST",
-        headers: { "Authorization": "ShippoToken " + env.SHIPPO_KEY, "Content-Type": "application/json" },
+        headers: { "Authorization": "ShippoToken " + String(env.SHIPPO_KEY || "").trim(), "Content-Type": "application/json" },
         body: JSON.stringify(body)
       });
-      data = await r.json();
-    } catch (e) { return reply({ error: "rate service unavailable" }, 502); }
+      const txt = await r.text();
+      try { data = JSON.parse(txt); } catch (e) {
+        console.log("Shippo HTTP " + r.status + ": " + txt.slice(0, 200));
+        return reply({ error: "rate service unavailable", shippo_status: r.status }, 502);
+      }
+      if (!r.ok) {
+        console.log("Shippo HTTP " + r.status + ": " + txt.slice(0, 200));
+        return reply({ error: "rate service unavailable", shippo_status: r.status }, 502);
+      }
+    } catch (e) {
+      const k = String(env.SHIPPO_KEY || "").trim();
+      return reply({ error: "rate service unavailable", why: String(e && e.name), header_issue: /header/i.test(String(e && e.message)),
+                     key_len: k.length, key_kind: k.startsWith("shippo_live_") ? "live" : k.startsWith("shippo_test_") ? "test" : "other",
+                     key_ascii: /^[\x21-\x7e]*$/.test(k) }, 502);
+    }
 
     const rates = (data && data.rates) || [];
     const usps = rates.filter(r => (r.provider || "").toUpperCase() === "USPS");
