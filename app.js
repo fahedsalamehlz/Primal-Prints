@@ -12,7 +12,7 @@ const SETTINGS = {
   BRAND: "Primal Prints",
   CART_KEY: "pp_cart_v2",
   // Live USPS shipping: paste your Cloudflare Worker URL here (see shipping-worker/README.md).
-  // Leave "" to keep the flat shipping from products.js.
+  // Leave "" to use the fallback "ship" amounts from products.js.
   SHIP_RATE_URL: "https://pp-shipping.fahedsalamehlz.workers.dev"
 };
 

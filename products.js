@@ -62,7 +62,7 @@ const PRODUCTS = [
   {
     id: "bundle-retirement", cat: "bundles", featured: true, featuredRank: 2,
     name: "Police Retirement Gift Bundle",
-    blurb: "Our two most-gifted pieces in one box, both personalized: the large Shield Challenge Coin Display (12 coins, with a POLICE, SHERIFF or custom nameplate) and the Personalized EDC Valet Tray XL with charging phone stand and sunglasses stand. Ships together for one flat $7.",
+    blurb: "Our two most-gifted pieces in one box, both personalized: the large Shield Challenge Coin Display (12 coins, with a POLICE, SHERIFF or custom nameplate) and the Personalized EDC Valet Tray XL with charging phone stand and sunglasses stand. Ships together in one box.",
     specs: ["Shield coin display (12 coins)", "EDC tray XL", "Both personalized"],
     price: 74.99, ship: 7,
     images: ["photos/shield_coins.jpg", "edc-tray-xl_1.jpg", "photos/shield_1.jpg", "edc-tray-xl_2.jpg"],
@@ -77,7 +77,7 @@ const PRODUCTS = [
   {
     id: "bundle-shield-set", cat: "bundles",
     name: "Challenge Coin Collector Set — Large + Small Shields",
-    blurb: "Both sizes of our Shield Challenge Coin Display in one box: the large shield (12 coins) and the small shield (9 coins), 21 coins in all. Each one gets its own nameplate: POLICE, SHERIFF, a last name, an agency, anything up to 12 letters. Stands on its kickstand or hangs on the wall. Great for a big coin collection, or one for the office and one for home. Bought separately it's $82.98. Ships together for one flat $7.",
+    blurb: "Both sizes of our Shield Challenge Coin Display in one box: the large shield (12 coins) and the small shield (9 coins), 21 coins in all. Each one gets its own nameplate: POLICE, SHERIFF, a last name, an agency, anything up to 12 letters. Stands on its kickstand or hangs on the wall. Great for a big coin collection, or one for the office and one for home. Bought separately it's $82.98. Ships together in one box.",
     specs: ["Large shield (12 coins)", "Small shield (9 coins)", "21 coins total", "2 custom nameplates", "Save $7.99 vs. separate"],
     price: 74.99, ship: 7,
     images: ["photos/shield_bundle.jpg", "photos/shield_coins.jpg", "photos/shield_6.jpg", "photos/shield_sheriff.jpg", "photos/shield_4.jpg"],
@@ -106,7 +106,7 @@ const PRODUCTS = [
   {
     id: "bundle-desk", cat: "bundles",
     name: "Thin Blue Line Desk Gift Set",
-    blurb: "A personalized desk setup for an officer, deputy or police family: the Personalized EDC Valet Tray with charging phone stand, the Thin Blue Line Coaster Set with a two-line name plate, and the 7-coin Personalized Challenge Coin Display. Ships together for one flat $7.",
+    blurb: "A personalized desk setup for an officer, deputy or police family: the Personalized EDC Valet Tray with charging phone stand, the Thin Blue Line Coaster Set with a two-line name plate, and the 7-coin Personalized Challenge Coin Display. Ships together in one box.",
     specs: ["EDC valet tray", "TBL coaster set", "7-coin display", "All personalized"],
     price: 59.99, ship: 7,
     images: ["edc-tray_1.jpg", "photos/tbl-coasters-1.jpg", "https://i.etsystatic.com/67938469/r/il/f5f127/8818935265/il_794xN.8818935265_c9ih.jpg", "edc-tray_2.jpg", "photos/tbl-coasters-3.jpg"],
@@ -225,7 +225,7 @@ const PRODUCTS = [
     name: ".223 / 5.56 Ammo Can Organizer — Full-Length Trays with T-Key",
     blurb: "Two full-length trays for one steel 50 cal M2A1 can, 285 rounds each and 570 in all, standing upright case-head down. A lock-down lid keeps every round seated even if the can tips, and the T-key lifts each tray straight out: drop it in, quarter turn, lift.",
     specs: ["M2A1 50 cal can", "570 rds", "T-key lift", "Lock-down lid", "ASA", "Ammo not included"],
-    price: 79.99, ship: 7, pkg: { oz: 32, l: 12, w: 8, h: 8 },
+    price: 79.99, ship: 7,
     images: ["photos/223-set-tray-in-can.jpg", "photos/223-set-loaded.jpg", "photos/223-set-included.jpg", "photos/223-set-tray.jpg", "photos/223-set-tray-2.jpg", "photos/223-set-tray-bottom.jpg", "photos/223-set-lid-top.jpg", "photos/223-set-lid-inside.jpg"]
   },
   {
@@ -233,7 +233,7 @@ const PRODUCTS = [
     name: "9mm Ammo Can Organizer — Full Set with T-Key",
     blurb: "Everything for one steel 50 cal M2A1 can: 10 stacking trays, 2 top lids and a twist-lock T-key. Every 9mm round stands upright in its own pocket. Drop the key through the keyhole, quarter turn, and lift any layer straight out.",
     specs: ["M2A1 50 cal can", "1,190 rds", "T-key lift", "ASA", "Ammo not included"],
-    price: 99.99, ship: 0,
+    price: 99.99, ship: 7,
     images: ["photos/9mm-tkey-in-stack.jpg", "photos/9mm-tray-empty.jpg", "photos/9mm-stack-in-can.jpg", "photos/9mm-tray-in-can.jpg", "photos/9mm-tray-loaded.jpg", "photos/9mm-tkey.jpg", "photos/9mm-lid.jpg"]
   },
   {
@@ -565,6 +565,51 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
   const t = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Phoenix" }).format(new Date());
   const p = PRODUCTS.find((x) => x.id === "halligan-coin");
   if (p && t >= "2026-11-21" && t <= "2026-12-02") p.price = 33.99;
+})();
+
+/* Shipping box per product, for live USPS rates (weights and sizes from the Etsy listings).
+   oz = packed weight in ounces, l/w/h = box inches. "ship" above is only the fallback if rates are down. */
+(function () {
+  const PKG = {
+    "bundle-retirement":     { oz: 38, l: 12, w: 10, h: 5 },
+    "bundle-shield-set":     { oz: 26, l: 13, w: 12, h: 4 },
+    "bundle-mancave":        { oz: 36, l: 12, w: 10, h: 4 },
+    "bundle-desk":           { oz: 40, l: 12, w: 10, h: 5 },   // estimate: valet tray + coasters + coin rack
+    "safe-set":              { oz: 56, l: 12, w: 10, h: 4 },
+    "safe-tile":             { oz: 12, l: 10, w: 9,  h: 3 },
+    "safe-holders":          { oz: 8,  l: 8,  w: 5,  h: 3 },   // estimate: holders without the tile
+    "wall-pistol-holder":    { oz: 12, l: 9,  w: 6,  h: 4 },   // estimate
+    "cr2032-keychain":       { oz: 6,  l: 3,  w: 2,  h: 1 },
+    "target-stand-brackets": { oz: 16, l: 6,  w: 4,  h: 4 },
+    "ammo-can":              { oz: 52, l: 12, w: 8,  h: 6 },
+    "223-can-set":           { oz: 32, l: 12, w: 6,  h: 7 },
+    "9mm-can-set":           { oz: 56, l: 12, w: 8,  h: 6 },
+    "9mm-can-parts":         { oz: 15, l: 7,  w: 7,  h: 3 },
+    "9mm-box":               { oz: 7,  l: 6,  w: 4,  h: 2 },
+    "tbl-flag":              { oz: 15, l: 10.5, w: 6.5, h: 2.5 },
+    "shield-coin":           { oz: 16, l: 11, w: 8,  h: 3 },
+    "shield-coin-11":        { oz: 19, l: 12, w: 10, h: 4 },
+    "halligan-coin":         { oz: 21, l: 13, w: 6,  h: 8 },
+    "coin-rack":             { oz: 6,  l: 9,  w: 3,  h: 2 },
+    "bodycam-dock":          { oz: 10, l: 6,  w: 5,  h: 5 },
+    "narcan-visor":          { oz: 5,  l: 7,  w: 4,  h: 3 },
+    "tbl-switch-plate":      { oz: 6,  l: 6,  w: 4,  h: 1 },
+    "card-holder":           { oz: 10.5, l: 11, w: 6, h: 6 },
+    "tbl-tree":              { oz: 24, l: 10, w: 10, h: 8 },
+    "tbl-tree-name":         { oz: 18, l: 10, w: 5,  h: 4 },
+    "gift-card-can":         { oz: 8,  l: 5,  w: 3,  h: 4 },
+    "edc-valet-tray":        { oz: 16, l: 10, w: 8,  h: 4 },   // estimate (Etsy uses fixed shipping)
+    "edc-valet-tray-xl":     { oz: 24, l: 12, w: 9,  h: 4 },   // estimate (Etsy uses fixed shipping)
+    "ipsc-coasters":         { oz: 16, l: 6,  w: 6,  h: 4 },
+    "ammo-coasters":         { oz: 16, l: 6,  w: 6,  h: 4 },
+    "tbl-coasters":          { oz: 16, l: 6,  w: 6,  h: 4 },
+    "subdued-coasters":      { oz: 16, l: 6,  w: 6,  h: 4 },   // same box as the other coaster sets
+    "name-coasters":         { oz: 16, l: 6,  w: 6,  h: 4 },
+    "syringe-stand":         { oz: 14, l: 8,  w: 3,  h: 2 },
+    "syringe-organizer":     { oz: 28, l: 10, w: 5,  h: 4 },
+    "fridge-insert":         { oz: 8,  l: 8,  w: 4,  h: 3 }
+  };
+  PRODUCTS.forEach((p) => { if (PKG[p.id]) p.pkg = PKG[p.id]; });
 })();
 
 /* Etsy listing for each product (international buyers order there) */
