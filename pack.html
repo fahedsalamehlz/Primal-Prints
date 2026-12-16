@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0f0f0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pack Proof">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<title>Pack Proof | Primal Prints</title>
+<style>
+  :root { --bg:#0f0f0f; --card:#1a1a1a; --line:#2c2c2c; --text:#f2f2f2; --dim:#9a9a9a; --red:#d32f2f; --green:#2e9d4f; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         padding: env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 24px); }
+  header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); padding:12px 16px; display:flex; align-items:center; gap:12px; }
+  header h1 { font-size:18px; margin:0; flex:1; letter-spacing:.5px; }
+  header h1 b { color:var(--red); }
+  main { max-width:720px; margin:0 auto; padding:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:14px; }
+  label { display:block; font-size:13px; color:var(--dim); margin:10px 0 4px; }
+  input, select { width:100%; font-size:16px; padding:11px 12px; border-radius:8px; border:1px solid var(--line); background:#111; color:var(--text); }
+  .row { display:flex; gap:8px; align-items:flex-end; }
+  .row > * { flex:1; }
+  .row .qty { flex:0 0 74px; }
+  button { font:inherit; font-weight:600; border:0; border-radius:10px; padding:12px 16px; background:#2a2a2a; color:var(--text); cursor:pointer; }
+  button.primary { background:var(--red); color:#fff; }
+  button.go { background:var(--green); color:#fff; }
+  button.small { padding:7px 11px; font-size:14px; }
+  button.link { background:none; color:var(--dim); padding:6px; font-weight:500; text-decoration:underline; }
+  button:disabled { opacity:.45; }
+  .full { width:100%; margin-top:12px; }
+  .muted { color:var(--dim); font-size:14px; }
+  .items-list { list-style:none; padding:0; margin:10px 0 0; }
+  .items-list li { display:flex; align-items:center; gap:8px; padding:8px 0; border-top:1px solid var(--line); }
+  .items-list li span { flex:1; }
+  .step { border-top:1px solid var(--line); padding:12px 0; }
+  .step:first-of-type { border-top:0; }
+  .step-head { display:flex; align-items:center; gap:10px; }
+  .step-head .title { flex:1; }
+  .step-head .title small { display:block; color:var(--dim); font-size:13px; }
+  .tick { width:26px; height:26px; border-radius:50%; border:2px solid var(--line); display:grid; place-items:center; font-size:15px; flex:0 0 26px; }
+  .tick.done { background:var(--green); border-color:var(--green); color:#fff; }
+  .thumbs { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .thumbs .t { position:relative; }
+  .thumbs img, .thumbs video { width:92px; height:92px; object-fit:cover; border-radius:8px; border:1px solid var(--line); display:block; background:#000; }
+  .thumbs .x { position:absolute; top:-8px; right:-8px; width:24px; height:24px; padding:0; border-radius:50%; background:#000; border:1px solid var(--line); font-size:13px; line-height:22px; }
+  .badge { font-size:12px; font-weight:700; padding:3px 8px; border-radius:20px; background:#333; }
+  .badge.sealed { background:var(--green); }
+  .order-row { display:flex; align-items:center; gap:10px; padding:12px 0; border-top:1px solid var(--line); cursor:pointer; }
+  .order-row:first-child { border-top:0; }
+  .order-row .info { flex:1; }
+  .order-row .info small { display:block; color:var(--dim); }
+  .hidden { display:none !important; }
+  .busy { position:fixed; inset:0; background:rgba(0,0,0,.7); display:grid; place-items:center; z-index:50; font-weight:600; }
+  .viewer { position:fixed; inset:0; background:#000; z-index:40; display:flex; flex-direction:column; }
+  .viewer img, .viewer video { flex:1; min-height:0; width:100%; object-fit:contain; }
+  .viewer .bar { display:flex; gap:8px; padding:12px; padding-bottom:calc(12px + env(safe-area-inset-bottom)); }
+  .viewer .bar button { flex:1; }
+  .warn { border-color:#6b4b00; background:#221a00; font-size:14px; }
+  .actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+  .actions button { width:100%; }
+  .downloads a { display:block; color:#8ab4ff; padding:6px 0; word-break:break-all; }
+</style>
+</head>
+<body>
+<header>
+  <h1><b>PRIMAL PRINTS</b> · Pack Proof</h1>
+  <button class="small" id="nav-home">Orders</button>
+</header>
+
+<main>
+  <!-- ORDER LIST -->
+  <section id="view-list">
+    <button class="primary full" id="btn-new" style="margin:0 0 14px">+ Pack a new order</button>
+    <div class="card">
+      <input id="search" type="search" placeholder="Search order #, buyer or tracking" autocomplete="off">
+      <div id="orders" style="margin-top:8px"></div>
+    </div>
+    <div class="card warn">
+      Photos are saved <b>only on this phone</b> (in this browser). After you seal each box, tap
+      <b>Share / Save</b> and save the proof to Photos, Google Drive or email so it is backed up.
+      Clearing Safari/Chrome website data deletes them.
+    </div>
+  </section>
+
+  <!-- NEW / EDIT ORDER -->
+  <section id="view-edit" class="hidden">
+    <div class="card">
+      <h2 style="margin:0 0 4px;font-size:18px" id="edit-title">New order</h2>
+      <label for="f-no">Order number *</label>
+      <input id="f-no" inputmode="text" autocomplete="off" placeholder="e.g. 3561234567 or PP-1042">
+      <div class="row">
+        <div>
+          <label for="f-source">Sold on</label>
+          <select id="f-source">
+            <option>Website</option><option>Etsy</option><option>eBay</option><option>In person</option><option>Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="f-buyer">Buyer name</label>
+          <input id="f-buyer" autocomplete="off" placeholder="optional">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0;font-size:18px">What goes in the box</h2>
+      <p class="muted" style="margin:4px 0 0">Add each item from the order. You will photograph each one.</p>
+      <div class="row">
+        <div>
+          <label for="f-item">Item</label>
+          <input id="f-item" list="catalog" autocomplete="off" placeholder="Start typing a product…">
+          <datalist id="catalog"></datalist>
+        </div>
+        <div class="qty">
+          <label for="f-qty">Qty</label>
+          <input id="f-qty" type="number" min="1" value="1" inputmode="numeric">
+        </div>
+      </div>
+      <label for="f-detail">Color / option / name (optional)</label>
+      <input id="f-detail" autocomplete="off" placeholder="e.g. Blue, Magnetic, “SGT MILLER”">
+      <button class="full" id="btn-add-item">+ Add item</button>
+      <ul class="items-list" id="items"></ul>
+    </div>
+
+    <button class="primary full" id="btn-start">Start packing →</button>
+  </section>
+
+  <!-- PACKING -->
+  <section id="view-pack" class="hidden">
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="flex:1">
+          <div style="font-size:20px;font-weight:700" id="p-title"></div>
+          <div class="muted" id="p-sub"></div>
+        </div>
+        <span class="badge" id="p-badge"></span>
+      </div>
+      <button class="link" id="btn-edit">Edit order / items</button>
+    </div>
+
+    <div class="card" id="steps"></div>
+
+    <div class="card">
+      <label for="f-track" style="margin-top:0">Tracking number</label>
+      <input id="f-track" autocomplete="off" inputmode="text" placeholder="Scan or type from the label">
+      <p class="muted" style="margin:6px 0 0">It is printed on every photo taken after you enter it, and on the proof sheet.</p>
+    </div>
+
+    <div class="card">
+      <button class="go full" id="btn-seal" style="margin-top:0">Mark box sealed &amp; make proof sheet</button>
+      <div class="actions">
+        <button id="btn-share">Share / Save</button>
+        <button id="btn-sheet">View proof sheet</button>
+      </div>
+      <div class="downloads hidden" id="downloads"></div>
+      <button class="link" id="btn-delete" style="margin-top:10px;color:#e57373">Delete this order</button>
+    </div>
+  </section>
+</main>
+
+<input type="file" id="cam" accept="image/*" capture="environment" class="hidden">
+<input type="file" id="vid" accept="video/*" capture="environment" class="hidden">
+
+<div class="viewer hidden" id="viewer">
+  <img id="viewer-img" alt="">
+  <video id="viewer-vid" controls playsinline class="hidden"></video>
+  <div class="bar">
+    <button id="viewer-save">Save</button>
+    <button class="primary" id="viewer-close">Close</button>
+  </div>
+</div>
+
+<div class="busy hidden" id="busy">Working…</div>
+
+<script src="products.js?v=pack1"></script>
+<script src="pack.js?v=1"></script>
+</body>
+</html>

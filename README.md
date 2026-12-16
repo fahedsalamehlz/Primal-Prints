@@ -28,3 +28,7 @@ When you change app.js, products.js or styles.css, bump the ?v= number on them i
 
 ## Product feeds (Google, Microsoft, Pinterest)
 `google-feed.txt`, `microsoft-feed.txt` and `products.tsv` are tab-separated product feeds. The last column, `google_product_category`, is a numeric Google product category ID (e.g. 2363 = Coasters, 636 = Storage & Organization). Give every new product one, or Pinterest flags it.
+
+## Pack Proof (packing photos)
+`pack.html` + `pack.js` – a phone tool for proving what went into each box. Open https://primalprints3d.com/pack.html on your phone and use Share → Add to Home Screen. It is not linked from the shop and is hidden from search engines.
+For each order: enter the order number and items, photograph each item, everything in the open box, and the sealed box with the label (an optional packing video too). Every photo gets the order number, item and date/time stamped into it. "Mark box sealed" makes a one-page proof sheet. Photos stay only on the phone, so tap **Share / Save** after each order to back them up.

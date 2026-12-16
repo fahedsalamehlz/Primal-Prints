@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /pack.html
 Sitemap: https://primalprints3d.com/sitemap.xml
