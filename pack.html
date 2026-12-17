@@ -67,6 +67,14 @@
   .shutter:active { transform:scale(.92); }
   .flash { position:absolute; inset:0; background:#fff; opacity:0; pointer-events:none; transition:opacity .25s; }
   .flash.on { opacity:.7; transition:none; }
+  /* live barcode scanner */
+  .scan-box { position:absolute; left:6%; right:6%; top:50%; height:26%; transform:translateY(-60%); border:3px solid #fff; border-radius:14px;
+              box-shadow:0 0 0 100vmax rgba(0,0,0,.45); pointer-events:none; }
+  .scan-box::after { content:""; position:absolute; left:4%; right:4%; top:50%; height:2px; background:var(--red); opacity:.85; }
+  .scan-box.ok { border-color:var(--green); }
+  .track-row { display:flex; gap:8px; }
+  .track-row input { flex:1; min-width:0; }
+  .track-row button { white-space:nowrap; }
 </style>
 </head>
 <body>
@@ -106,7 +114,10 @@
 
     <div class="card">
       <label for="f-track">Tracking number</label>
-      <input id="f-track" autocomplete="off" placeholder="Read from the label photo">
+      <div class="track-row">
+        <input id="f-track" autocomplete="off" inputmode="numeric" placeholder="Scan or type it">
+        <button class="small" id="btn-scan" type="button">▥ Scan barcode</button>
+      </div>
       <div class="found hidden" id="track-found"></div>
       <label for="f-no" style="margin-top:12px">Order # <span style="opacity:.7">(optional)</span></label>
       <input id="f-no" autocomplete="off" placeholder="Leave blank, or type it if you like">
@@ -136,11 +147,20 @@
   </div>
 </div>
 
+<!-- LIVE BARCODE SCANNER -->
+<div class="cam hidden" id="scan">
+  <video id="scan-video" playsinline muted autoplay></video>
+  <div class="scan-box" id="scan-box"></div>
+  <div class="top"><span>Scan the label barcode</span><span></span></div>
+  <div class="hint" id="scan-hint">Hold the phone 4–8 inches away so the long barcode fills the box.<br>Tilt it a little if the plastic bag shines.</div>
+  <div class="bottom"><button id="scan-cancel" style="width:100%">Cancel</button></div>
+</div>
+
 <input type="file" id="cam-file" accept="image/*" capture="environment" class="hidden">
 <input type="file" id="vid" accept="video/*" capture="environment" class="hidden">
 
 <div class="busy hidden" id="busy">Working…</div>
 
-<script src="pack.js?v=2"></script>
+<script src="pack.js?v=3"></script>
 </body>
 </html>

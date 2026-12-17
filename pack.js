@@ -224,10 +224,7 @@
       return c;
     };
     const tryOne = (c) => {
-      try {
-        const t = parseTracking(reader.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(c)))).getText());
-        return looksLikeTracking(t) ? t : null;
-      } catch (e) { reader.reset(); return null; }
+      return decodeCanvas(Z, reader, c);
     };
     const started = Date.now();
     for (const rot of [false, true]) {
@@ -244,6 +241,114 @@
     if (Date.now() - started < 8000) return tryOne(piece(0, 0, src.width, src.height, false, Math.min(1, 1600 / Math.max(src.width, src.height))));
     return null;
   }
+
+  /* Decode one canvas: try both of ZXing's binarizers (the global one copes better with glare on a plastic bag). */
+  function decodeCanvas(Z, reader, c) {
+    const lum = new Z.HTMLCanvasElementLuminanceSource(c);
+    for (const B of [Z.HybridBinarizer, Z.GlobalHistogramBinarizer]) {
+      try {
+        const t = parseTracking(reader.decode(new Z.BinaryBitmap(new B(lum))).getText());
+        if (looksLikeTracking(t)) return t;
+      } catch (e) { reader.reset(); }
+    }
+    return null;
+  }
+
+  /* ---------------- live barcode scanner ----------------
+     Reads frames straight from the camera, cropped to the guide box, until a tracking number decodes.
+     Much more reliable than one still photo on iPhone (no built-in BarcodeDetector there). */
+  let scanStream = null, scanOn = false;
+  async function startScan() {
+    $("scan").classList.remove("hidden");
+    $("scan-box").classList.remove("ok");
+    $("scan-hint").innerHTML = "Hold the phone 4–8 inches away so the long barcode fills the box.<br>Tilt it a little if the plastic bag shines.";
+    let Z;
+    try {
+      Z = await loadZXing();
+      scanStream = await navigator.mediaDevices.getUserMedia({
+        audio: false, video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } }
+      });
+    } catch (e) {
+      stopScan();
+      alert("The camera isn't available here. Type the tracking number instead.");
+      return;
+    }
+    const v = $("scan-video");
+    v.srcObject = scanStream;
+    await v.play().catch(() => {});
+    const reader = new Z.MultiFormatReader();
+    const hints = new Map();
+    hints.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.CODE_128, Z.BarcodeFormat.ITF, Z.BarcodeFormat.CODE_39]);
+    hints.set(Z.DecodeHintType.TRY_HARDER, true);
+    reader.setHints(hints);
+    const c = document.createElement("canvas");
+    const g = c.getContext("2d", { willReadFrequently: true });
+    const det = ("BarcodeDetector" in window) ? new window.BarcodeDetector() : null;
+    scanOn = true;
+    let tick = 0;
+    while (scanOn) {
+      await new Promise((r) => setTimeout(r, 90));
+      if (!scanOn || !v.videoWidth) continue;
+      tick++;
+      // map the on-screen guide box to video pixels (video is object-fit: cover)
+      const vr = v.getBoundingClientRect(), br = $("scan-box").getBoundingClientRect();
+      const sc = Math.max(vr.width / v.videoWidth, vr.height / v.videoHeight);
+      const ox = (v.videoWidth * sc - vr.width) / 2, oy = (v.videoHeight * sc - vr.height) / 2;
+      let x = (br.left - vr.left + ox) / sc, y = (br.top - vr.top + oy) / sc, w = br.width / sc, h = br.height / sc;
+      // every other frame, look at a taller area in case the barcode sits a bit outside the box
+      if (tick % 2 === 0) { y -= h * 0.5; h *= 2; }
+      x = Math.max(0, x); y = Math.max(0, y); w = Math.min(v.videoWidth - x, w); h = Math.min(v.videoHeight - y, h);
+      const k = Math.min(1, 1400 / w);   // never enlarge: upscaling blurs the bars
+      c.width = Math.round(w * k); c.height = Math.round(h * k);
+      g.drawImage(v, x, y, w, h, 0, 0, c.width, c.height);
+      let t = null;
+      if (det) {
+        try { for (const f of await det.detect(c)) { const p = parseTracking(f.rawValue); if (looksLikeTracking(p)) { t = p; break; } } } catch (e) {}
+      }
+      if (!t) t = decodeCanvas(Z, reader, c);
+      // then zoom in on the stripes themselves: label borders and text next to the bars can throw the reader off
+      if (!t) {
+        for (const [bx, by, bw, bh] of findBarcodes(c, false)) {
+          for (const kk of [1, 0.7]) {
+            const p = document.createElement("canvas");
+            p.width = Math.max(1, Math.round(bw * kk)); p.height = Math.max(1, Math.round(bh * kk));
+            p.getContext("2d").drawImage(c, bx, by, bw, bh, 0, 0, p.width, p.height);
+            t = decodeCanvas(Z, reader, p);
+            if (t) break;
+          }
+          if (t) break;
+        }
+      }
+      // every few frames, also run the slower full-photo reader on the whole frame (copes better with glare)
+      if (!t && tick % 4 === 0) {
+        const full = document.createElement("canvas");
+        full.width = v.videoWidth; full.height = v.videoHeight;
+        full.getContext("2d").drawImage(v, 0, 0);
+        try { t = await readTracking(full); } catch (e) {}
+      }
+      if (t && scanOn) {
+        $("scan-box").classList.add("ok");
+        if (navigator.vibrate) navigator.vibrate(80);
+        await new Promise((r) => setTimeout(r, 250));
+        stopScan();
+        $("f-track").value = t;
+        await saveField();
+        const msg = $("track-found");
+        msg.classList.remove("hidden");
+        msg.textContent = "✓ Scanned from the label barcode";
+        msg.style.color = "";
+        return;
+      }
+    }
+  }
+  function stopScan() {
+    scanOn = false;
+    if (scanStream) scanStream.getTracks().forEach((t) => t.stop());
+    scanStream = null; $("scan-video").srcObject = null;
+    $("scan").classList.add("hidden");
+  }
+  $("btn-scan").addEventListener("click", startScan);
+  $("scan-cancel").addEventListener("click", stopScan);
 
   /* ---------------- views ---------------- */
   let current = null;
@@ -399,7 +504,7 @@
       await openPack(order);
       const msg = $("track-found");
       msg.classList.remove("hidden");
-      msg.textContent = tracking ? "✓ Read from the label barcode" : "Couldn’t read the barcode. Type the tracking number, or leave it — the label photo is saved.";
+      msg.textContent = tracking ? "✓ Read from the label barcode" : "Couldn’t read the barcode from the photo. Tap ▥ Scan barcode and hold it up to the label, or type the number. The label photo is saved.";
       msg.style.color = tracking ? "" : "#e0b050";
     }
   }
