@@ -229,6 +229,14 @@ const PRODUCTS = [
     images: ["photos/223-set-tray-in-can.jpg", "photos/223-set-loaded.jpg", "photos/223-set-included.jpg", "photos/223-set-tray.jpg", "photos/223-set-tray-2.jpg", "photos/223-set-tray-bottom.jpg", "photos/223-set-lid-top.jpg", "photos/223-set-lid-inside.jpg"]
   },
   {
+    id: "30cal-556-set", cat: "range",
+    name: "5.56 / .223 Ammo Can Organizer for 30 Cal Cans — Vertical + Snap Trays with T-Key",
+    blurb: "Turns one steel 30 cal M19A1 can into a 316-round 5.56 / .223 organizer. Two vertical trays hold 137 rounds each, standing upright case-head down, and two lay-down snap trays on top hold 21 more each, every round clicking into its own cradle. The T-key lifts each vertical tray straight out: drop it in, quarter turn, lift.",
+    specs: ["M19A1 30 cal can", "316 rds", "T-key lift", "Snap trays", "ASA", "Ammo not included"],
+    price: 64.99, ship: 7,
+    images: ["photos/30cal-556-snap-tray-in-can.jpg", "photos/30cal-556-vertical-loaded.jpg", "photos/30cal-556-snap-tray.jpg", "photos/30cal-556-vertical-tray.jpg"]
+  },
+  {
     id: "9mm-can-set", cat: "range", featured: true,
     name: "9mm Ammo Can Organizer — Full Set with T-Key",
     blurb: "Everything for one steel 50 cal M2A1 can: 10 stacking trays, 2 top lids and a twist-lock T-key. Every 9mm round stands upright in its own pocket. Drop the key through the keyhole, quarter turn, and lift any layer straight out.",
@@ -583,6 +591,7 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "target-stand-brackets": { oz: 16, l: 6,  w: 4,  h: 4 },
     "ammo-can":              { oz: 52, l: 12, w: 8,  h: 6 },
     "223-can-set":           { oz: 32, l: 12, w: 6,  h: 7 },
+    "30cal-556-set":         { oz: 32, l: 12, w: 6,  h: 8 },
     "9mm-can-set":           { oz: 56, l: 12, w: 8,  h: 6 },
     "9mm-can-parts":         { oz: 15, l: 7,  w: 7,  h: 3 },
     "9mm-box":               { oz: 7,  l: 6,  w: 4,  h: 2 },
