@@ -336,7 +336,8 @@ function useCart5() { coupon = { code: CART5.code }; lsSet("pp_coupon", coupon);
 
 const COUPONS = [
   { h: "b1a84f796f327f1fcb3d902bfad3659669b296f09852001545dfb57f2e2c8d85", off: 40, min: 0 },  /* one-time $40 code, Dec 2026 — remove after it is used */
-  { h: "ecddeb60a3fe2da02aca0f27182e3a540eca88f0ebb0c8b50872a5a0e04f3598", pct: 10, min: 0, ids: ["bundle-retirement"], fullPriceOnly: true }  /* 10% off the Police Retirement Gift Bundle only, website only */
+  { h: "ecddeb60a3fe2da02aca0f27182e3a540eca88f0ebb0c8b50872a5a0e04f3598", pct: 10, min: 0, ids: ["bundle-retirement"], fullPriceOnly: true },  /* 10% off the Police Retirement Gift Bundle only, website only */
+  { h: "22b0493861832fff303c27eb48a8c1436174fb13675ced0361a01ae698154379", pct: 10, min: 0, fullPriceOnly: true }  /* WELCOME10: 10% off full-price items, from the Omnisend signup popup */
 ];
 let coupon = null;
 try { coupon = JSON.parse(localStorage.getItem("pp_coupon") || "null"); } catch (e) {}
