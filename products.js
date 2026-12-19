@@ -48,11 +48,12 @@ const CATEGORIES = [
   { id: "home",      name: "Home & Health" }
 ];
 
-// Holder choices for the Full Set: 2-mag max (3- and 4-mag holders are sold separately)
+// Holder choices for the Full Set: up to 2 mags included; 3-mag holder +$5, 4-mag holder +$8
 function SET_HOLDERS() {
   return [
-    { name: "AR 1-Mag Holder" }, { name: "AR 2-Mag Holder" },
-    { name: "Pistol 1-Mag Holder" }, { name: "Pistol 2-Mag Holder" },
+    { name: "AR 1-Mag Holder" }, { name: "AR 2-Mag Holder" }, { name: "AR 3-Mag Holder", add: 5 },
+    { name: "Pistol 1-Mag Holder" }, { name: "Pistol 2-Mag Holder" }, { name: "Pistol 3-Mag Holder", add: 5 },
+    { name: "Pistol 4-Mag Holder", add: 8 },
     { name: "Flashlight Holder" }, { name: "Battery Caddy" } ];
 }
 
@@ -120,7 +121,7 @@ const PRODUCTS = [
   {
     id: "safe-set", cat: "safe", featured: true,
     name: "Gun Safe Door Organizer — Full Set",
-    blurb: "4 rigid MOLLE tiles plus 4 clip-on holders you pick: AR mag holders (1 or 2 mags), pistol mag holders (1 or 2 mags), a flashlight holder or a battery caddy. Sticks on with magnets or heavy-duty Velcro — no drilling, no sagging fabric. Works on a safe door, fridge or tool box too.",
+    blurb: "4 rigid MOLLE tiles plus 4 clip-on holders you pick: AR or pistol mag holders (1 or 2 mags included; upgrade to a 3-mag holder for +$5 or a pistol 4-mag holder for +$8), a flashlight holder or a battery caddy. Sticks on with magnets or heavy-duty Velcro — no drilling, no sagging fabric. Works on a safe door, fridge or tool box too.",
     specs: ["4 tiles, 9 x 8 in each", "4 holders of your choice", "No drilling", "PETG"],
     price: 64.99, ship: 7,
     images: ["0b235d/8838040102_imby", "aae725/8811225894_3jw8", "828307/8729163176_4bct", "cb6769/8768336891_kkxo"].map(img),
