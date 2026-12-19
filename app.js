@@ -300,8 +300,8 @@ function approveOrder(data, actions) {
 /* ---------- left-in-cart 5% offer ----------
    If a shopper comes back 3+ hours after first adding to their cart (cart still full), they get
    code CART5: 5% off full-price items only (never stacks with a sale), good 7 days, this browser only.
-   Turns on Dec 25, 2026 (Arizona) once the holiday sale is over. */
-const CART5 = { code: "CART5", pct: 5, starts: Date.parse("2026-12-25T00:00:00-07:00"), delayMs: 3 * 3600e3, validMs: 7 * 86400e3 };
+   On since Dec 19, 2026 (Arizona). */
+const CART5 = { code: "CART5", pct: 5, starts: Date.parse("2026-12-19T00:00:00-07:00"), delayMs: 3 * 3600e3, validMs: 7 * 86400e3 };
 const lsGet = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const cart5Offer = () => { const o = lsGet("pp_cart5"); return o && !o.used && Date.now() < o.exp ? o : null; };
