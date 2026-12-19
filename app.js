@@ -335,7 +335,8 @@ function showCart5Banner(o) {
 function useCart5() { coupon = { code: CART5.code }; lsSet("pp_coupon", coupon); renderCart(); }
 
 const COUPONS = [
-  { h: "b1a84f796f327f1fcb3d902bfad3659669b296f09852001545dfb57f2e2c8d85", off: 40, min: 0 }  /* one-time $40 code, Dec 2026 — remove after it is used */
+  { h: "b1a84f796f327f1fcb3d902bfad3659669b296f09852001545dfb57f2e2c8d85", off: 40, min: 0 },  /* one-time $40 code, Dec 2026 — remove after it is used */
+  { h: "ecddeb60a3fe2da02aca0f27182e3a540eca88f0ebb0c8b50872a5a0e04f3598", pct: 10, min: 0, ids: ["bundle-retirement"], fullPriceOnly: true }  /* 10% off the Police Retirement Gift Bundle only, website only */
 ];
 let coupon = null;
 try { coupon = JSON.parse(localStorage.getItem("pp_coupon") || "null"); } catch (e) {}
@@ -399,7 +400,7 @@ function totals() {
   sub = Math.round(sub * 100) / 100;
   const c = couponInfo();
   let disc = 0;
-  if (c && c.pct) cart.forEach(l => { const { p, unit } = lineInfo(l); if (!(c.fullPriceOnly && onSale(p))) disc += unit * l.qty * c.pct / 100; });
+  if (c && c.pct) cart.forEach(l => { const { p, unit } = lineInfo(l); if (!(c.fullPriceOnly && onSale(p)) && !(c.ids && !c.ids.includes(l.id))) disc += unit * l.qty * c.pct / 100; });
   else if (c && sub >= c.min) disc = Math.min(c.off, sub);
   disc = Math.round(disc * 100) / 100;
   return { sub, ship, disc, total: Math.round((sub - disc + ship) * 100) / 100 };
@@ -467,7 +468,7 @@ function renderCart() {
     if (c) {
       $("#c-disc-label").innerHTML = "Coupon " + esc(coupon.code) + ' <button type="button" data-rm-coupon style="background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:12px;padding:0 4px">remove</button>';
       $("#c-disc").textContent = t.disc ? "−" + money(t.disc) : "—";
-      msg.textContent = t.disc ? "" : (c.pct ? "Code " + coupon.code + " only applies to items that aren't already on sale." : "Code " + coupon.code + " needs a subtotal of " + money(c.min) + " or more.");
+      msg.textContent = t.disc ? "" : (c.pct ? "Code " + coupon.code + (c.ids ? " only applies to the Police Retirement Gift Bundle (full price)." : " only applies to items that aren't already on sale.") : "Code " + coupon.code + " needs a subtotal of " + money(c.min) + " or more.");
     } else if (msg.textContent.startsWith("Code ")) msg.textContent = "";
   }
 }
