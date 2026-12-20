@@ -167,6 +167,14 @@ const PRODUCTS = [
     ]
   },
   {
+    id: "ar-6pack", cat: "safe",
+    name: "AR-15 6-Pack Mag Holder (2 Rows of 3)",
+    blurb: "Six AR-15 mags in the footprint of our 3-mag holder: a front row of 3 and a back row of 3, with the back row raised so those mags are easy to grab. Spring-grip pockets fit PMAGs and GI aluminum mags. Clips onto our MOLLE safe door tile and comes with its 2 clips and lock pin. Black PETG. Tip: 6 loaded mags is about 7 lb, so we recommend screwing the tile to the door liner, not magnets alone.",
+    specs: ["Holds 6 AR-15 mags", "2 rows of 3", "Clips + pin included", "8.6 x 2.4 x 3.4 in", "PETG"],
+    price: 39.99, ship: 7,
+    images: ["photos/ar-6pack-2row-mockup.jpg"]
+  },
+  {
     id: "wall-pistol-holder", cat: "safe",
     name: "Wall-Mount Pistol Holder with Spare Mag Pouch",
     blurb: "Keeps your pistol and a spare mag within reach on the wall, beside the bed, or inside a safe. The pistol sits muzzle-down with the trigger guard fully enclosed by rigid walls, and a built-in spring tongue holds the slide snug so it won't rattle but draws with a firm pull. The grip stands clear of the wall for a full firing grip, and the side pouch holds a spare mag base-up with its own spring retention. Mounts with 4 screws (not included). Mounting tip: snug the screws by hand until the holder sits flat, then stop. Overtightening, especially with a drill, can crack the plastic. Use wall anchors in drywall. Safety & liability: Always unload your firearm and clear the chamber before test-fitting, holstering or mounting. This holder keeps a firearm within reach. It is not a lock or a child-safe storage device. Mount it only where children and unauthorized people can't reach it, and follow your state's safe-storage laws. Primal Prints is not responsible for injury, damage or loss from the use, misuse or installation of this product. By purchasing, you accept responsibility for safe storage and handling.",
