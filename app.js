@@ -287,6 +287,7 @@ function approveOrder(data, actions) {
         try { if (window.gtag) window.gtag("event", "conversion", { send_to: "AW-18624368202/VUkcCM-Cn80dEMqc5bBF", value: +(+total).toFixed(2), currency: "USD", transaction_id: (details && details.id) || "" }); } catch (e) {}
         armanetPurchase(details && details.id, t0, aItems);
         if (coupon && coupon.code === CART5.code) { const o = lsGet("pp_cart5"); if (o) { o.used = true; lsSet("pp_cart5", o); } }
+        if (coupon && coupon.h) { const ci = COUPONS.find(x => x.h === coupon.h); if (ci && ci.oneTime) lsSet("pp_used_codes", (lsGet("pp_used_codes") || []).concat(ci.h)); }
         coupon = null; lsSet("pp_coupon", null);
         cart = []; saveCart(); hide("#cart");
         toast("Order placed — thank you!");
@@ -338,7 +339,7 @@ const COUPONS = [
   { h: "b1a84f796f327f1fcb3d902bfad3659669b296f09852001545dfb57f2e2c8d85", off: 40, min: 0 },  /* one-time $40 code, Dec 2026 — remove after it is used */
   { h: "ecddeb60a3fe2da02aca0f27182e3a540eca88f0ebb0c8b50872a5a0e04f3598", pct: 10, min: 0, ids: ["bundle-retirement"], fullPriceOnly: true },  /* 10% off the Police Retirement Gift Bundle only, website only */
   { h: "22b0493861832fff303c27eb48a8c1436174fb13675ced0361a01ae698154379", pct: 10, min: 0, fullPriceOnly: true }  /* WELCOME10: 10% off full-price items, from the Omnisend signup popup */,
-  { h: "901cc92517e98e983bdb0a3db27e91a80f093de51cb45d286fa4d562812c6c6d", pct: 15, min: 0, fullPriceOnly: true }  /* 15% off full-price items, customer code made Dec 19, 2026 */
+  { h: "901cc92517e98e983bdb0a3db27e91a80f093de51cb45d286fa4d562812c6c6d", pct: 15, min: 0, fullPriceOnly: true, ids: ["ar-6pack"], oneUnit: true, oneTime: true, idsLabel: "one AR-15 6-Pack Mag Holder" }  /* one-time 15% customer code for one AR-15 6-Pack, Dec 2026 — remove after it is used */
 ];
 let coupon = null;
 try { coupon = JSON.parse(localStorage.getItem("pp_coupon") || "null"); } catch (e) {}
@@ -353,7 +354,7 @@ async function applyCoupon() {
   if (!code) { msg.textContent = "Enter a code."; return; }
   if (code === CART5.code) { if (cart5Offer()) { inp.value = ""; useCart5(); } else msg.textContent = "That code isn't valid or has expired."; return; }
   const h = await hashCode(code), c = COUPONS.find(x => x.h === h);
-  if (!c) { msg.textContent = "That code isn't valid."; return; }
+  if (!c || (c.oneTime && (lsGet("pp_used_codes") || []).includes(c.h))) { msg.textContent = "That code isn't valid."; return; }
   coupon = { h: c.h, code };
   try { localStorage.setItem("pp_coupon", JSON.stringify(coupon)); } catch (e) {}
   inp.value = ""; renderCart();
@@ -402,7 +403,7 @@ function totals() {
   sub = Math.round(sub * 100) / 100;
   const c = couponInfo();
   let disc = 0;
-  if (c && c.pct) cart.forEach(l => { const { p, unit } = lineInfo(l); if (!(c.fullPriceOnly && onSale(p)) && !(c.ids && !c.ids.includes(l.id))) disc += unit * l.qty * c.pct / 100; });
+  if (c && c.pct) cart.forEach(l => { const { p, unit } = lineInfo(l); if (!(c.fullPriceOnly && onSale(p)) && !(c.ids && !c.ids.includes(l.id))) disc += unit * (c.oneUnit ? Math.min(1, l.qty) : l.qty) * c.pct / 100; });
   else if (c && sub >= c.min) disc = Math.min(c.off, sub);
   disc = Math.round(disc * 100) / 100;
   return { sub, ship, disc, total: Math.round((sub - disc + ship) * 100) / 100 };
@@ -470,7 +471,7 @@ function renderCart() {
     if (c) {
       $("#c-disc-label").innerHTML = "Coupon " + esc(coupon.code) + ' <button type="button" data-rm-coupon style="background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:12px;padding:0 4px">remove</button>';
       $("#c-disc").textContent = t.disc ? "−" + money(t.disc) : "—";
-      msg.textContent = t.disc ? "" : (c.pct ? "Code " + coupon.code + (c.ids ? " only applies to the Police Retirement Gift Bundle (full price)." : " only applies to items that aren't already on sale.") : "Code " + coupon.code + " needs a subtotal of " + money(c.min) + " or more.");
+      msg.textContent = t.disc ? "" : (c.pct ? "Code " + coupon.code + (c.ids ? " only applies to " + (c.idsLabel || "the Police Retirement Gift Bundle") + " (full price)." : " only applies to items that aren't already on sale.") : "Code " + coupon.code + " needs a subtotal of " + money(c.min) + " or more.");
     } else if (msg.textContent.startsWith("Code ")) msg.textContent = "";
   }
 }
