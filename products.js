@@ -172,7 +172,7 @@ const PRODUCTS = [
     blurb: "Six AR-15 mags in the footprint of our 3-mag holder: a front row of 3 and a back row of 3, with the back row raised so those mags are easy to grab. Spring-grip pockets fit PMAGs and GI aluminum mags. Clips onto our MOLLE safe door tile and comes with its 2 clips and lock pin. Black PETG. Tip: 6 loaded mags is about 7 lb, so we recommend screwing the tile to the door liner, not magnets alone.",
     specs: ["Holds 6 AR-15 mags", "2 rows of 3", "Clips + pin included", "8.6 x 2.4 x 3.4 in", "PETG"],
     price: 39.99, ship: 7,
-    images: ["photos/ar-6pack-2row-mockup.jpg"]
+    images: ["photos/ar-6pack-1.jpg", "photos/ar-6pack-2.jpg", "photos/ar-6pack-3.jpg", "photos/ar-6pack-2row-mockup.jpg"]
   },
   {
     id: "wall-pistol-holder", cat: "safe",
