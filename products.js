@@ -594,6 +594,7 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "safe-set":              { oz: 56, l: 12, w: 10, h: 4 },
     "safe-tile":             { oz: 12, l: 10, w: 9,  h: 3 },
     "safe-holders":          { oz: 8,  l: 8,  w: 5,  h: 3 },   // estimate: holders without the tile
+    "ar-6pack":              { oz: 18, l: 10, w: 6,  h: 5 },   // estimate: ~12 oz part + clips, plus box
     "wall-pistol-holder":    { oz: 12, l: 9,  w: 6,  h: 4 },   // estimate
     "cr2032-keychain":       { oz: 6,  l: 3,  w: 2,  h: 1 },
     "target-stand-brackets": { oz: 16, l: 6,  w: 4,  h: 4 },
