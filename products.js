@@ -238,10 +238,13 @@ const PRODUCTS = [
   },
   {
     id: "30cal-556-set", cat: "range",
-    name: "5.56 / .223 Ammo Can Organizer for 30 Cal Cans — Vertical + Snap Trays with T-Key",
-    blurb: "Turns one steel 30 cal M19A1 can into a 316-round 5.56 / .223 organizer. Two vertical trays hold 137 rounds each, standing upright case-head down, and two lay-down snap trays on top hold 21 more each, every round clicking into its own cradle. The T-key lifts each vertical tray straight out: drop it in, quarter turn, lift.",
-    specs: ["M19A1 30 cal can", "316 rds", "T-key lift", "Snap trays", "ASA", "Ammo not included"],
+    name: "30 Cal Ammo Can Organizer — 5.56, .308 or .270 — Vertical + Snap Trays with T-Key",
+    blurb: "Turns one steel 30 cal M19A1 can into a rifle ammo organizer. Pick your caliber: 5.56 / .223 (316 rounds), .308 Win or .270 Win. Two vertical trays hold rounds standing upright, case-head down, and two lay-down snap trays on top click every round into its own cradle. The T-key lifts each vertical tray straight out: drop it in, quarter turn, lift.",
+    specs: ["M19A1 30 cal can", "5.56, .308 or .270", "T-key lift", "Snap trays", "ASA", "Ammo not included"],
     price: 64.99, ship: 7,
+    options: [
+      { label: "Caliber", choices: [ { name: "5.56 / .223 (316 rds)" }, { name: ".308 Win" }, { name: ".270 Win", add: 5 } ] }
+    ],
     images: ["photos/30cal-556-snap-tray-in-can.jpg", "photos/30cal-556-vertical-loaded.jpg", "photos/30cal-556-snap-tray.jpg", "photos/30cal-556-vertical-tray.jpg"]
   },
   {
