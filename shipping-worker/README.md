@@ -27,3 +27,14 @@ Put that URL in `SHIP_RATE_URL` at the top of `app.js`, bump `app.js?v=` in inde
 - PayPal checkout is blocked until a rate is shown, and stops if the PayPal address ZIP
   doesn't match the quoted ZIP.
 - If Shippo can't be reached, the cart falls back to the flat shipping amount.
+
+## Coupon codes (one-time on every device)
+The same Worker checks coupon codes, so a used code is dead on every phone and computer.
+- Codes live in the KV namespace **pp-codes**, bound to the Worker as `CODES` (Worker > Settings > Bindings).
+- To add a code: Storage & databases > Workers KV > pp-codes > KV Pairs > Add entry.
+  - Key: the code in CAPITALS, e.g. `BUTCH15`
+  - Value (JSON), e.g. `{"pct":15,"ids":["ar-6pack"],"idsLabel":"one AR-15 6-Pack Mag Holder","oneUnit":true,"fullPriceOnly":true,"exp":"2026-12-21T23:59:59-07:00","maxUses":1,"uses":0}`
+  - `pct` = percent off (or `off` = dollars off, with optional `min`), `ids` = only these products,
+    `oneUnit` = discount one item only, `exp` = expiry, `maxUses` = number of orders allowed (default 1).
+- After an order, the site tells the Worker and `uses` goes up; the value also records the PayPal order ID.
+- To kill a code early, delete its entry.

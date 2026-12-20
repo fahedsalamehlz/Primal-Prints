@@ -287,6 +287,7 @@ function approveOrder(data, actions) {
         try { if (window.gtag) window.gtag("event", "conversion", { send_to: "AW-18624368202/VUkcCM-Cn80dEMqc5bBF", value: +(+total).toFixed(2), currency: "USD", transaction_id: (details && details.id) || "" }); } catch (e) {}
         armanetPurchase(details && details.id, t0, aItems);
         if (coupon && coupon.code === CART5.code) { const o = lsGet("pp_cart5"); if (o) { o.used = true; lsSet("pp_cart5", o); } }
+        if (coupon && coupon.server) redeemServerCode(coupon.code, details && details.id);
         if (coupon && coupon.h) { const ci = COUPONS.find(x => x.h === coupon.h); if (ci && ci.oneTime) lsSet("pp_used_codes", (lsGet("pp_used_codes") || []).concat(ci.h)); }
         coupon = null; lsSet("pp_coupon", null);
         cart = []; saveCart(); hide("#cart");
@@ -338,12 +339,22 @@ function useCart5() { coupon = { code: CART5.code }; lsSet("pp_coupon", coupon);
 const COUPONS = [
   { h: "b1a84f796f327f1fcb3d902bfad3659669b296f09852001545dfb57f2e2c8d85", off: 40, min: 0 },  /* one-time $40 code, Dec 2026 — remove after it is used */
   { h: "ecddeb60a3fe2da02aca0f27182e3a540eca88f0ebb0c8b50872a5a0e04f3598", pct: 10, min: 0, ids: ["bundle-retirement"], fullPriceOnly: true },  /* 10% off the Police Retirement Gift Bundle only, website only */
-  { h: "22b0493861832fff303c27eb48a8c1436174fb13675ced0361a01ae698154379", pct: 10, min: 0, fullPriceOnly: true }  /* WELCOME10: 10% off full-price items, from the Omnisend signup popup */,
-  { h: "901cc92517e98e983bdb0a3db27e91a80f093de51cb45d286fa4d562812c6c6d", pct: 15, min: 0, fullPriceOnly: true, ids: ["ar-6pack"], oneUnit: true, oneTime: true, exp: Date.parse("2026-12-21T23:59:59-07:00"), idsLabel: "one AR-15 6-Pack Mag Holder" }  /* one-time 15% customer code for one AR-15 6-Pack, expires end of Dec 21, 2026 (Arizona) — remove after it is used */
+  { h: "22b0493861832fff303c27eb48a8c1436174fb13675ced0361a01ae698154379", pct: 10, min: 0, fullPriceOnly: true }  /* WELCOME10: 10% off full-price items, from the Omnisend signup popup */
 ];
 let coupon = null;
 try { coupon = JSON.parse(localStorage.getItem("pp_coupon") || "null"); } catch (e) {}
-if (coupon && coupon.code !== CART5.code && !COUPONS.some(c => c.h === coupon.h)) coupon = null;
+if (coupon && coupon.code !== CART5.code && !coupon.server && !COUPONS.some(c => c.h === coupon.h)) coupon = null;
+/* one-time codes are kept on the pp-shipping Worker (KV), so a used code is dead on every device */
+const CODE_API = SETTINGS.SHIP_RATE_URL ? SETTINGS.SHIP_RATE_URL.replace(/\/$/, "") + "/code/" : "";
+async function serverCode(code) {
+  if (!CODE_API) return null;
+  try { const r = await fetch(CODE_API + "check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code }) });
+        const j = await r.json(); return j && j.valid ? j.rules : (j && j.reason ? { bad: j.reason } : null); } catch (e) { return null; }
+}
+function redeemServerCode(code, orderId) {
+  if (!CODE_API || !code) return;
+  try { fetch(CODE_API + "redeem", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, orderId: orderId || String(Date.now()) }) }); } catch (e) {}
+}
 async function hashCode(code) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(code));
   return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
@@ -354,7 +365,14 @@ async function applyCoupon() {
   if (!code) { msg.textContent = "Enter a code."; return; }
   if (code === CART5.code) { if (cart5Offer()) { inp.value = ""; useCart5(); } else msg.textContent = "That code isn't valid or has expired."; return; }
   const h = await hashCode(code), c = COUPONS.find(x => x.h === h);
-  if (!c || (c.exp && Date.now() > c.exp) || (c.oneTime && (lsGet("pp_used_codes") || []).includes(c.h))) { msg.textContent = "That code isn't valid."; return; }
+  if (!c) {
+    msg.textContent = "Checking code...";
+    const r = await serverCode(code);
+    if (!r || r.bad) { msg.textContent = r && r.bad === "used" ? "That code has already been used." : r && r.bad === "expired" ? "That code has expired." : "That code isn't valid."; return; }
+    coupon = { code, server: true, rules: r };
+    lsSet("pp_coupon", coupon); msg.textContent = ""; inp.value = ""; renderCart(); return;
+  }
+  if ((c.exp && Date.now() > c.exp) || (c.oneTime && (lsGet("pp_used_codes") || []).includes(c.h))) { msg.textContent = "That code isn't valid."; return; }
   coupon = { h: c.h, code };
   try { localStorage.setItem("pp_coupon", JSON.stringify(coupon)); } catch (e) {}
   inp.value = ""; renderCart();
@@ -363,8 +381,9 @@ function removeCoupon() { coupon = null; try { localStorage.removeItem("pp_coupo
 function couponInfo() {
   if (!coupon) return null;
   if (coupon.code === CART5.code) return cart5Offer() ? { pct: CART5.pct, min: 0, fullPriceOnly: true } : null;
-  const c = COUPONS.find(c => c.h === coupon.h) || null;
-  return c && c.exp && Date.now() > c.exp ? null : c;
+  const c = coupon.server ? coupon.rules : (COUPONS.find(c => c.h === coupon.h) || null);
+  const exp = c && c.exp ? (typeof c.exp === "number" ? c.exp : Date.parse(c.exp)) : 0;
+  return c && exp && Date.now() > exp ? null : c;
 }
 
 /* ---------- live shipping (only when SETTINGS.SHIP_RATE_URL is set and every item has a pkg) ---------- */
@@ -503,6 +522,9 @@ function setupCheckout() {
       style: { layout: "vertical", color: "gold", shape: "rect", label: "paypal" },
       onClick: (data, actions) => { if (cart.some(l => l.need)) { toast("Choose options for every item in your cart first"); return actions.reject(); }
         if (liveShipOn() && liveShip() === null) { toast("Enter your ZIP code in the cart to get the shipping cost first"); return actions.reject(); }
+        if (coupon && coupon.server) return serverCode(coupon.code).then((r) => {
+          if (!r || r.bad) { const c0 = coupon.code; removeCoupon(); toast("Code " + c0 + (r && r.bad === "used" ? " has already been used." : " is no longer valid.")); return actions.reject(); }
+          coupon.rules = r; lsSet("pp_coupon", coupon); renderCart(); return actions.resolve(); });
         return actions.resolve(); },
       createOrder: (data, actions) => {
         const t = totals();
