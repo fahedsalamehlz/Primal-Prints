@@ -339,7 +339,7 @@ const COUPONS = [
   { h: "b1a84f796f327f1fcb3d902bfad3659669b296f09852001545dfb57f2e2c8d85", off: 40, min: 0 },  /* one-time $40 code, Dec 2026 — remove after it is used */
   { h: "ecddeb60a3fe2da02aca0f27182e3a540eca88f0ebb0c8b50872a5a0e04f3598", pct: 10, min: 0, ids: ["bundle-retirement"], fullPriceOnly: true },  /* 10% off the Police Retirement Gift Bundle only, website only */
   { h: "22b0493861832fff303c27eb48a8c1436174fb13675ced0361a01ae698154379", pct: 10, min: 0, fullPriceOnly: true }  /* WELCOME10: 10% off full-price items, from the Omnisend signup popup */,
-  { h: "901cc92517e98e983bdb0a3db27e91a80f093de51cb45d286fa4d562812c6c6d", pct: 15, min: 0, fullPriceOnly: true, ids: ["ar-6pack"], oneUnit: true, oneTime: true, idsLabel: "one AR-15 6-Pack Mag Holder" }  /* one-time 15% customer code for one AR-15 6-Pack, Dec 2026 — remove after it is used */
+  { h: "901cc92517e98e983bdb0a3db27e91a80f093de51cb45d286fa4d562812c6c6d", pct: 15, min: 0, fullPriceOnly: true, ids: ["ar-6pack"], oneUnit: true, oneTime: true, exp: Date.parse("2026-12-21T23:59:59-07:00"), idsLabel: "one AR-15 6-Pack Mag Holder" }  /* one-time 15% customer code for one AR-15 6-Pack, expires end of Dec 21, 2026 (Arizona) — remove after it is used */
 ];
 let coupon = null;
 try { coupon = JSON.parse(localStorage.getItem("pp_coupon") || "null"); } catch (e) {}
@@ -354,7 +354,7 @@ async function applyCoupon() {
   if (!code) { msg.textContent = "Enter a code."; return; }
   if (code === CART5.code) { if (cart5Offer()) { inp.value = ""; useCart5(); } else msg.textContent = "That code isn't valid or has expired."; return; }
   const h = await hashCode(code), c = COUPONS.find(x => x.h === h);
-  if (!c || (c.oneTime && (lsGet("pp_used_codes") || []).includes(c.h))) { msg.textContent = "That code isn't valid."; return; }
+  if (!c || (c.exp && Date.now() > c.exp) || (c.oneTime && (lsGet("pp_used_codes") || []).includes(c.h))) { msg.textContent = "That code isn't valid."; return; }
   coupon = { h: c.h, code };
   try { localStorage.setItem("pp_coupon", JSON.stringify(coupon)); } catch (e) {}
   inp.value = ""; renderCart();
@@ -363,7 +363,8 @@ function removeCoupon() { coupon = null; try { localStorage.removeItem("pp_coupo
 function couponInfo() {
   if (!coupon) return null;
   if (coupon.code === CART5.code) return cart5Offer() ? { pct: CART5.pct, min: 0, fullPriceOnly: true } : null;
-  return COUPONS.find(c => c.h === coupon.h) || null;
+  const c = COUPONS.find(c => c.h === coupon.h) || null;
+  return c && c.exp && Date.now() > c.exp ? null : c;
 }
 
 /* ---------- live shipping (only when SETTINGS.SHIP_RATE_URL is set and every item has a pkg) ---------- */
