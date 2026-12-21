@@ -790,3 +790,9 @@ function openFromHash() {
 }
 openFromHash();
 window.addEventListener("hashchange", openFromHash);
+/* ?quote=plaque (from the plaque page): start the custom form with the plaque details to fill in */
+(function () {
+  if (new URLSearchParams(location.search).get("quote") !== "plaque") return;
+  const f = document.querySelector("#custom-form"); if (!f || f.elements.details.value) return;
+  f.elements.details.value = "Custom patch / badge wall plaque\nDepartment or unit: \nSize (about 11 in or 13.5 in): \nName, rank or badge # to add: \n(I'll email a photo of the patch to hello@primalprints3d.com)";
+})();

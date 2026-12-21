@@ -325,18 +325,6 @@ const PRODUCTS = [
     notes: true, notesRequired: true, notesLabel: "Nameplate text", notesHint: "Name and badge or unit number, up to 16 characters (e.g. Sgt. Smith #1234)"
   },
   {
-    id: "patch-plaque", cat: "duty",
-    name: "Custom Patch & Badge Wall Plaque",
-    blurb: "Your department patch, badge or unit logo turned into a raised two-color wall plaque. We can add a name, rank or badge number. After you order, email a clear photo of your patch or badge to hello@primalprints3d.com. We set it up and email you a preview to approve before anything prints. Black and gray is standard; other colors on request. Hidden keyhole hangers on the back. We only reproduce designs you own or have permission to use.",
-    specs: ["Made from your patch or badge", "Two-color raised design", "Keyhole hangers", "Preview before printing"],
-    price: 64.99, ship: 9,
-    images: ["photos/patch-plaque_1.jpg", "photos/patch-plaque_2.jpg", "photos/patch-plaque_3.jpg"],
-    options: [
-      { label: "Size", choices: [ { name: "About 11 in", price: 64.99 }, { name: "About 13.5 in (largest)", price: 74.99 } ] }
-    ],
-    notes: true, notesRequired: true, notesLabel: "Plaque details", notesHint: "Department or unit, any name/rank/badge # to add, and colors. Then email a photo of your patch to hello@primalprints3d.com"
-  },
-  {
     id: "halligan-coin", cat: "duty", featured: true, featuredRank: 2,
     name: "Halligan Bar Challenge Coin Display",
     blurb: "A challenge coin display built around the fire service's most iconic tool. A Halligan bar in red, gray or wood tone rides on two posts above angled coin slots, with a matching snap-in FIRE nameplate up front, or your own station, engine or ladder number. Small holds 5 coins in one row; Large holds 10 in two staggered rows so every coin shows. A strong academy graduation, promotion, retirement or station gift.",
@@ -622,7 +610,6 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "tbl-flag":              { oz: 15, l: 10.5, w: 6.5, h: 2.5 },
     "shield-coin":           { oz: 16, l: 11, w: 8,  h: 3 },
     "shield-coin-11":        { oz: 19, l: 12, w: 10, h: 4 },
-    "patch-plaque":          { oz: 26, l: 15, w: 13, h: 3 },   // estimate: 11-13.5 in plaque, flat box
     "halligan-coin":         { oz: 21, l: 13, w: 6,  h: 8 },
     "coin-rack":             { oz: 6,  l: 9,  w: 3,  h: 2 },
     "bodycam-dock":          { oz: 10, l: 6,  w: 5,  h: 5 },
