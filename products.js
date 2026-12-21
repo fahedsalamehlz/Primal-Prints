@@ -139,7 +139,7 @@ const PRODUCTS = [
     name: "Magnetic MOLLE Safe Panel — Tile Only",
     blurb: "The 9 x 8 in rigid MOLLE tile on its own, ready for any of our clip-on holders. Magnetic back for bare steel or Velcro back for felt-lined safes, plus built-in screw holes.",
     specs: ["9 x 8 in", "Magnetic or Velcro", "Screw holes"],
-    price: 24.99, ship: 7,
+    price: 22.99, ship: 7,
     images: ["2384e0/8719472474_atcp", "83b1d2/8767301739_p97f", "0b235d/8838040102_imby"].map(img),
     options: [
       { label: "Tile backing", choices: [ { name: "Magnetic (steel doors)" }, { name: "Velcro (felt-lined safes)" } ] },
@@ -151,19 +151,20 @@ const PRODUCTS = [
     name: "Clip-On Holders & Add-Ons",
     blurb: "Add to a tile you already have. Spring-grip mag holders hold loaded mags securely, and every holder comes with its clips and lock pin. Black.",
     specs: ["Fits our MOLLE tiles", "Clips + pin included"],
-    price: 26.99, ship: 7,
+    price: 12.99, ship: 7,
     images: ["00d94e/8767301731_56r7", "0b235d/8838040102_imby", "828307/8729163176_4bct"].map(img),
     options: [
       { label: "Holder", choices: [
-        { name: "AR 3-Mag Holder", price: 26.99 },
-        { name: "AR 2-Mag Holder", price: 21.99 },
-        { name: "AR 1-Mag Holder", price: 19.99 },
-        { name: "Pistol 4-Mag Holder", price: 24.99 },
-        { name: "Pistol 3-Mag Holder", price: 21.99 },
-        { name: "Pistol 1-Mag Holder", price: 18.99 },
+        { name: "AR 3-Mag Holder", price: 18.99 },
+        { name: "AR 2-Mag Holder", price: 17.99 },
+        { name: "AR 1-Mag Holder", price: 17.99 },
+        { name: "Pistol 4-Mag Holder", price: 19.99 },
+        { name: "Pistol 3-Mag Holder", price: 18.99 },
+        { name: "Pistol 2-Mag Holder", price: 17.99 },
+        { name: "Pistol 1-Mag Holder", price: 17.99 },
         { name: "Battery Caddy (CR123, AA, CR2032)", price: 19.99 },
-        { name: "Flashlight Holder", price: 19.99 },
-        { name: "Extra Clips 2-Pack", price: 15.99 } ] }
+        { name: "Flashlight Holder", price: 14.99 },
+        { name: "Extra Clips 2-Pack", price: 12.99 } ] }
     ]
   },
   {
@@ -171,7 +172,7 @@ const PRODUCTS = [
     name: "AR-15 6-Pack Mag Holder (2 Rows of 3)",
     blurb: "Six AR-15 mags in the footprint of our 3-mag holder: a front row of 3 and a back row of 3, with the back row raised so those mags are easy to grab. Spring-grip pockets fit PMAGs and GI aluminum mags. Clips onto our MOLLE safe door tile and comes with its 2 clips and lock pin. Black PETG. Tip: 6 loaded mags is about 7 lb, so we recommend screwing the tile to the door liner, not magnets alone.",
     specs: ["Holds 6 AR-15 mags", "2 rows of 3", "Clips + pin included", "8.6 x 2.4 x 3.4 in", "PETG"],
-    price: 39.99, ship: 7,
+    price: 32.99, ship: 7,
     images: ["photos/ar-6pack-1.jpg", "photos/ar-6pack-2.jpg", "photos/ar-6pack-3.jpg", "photos/ar-6pack-2row-mockup.jpg"]
   },
   {
