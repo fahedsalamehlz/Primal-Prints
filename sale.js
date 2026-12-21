@@ -38,6 +38,7 @@ const SALE_BANNER = {
     (p.options || []).forEach((o) => (o.choices || []).forEach((c) => {
       if (typeof c.price === "number") c.price = off(c.price);
       if (typeof c.add === "number") c.add = off(c.add);
+      if (Array.isArray(c.adds)) c.adds = c.adds.map(off);
     }));
   });
   if (!any) return;

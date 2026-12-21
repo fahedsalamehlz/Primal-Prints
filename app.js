@@ -34,7 +34,7 @@ function toast(msg) {
 function priceFor(p, picks) {
   let price = p.price;
   (p.options || []).forEach((o, i) => { const c = o.choices[picks[i] || 0]; if (c && typeof c.price === "number") price = c.price; });
-  (p.options || []).forEach((o, i) => { const c = o.choices[picks[i] || 0]; if (c && typeof c.add === "number") price += c.add; });
+  (p.options || []).forEach((o, i) => { const c = o.choices[picks[i] || 0]; if (c && typeof c.add === "number") price += c.add; if (c && Array.isArray(c.adds)) price += c.adds[picks[0] || 0] || 0; });
   return Math.round(price * 100) / 100;
 }
 function lowPrice(p) {
@@ -144,7 +144,7 @@ function openProduct(id) {
   $("#m-thumbs").innerHTML = p.images.length > 1 ? p.images.map((src, i) =>
     `<button type="button" data-photo="${i}" aria-current="${i === 0}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("") : "";
   $("#m-options").innerHTML = (p.options || []).map((o, i) => `<label><span>${esc(o.label)} <em class="req">*</em></span>
-      <select data-opt="${i}" required><option value="" selected disabled>Select ${esc(o.label.toLowerCase())}…</option>${o.choices.map((c, k) => `<option value="${k}">${esc(c.name)}${"price" in c ? " — " + money(c.price) : ""}${"add" in c ? " (+" + money(c.add) + ")" : ""}</option>`).join("")}</select>
+      <select data-opt="${i}" required><option value="" selected disabled>Select ${esc(o.label.toLowerCase())}…</option>${o.choices.map((c, k) => `<option value="${k}">${esc(c.name)}${"price" in c ? " — " + money(c.price) : ""}${"add" in c ? " (+" + money(c.add) + ")" : ""}${Array.isArray(c.adds) ? " (+" + c.adds.map((a, j) => money(a) + " " + (p.options[0].choices[j].name.split(" ")[0] || "")).join(", +") + ")" : ""}</option>`).join("")}</select>
     </label>`).join("") + (p.texts || []).map((t, i) => `<label><span>${esc(t.label)} <em class="req">*</em></span>
       <input type="text" data-text="${i}" maxlength="${t.max || 20}" placeholder="${esc(t.hint || "")}" required></label>`).join("");
   $("#m-notes-wrap").hidden = !p.notes;

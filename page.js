@@ -5,7 +5,7 @@
   const m = (n) => "$" + n.toFixed(2);
   function priceFor(p, picks) { let price = p.price;
     (p.options || []).forEach((o, i) => { const c = o.choices[picks[i] || 0]; if (c && typeof c.price === "number") price = c.price; });
-    (p.options || []).forEach((o, i) => { const c = o.choices[picks[i] || 0]; if (c && typeof c.add === "number") price += c.add; });
+    (p.options || []).forEach((o, i) => { const c = o.choices[picks[i] || 0]; if (c && typeof c.add === "number") price += c.add; if (c && Array.isArray(c.adds)) price += c.adds[picks[0] || 0] || 0; });
     return Math.round(price * 100) / 100; }
   function range(p) { let lo = Infinity, hi = -Infinity;
     const w = (i, k) => { if (!p.options || i === p.options.length) { const v = priceFor(p, k); lo = Math.min(lo, v); hi = Math.max(hi, v); return; }
