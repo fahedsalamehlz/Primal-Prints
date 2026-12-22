@@ -677,7 +677,7 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "bundle-shield-set": "4633186920",
     "bundle-mancave": "4633200520",
     "safe-set": "4600524482",
-    "safe-starter": "4600524482",
+    "safe-starter": "4646532239",
     "safe-tile": "4615283000",
     "safe-holders": "4615283000",
     "cr2032-keychain": "4629909521",
