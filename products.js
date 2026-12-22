@@ -49,12 +49,12 @@ const CATEGORIES = [
 ];
 
 // Holder choices for the Full Set: up to 2 mags included; 3-mag holder +$5, 4-mag holder +$8
-// Holder choices for the Starter Kit: mag holders only; 1-2 mags included, bigger ones cost extra
+// Holder choices for the Starter Kit: 1-2 mag holders or the ear pro holder (no 3/4-mag holders)
 function STARTER_HOLDERS() {
   return [
-    { name: "AR 1-Mag Holder" }, { name: "AR 2-Mag Holder" }, { name: "AR 3-Mag Holder", add: 5 },
-    { name: "Pistol 1-Mag Holder" }, { name: "Pistol 2-Mag Holder" }, { name: "Pistol 3-Mag Holder", add: 5 },
-    { name: "Pistol 4-Mag Holder", add: 8 } ];
+    { name: "AR 1-Mag Holder" }, { name: "AR 2-Mag Holder" },
+    { name: "Pistol 1-Mag Holder" }, { name: "Pistol 2-Mag Holder" },
+    { name: "Ear Pro Holder" } ];
 }
 
 function SET_HOLDERS() {
@@ -145,8 +145,8 @@ const PRODUCTS = [
   {
     id: "safe-starter", cat: "safe", featured: true,
     name: "Gun Safe Door Organizer — Starter Kit",
-    blurb: "The easy way to start: 1 rigid MOLLE tile plus 2 clip-on mag holders you pick. Choose any AR or pistol mag holder that holds 1 or 2 mags, or upgrade to a 3-mag holder for +$5 or a pistol 4-mag holder for +$8. Sticks on with magnets or heavy-duty Velcro, no drilling. Add more tiles and holders anytime.",
-    specs: ["1 tile, 9 x 8 in", "2 mag holders of your choice", "No drilling", "PETG"],
+    blurb: "The easy way to start: 1 rigid MOLLE tile plus 2 clip-on holders you pick: any AR or pistol mag holder that holds 1 or 2 mags, or an ear pro holder for your headphones. Sticks on with magnets or heavy-duty Velcro, no drilling. Add more tiles and holders anytime.",
+    specs: ["1 tile, 9 x 8 in", "2 holders of your choice", "No drilling", "PETG"],
     price: 39.99, ship: 7,
     images: ["photos/safe-door-setup-main.jpg", "photos/safe-door-setup-front.jpg", "photos/safe-door-setup-angle.jpg"].concat(["2384e0/8719472474_atcp", "00d94e/8767301731_56r7", "83b1d2/8767301739_p97f", "0b235d/8838040102_imby"].map(img)),
     options: [
