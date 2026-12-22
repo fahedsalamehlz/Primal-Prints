@@ -506,6 +506,34 @@ function orderSummary() {
   }).join("\n\n") + `\n\nSubtotal: ${money(t.sub)}${t.disc ? `\nCoupon ${coupon.code}: -${money(t.disc)}` : ""}\nShipping: ${t.ship ? money(t.ship) : "Free"}\nTotal: ${money(t.total)}`;
 }
 
+/* PayPal order body, shared by the PayPal buttons and the Apple Pay / Google Pay buttons.
+   ship = null lets PayPal use the buyer's PayPal address; otherwise {name, address} from the wallet. */
+function orderBody(ship) {
+  const t = totals();
+  const o = {
+    intent: "CAPTURE",
+    purchase_units: [{
+      description: SETTINGS.BRAND + " order" + (t.disc ? " (coupon " + coupon.code + ")" : ""),
+      amount: { currency_code: "USD", value: t.total.toFixed(2),
+        breakdown: { item_total: { currency_code: "USD", value: t.sub.toFixed(2) },
+                     shipping: { currency_code: "USD", value: t.ship.toFixed(2) },
+                     ...(t.disc ? { discount: { currency_code: "USD", value: t.disc.toFixed(2) } } : {}) } },
+      items: cart.map(l => {
+        const { p, opts, unit } = lineInfo(l);
+        /* options + nameplate text go in the item NAME too, because PayPal's payment email shows the name but not the description */
+        const extra = clean(opts.map(o => o.split(": ")[1]).join(", ") + (l.notes ? " | " + l.notes : ""), 127);
+        const nm = extra ? (p.name.slice(0, Math.max(20, 124 - extra.length)) + " - " + extra).slice(0, 127) : p.name.slice(0, 127);
+        return { name: nm, quantity: String(l.qty), category: "PHYSICAL_GOODS",
+          unit_amount: { currency_code: "USD", value: unit.toFixed(2) },
+          description: extra };
+      })
+    }],
+    application_context: { brand_name: SETTINGS.BRAND, shipping_preference: ship ? "SET_PROVIDED_ADDRESS" : "GET_FROM_FILE", user_action: "PAY_NOW" }
+  };
+  if (ship) o.purchase_units[0].shipping = ship;
+  return o;
+}
+
 let paypalLoaded = false, paypalRendered = false;
 function setupCheckout() {
   const ph = document.getElementById("c-phone");
@@ -527,29 +555,7 @@ function setupCheckout() {
           if (!r || r.bad) { const c0 = coupon.code; removeCoupon(); toast("Code " + c0 + (r && r.bad === "used" ? " has already been used." : " is no longer valid.")); return actions.reject(); }
           coupon.rules = r; lsSet("pp_coupon", coupon); renderCart(); return actions.resolve(); });
         return actions.resolve(); },
-      createOrder: (data, actions) => {
-        const t = totals();
-        return actions.order.create({
-          intent: "CAPTURE",
-          purchase_units: [{
-            description: SETTINGS.BRAND + " order" + (t.disc ? " (coupon " + coupon.code + ")" : ""),
-            amount: { currency_code: "USD", value: t.total.toFixed(2),
-              breakdown: { item_total: { currency_code: "USD", value: t.sub.toFixed(2) },
-                           shipping: { currency_code: "USD", value: t.ship.toFixed(2) },
-                           ...(t.disc ? { discount: { currency_code: "USD", value: t.disc.toFixed(2) } } : {}) } },
-            items: cart.map(l => {
-              const { p, opts, unit } = lineInfo(l);
-              /* options + nameplate text go in the item NAME too, because PayPal's payment email shows the name but not the description */
-              const extra = clean(opts.map(o => o.split(": ")[1]).join(", ") + (l.notes ? " | " + l.notes : ""), 127);
-              const nm = extra ? (p.name.slice(0, Math.max(20, 124 - extra.length)) + " - " + extra).slice(0, 127) : p.name.slice(0, 127);
-              return { name: nm, quantity: String(l.qty), category: "PHYSICAL_GOODS",
-                unit_amount: { currency_code: "USD", value: unit.toFixed(2) },
-                description: extra };
-            })
-          }],
-          application_context: { brand_name: SETTINGS.BRAND, shipping_preference: "GET_FROM_FILE", user_action: "PAY_NOW" }
-        });
-      },
+      createOrder: (data, actions) => actions.order.create(orderBody(null)),
       onShippingAddressChange: (data, actions) => {
         const cc = data && data.shippingAddress && data.shippingAddress.countryCode;
         if (cc && cc !== "US") {
@@ -572,14 +578,189 @@ function setupCheckout() {
       }),
       onError: () => toast("Payment didn't go through. Please try again.")
     }).render("#paypal-buttons");
+    try { setupWallets(); } catch (e) { /* wallets are optional; PayPal still works */ }
   };
   if (paypalLoaded) return render();
   const s = document.createElement("script");
   s.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(SETTINGS.PAYPAL_CLIENT_ID) +
-          "&currency=USD&intent=capture&enable-funding=venmo";
+          "&currency=USD&intent=capture&enable-funding=venmo&components=buttons,applepay,googlepay";
   s.onload = () => { paypalLoaded = true; render(); };
   s.onerror = () => { $("#checkout-fallback").hidden = false; };
   document.head.appendChild(s);
+}
+
+/* ---------- Apple Pay + Google Pay (through PayPal; order create/capture runs on the Worker) ----------
+   Shown only when the Worker says payments are set up and the buyer's device supports the wallet.
+   Any failure here just hides the wallet buttons; the PayPal buttons are not touched. */
+const PAY_API = SETTINGS.SHIP_RATE_URL ? SETTINGS.SHIP_RATE_URL.replace(/\/$/, "") + "/pay/" : "";
+let walletsRendered = false;
+function payPost(path, obj) {
+  return fetch(PAY_API + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(obj || {}) })
+    .then(r => r.json().then(j => { if (!r.ok) throw new Error((j && j.error) || "request failed"); return j; }));
+}
+function loadScript(src) {
+  return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.async = true; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+}
+function walletBox() {
+  let box = document.getElementById("wallet-buttons");
+  if (!box) {
+    const pp = document.getElementById("paypal-buttons"); if (!pp) return null;
+    box = document.createElement("div"); box.id = "wallet-buttons";
+    box.style.cssText = "display:flex;flex-direction:column;gap:10px;margin-bottom:10px";
+    pp.parentNode.insertBefore(box, pp);
+  }
+  return box;
+}
+/* same checks the PayPal button does on click (sync part) */
+function walletPrecheck() {
+  if (!cart.length) return false;
+  if (cart.some(l => l.need)) { toast("Choose options for every item in your cart first"); return false; }
+  if (liveShipOn() && liveShip() === null) { toast("Enter your ZIP code in the cart to get the shipping cost first"); return false; }
+  return true;
+}
+/* one-time server codes: re-check right before paying (async part) */
+function walletCodeCheck() {
+  if (!(coupon && coupon.server)) return Promise.resolve(true);
+  return serverCode(coupon.code).then((r) => {
+    if (!r || r.bad) { const c0 = coupon.code; removeCoupon(); toast("Code " + c0 + (r && r.bad === "used" ? " has already been used." : " is no longer valid.")); return false; }
+    coupon.rules = r; lsSet("pp_coupon", coupon); renderCart(); return true;
+  });
+}
+/* returns an error message, or "" if this address is OK */
+function walletAddrProblem(country, zip) {
+  if (country && String(country).toUpperCase() !== "US") return FREE_US_ONLY_MSG;
+  const z = String(zip || "").slice(0, 5);
+  if (liveShipOn() && shipQuote && z && z !== shipQuote.zip) return "Shipping was priced for ZIP " + shipQuote.zip + ". Close this and update the ZIP in your cart.";
+  return "";
+}
+/* capture on the Worker, then run the normal thank-you / email / tracking flow */
+function walletFinish(orderId, contact) {
+  return payPost("capture", { id: orderId }).then((d) => {
+    if (!d || d.status !== "COMPLETED") throw new Error("capture not completed");
+    d.payer = d.payer || {};
+    if (!d.payer.email_address && contact.email) d.payer.email_address = contact.email;
+    if (!d.payer.name && (contact.given || contact.sur)) d.payer.name = { given_name: contact.given || "", surname: contact.sur || "" };
+    if (!d.payer.phone && contact.phone) d.payer.phone = { phone_number: { national_number: String(contact.phone).replace(/\D/g, "").slice(-10) } };
+    return approveOrder({ orderID: orderId }, { order: { capture: () => Promise.resolve(d) } });
+  });
+}
+
+function setupWallets() {
+  if (walletsRendered || !PAY_API || !window.paypal) return;
+  walletsRendered = true;
+  payPost("ready").then((r) => {
+    if (!r || !r.ok) return;
+    if (window.ApplePaySession && window.paypal.Applepay) setupApplePay().catch(() => {});
+    if (window.paypal.Googlepay) setupGooglePay().catch(() => {});
+  }).catch(() => {});
+}
+
+/* ----- Apple Pay (Safari on iPhone / Mac) ----- */
+async function setupApplePay() {
+  if (!ApplePaySession.canMakePayments()) return;
+  const ap = window.paypal.Applepay();
+  const cfg = await ap.config();
+  if (!cfg || !cfg.isEligible) return;
+  const box = walletBox(); if (!box) return;
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.setAttribute("aria-label", "Pay with Apple Pay");
+  btn.style.cssText = "-webkit-appearance:-apple-pay-button;-apple-pay-button-type:buy;-apple-pay-button-style:black;width:100%;height:45px;border-radius:4px;cursor:pointer;border:0";
+  box.appendChild(btn);
+  btn.addEventListener("click", () => {
+    if (!walletPrecheck()) return;
+    const total = () => ({ label: SETTINGS.BRAND, amount: totals().total.toFixed(2), type: "final" });
+    const session = new ApplePaySession(4, {
+      countryCode: cfg.countryCode || "US", currencyCode: "USD",
+      merchantCapabilities: cfg.merchantCapabilities, supportedNetworks: cfg.supportedNetworks,
+      requiredShippingContactFields: ["postalAddress", "name", "email", "phone"],
+      requiredBillingContactFields: ["postalAddress", "name"],
+      total: total()
+    });
+    session.onvalidatemerchant = (e) => {
+      walletCodeCheck().then((ok) => {
+        if (!ok) { session.abort(); return; }
+        return ap.validateMerchant({ validationUrl: e.validationURL }).then((v) => session.completeMerchantValidation(v.merchantSession));
+      }).catch(() => { try { session.abort(); } catch (x) {} toast("Apple Pay isn't available right now. Please use PayPal or card."); });
+    };
+    session.onshippingcontactselected = (e) => {
+      const c = e.shippingContact || {}, bad = walletAddrProblem(c.countryCode, c.postalCode);
+      session.completeShippingContactSelection(bad
+        ? { newTotal: total(), errors: [new ApplePayError("shippingContactInvalid", "postalAddress", bad)] }
+        : { newTotal: total() });
+    };
+    session.onpaymentauthorized = async (e) => {
+      const p = e.payment || {}, c = p.shippingContact || {};
+      try {
+        const bad = walletAddrProblem(c.countryCode, c.postalCode);
+        if (bad) throw new Error(bad);
+        const lines = c.addressLines || [];
+        const ship = { name: { full_name: [c.givenName, c.familyName].filter(Boolean).join(" ").slice(0, 300) },
+          address: { address_line_1: lines[0] || "", address_line_2: lines[1] || "", admin_area_2: c.locality || "",
+                     admin_area_1: c.administrativeArea || "", postal_code: c.postalCode || "", country_code: "US" } };
+        const { id } = await payPost("create", { order: orderBody(ship) });
+        await ap.confirmOrder({ orderId: id, token: p.token, billingContact: p.billingContact, shippingContact: p.shippingContact });
+        await walletFinish(id, { email: c.emailAddress, given: c.givenName, sur: c.familyName, phone: c.phoneNumber });
+        session.completePayment(ApplePaySession.STATUS_SUCCESS);
+      } catch (err) {
+        session.completePayment(ApplePaySession.STATUS_FAILURE);
+        toast((err && /ZIP|U\.S\.|Etsy/.test(err.message)) ? err.message : "Payment didn't go through. Please try again or use PayPal.");
+      }
+    };
+    session.oncancel = () => {};
+    session.begin();
+  });
+}
+
+/* ----- Google Pay (Chrome / Android) ----- */
+async function setupGooglePay() {
+  if (!(window.google && window.google.payments)) await loadScript("https://pay.google.com/gp/p/js/pay.js");
+  const gp = window.paypal.Googlepay();
+  const cfg = await gp.config();
+  if (!cfg || !cfg.isEligible) return;
+  const base = { apiVersion: 2, apiVersionMinor: 0 };
+  const client = new google.payments.api.PaymentsClient({
+    environment: "PRODUCTION",
+    paymentDataCallbacks: {
+      onPaymentDataChanged: (d) => {
+        const a = d.shippingAddress || {}, bad = walletAddrProblem(a.countryCode, a.postalCode);
+        return Promise.resolve(bad ? { error: { reason: "SHIPPING_ADDRESS_UNSERVICEABLE", message: bad.slice(0, 120), intent: "SHIPPING_ADDRESS" } } : {});
+      },
+      onPaymentAuthorized: async (pd) => {
+        try {
+          const a = pd.shippingAddress || {}, bad = walletAddrProblem(a.countryCode, a.postalCode);
+          if (bad) throw new Error(bad);
+          if (!(await walletCodeCheck())) throw new Error("code");
+          const parts = String(a.name || "").trim().split(/\s+/);
+          const ship = { name: { full_name: String(a.name || "").slice(0, 300) },
+            address: { address_line_1: a.address1 || "", address_line_2: [a.address2, a.address3].filter(Boolean).join(" "), admin_area_2: a.locality || "",
+                       admin_area_1: a.administrativeArea || "", postal_code: a.postalCode || "", country_code: "US" } };
+          const { id } = await payPost("create", { order: orderBody(ship) });
+          const r = await gp.confirmOrder({ orderId: id, paymentMethodData: pd.paymentMethodData });
+          if (r && r.status === "PAYER_ACTION_REQUIRED") await gp.initiatePayerAction({ orderId: id });
+          await walletFinish(id, { email: pd.email, given: parts[0], sur: parts.slice(1).join(" "), phone: a.phoneNumber });
+          return { transactionState: "SUCCESS" };
+        } catch (err) {
+          return { transactionState: "ERROR", error: { intent: "PAYMENT_AUTHORIZATION", reason: "PAYMENT_DATA_INVALID",
+            message: (err && /ZIP|U\.S\.|Etsy/.test(err.message)) ? err.message.slice(0, 120) : "Payment didn't go through. Please try again or use PayPal." } };
+        }
+      }
+    }
+  });
+  const ready = await client.isReadyToPay(Object.assign({}, base, { allowedPaymentMethods: cfg.allowedPaymentMethods }));
+  if (!ready || !ready.result) return;
+  const box = walletBox(); if (!box) return;
+  const btn = client.createButton({ buttonColor: "black", buttonType: "buy", buttonSizeMode: "fill",
+    onClick: () => {
+      if (!walletPrecheck()) return;
+      client.loadPaymentData(Object.assign({}, base, {
+        allowedPaymentMethods: cfg.allowedPaymentMethods, merchantInfo: cfg.merchantInfo,
+        transactionInfo: { countryCode: "US", currencyCode: "USD", totalPriceStatus: "FINAL", totalPrice: totals().total.toFixed(2), totalPriceLabel: "Total" },
+        callbackIntents: ["PAYMENT_AUTHORIZATION", "SHIPPING_ADDRESS"],
+        shippingAddressRequired: true, shippingAddressParameters: { allowedCountryCodes: ["US"], phoneNumberRequired: true },
+        emailRequired: true
+      })).catch(() => {});
+    } });
+  const wrap = document.createElement("div"); wrap.style.height = "45px"; wrap.appendChild(btn); box.appendChild(wrap);
 }
 
 /* ---------- Google Customer Reviews survey opt-in (shown after a completed order) ---------- */
