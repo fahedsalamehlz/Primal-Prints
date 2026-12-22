@@ -8,9 +8,19 @@
      FROM_ZIP    (Text)    ZIP you ship from, e.g. 85284
      FROM_CITY   (Text)    e.g. Tempe
      FROM_STATE  (Text)    e.g. AZ
+     PAYPAL_SECRET (Secret) PayPal live REST app secret (for Apple Pay / Google Pay)
    ===================================================================== */
 const ALLOWED_ORIGINS = ["https://primalprints3d.com", "https://www.primalprints3d.com"];
 const PREFERRED = ["usps_ground_advantage", "usps_priority"];   // first one found wins
+const PP_API = "https://api-m.paypal.com";
+const PP_CLIENT = "BAAMHccgP5Muyl98v7GubKzWv0eY1DmBstWONgrNZsY6RoL7FibP1GdMLk2LXZrUcMVjzWXo7DtfacP4-E";
+async function ppToken(env) {
+  const r = await fetch(PP_API + "/v1/oauth2/token", { method: "POST",
+    headers: { "Authorization": "Basic " + btoa(PP_CLIENT + ":" + String(env.PAYPAL_SECRET || "").trim()), "Content-Type": "application/x-www-form-urlencoded" },
+    body: "grant_type=client_credentials" });
+  const j = await r.json(); if (!r.ok || !j.access_token) throw new Error("paypal auth failed");
+  return j.access_token;
+}
 
 export default {
   async fetch(request, env, ctx) {
@@ -38,6 +48,27 @@ export default {
        pct = percent off, or off = dollars off (with optional min). ids = only these products.
        maxUses = how many orders can use it (default 1). uses/orders are filled in automatically. */
     const path = new URL(request.url).pathname;
+
+    /* ---------- Apple Pay / Google Pay: create + capture PayPal orders (secret stays here) ---------- */
+    if (path === "/pay/ready") return reply({ ok: !!env.PAYPAL_SECRET });
+    if (path === "/pay/create" || path === "/pay/capture") {
+      if (!env.PAYPAL_SECRET) return reply({ error: "payments not set up" }, 503);
+      let tok;
+      try { tok = await ppToken(env); } catch (e) { return reply({ error: "paypal auth failed" }, 502); }
+      const H = { "Authorization": "Bearer " + tok, "Content-Type": "application/json" };
+      if (path === "/pay/create") {
+        const o = q.order;
+        if (!o || !Array.isArray(o.purchase_units) || !o.purchase_units.length) return reply({ error: "bad order" }, 400);
+        const r = await fetch(PP_API + "/v2/checkout/orders", { method: "POST", headers: H, body: JSON.stringify(o) });
+        const j = await r.json();
+        return r.ok ? reply({ id: j.id }) : reply({ error: "create failed", detail: j.details || j.message || null }, 502);
+      }
+      const id = String(q.id || "").replace(/[^A-Za-z0-9]/g, "").slice(0, 40);
+      if (!id) return reply({ error: "bad id" }, 400);
+      const r = await fetch(PP_API + "/v2/checkout/orders/" + id + "/capture", { method: "POST", headers: H });
+      const j = await r.json();
+      return reply(j, r.ok ? 200 : 502);
+    }
     if (path === "/code/check" || path === "/code/redeem") {
       if (!env.CODES) return reply({ error: "codes not set up" }, 503);
       const code = String(q.code || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 40);
