@@ -132,7 +132,7 @@ const PRODUCTS = [
     blurb: "4 rigid MOLLE tiles plus 4 clip-on holders you pick: AR or pistol mag holders (1 or 2 mags included; upgrade to a 3-mag holder for +$5 or a pistol 4-mag holder for +$8), a flashlight holder or a battery caddy. Sticks on with magnets or heavy-duty Velcro — no drilling, no sagging fabric. Works on a safe door, fridge or tool box too.",
     specs: ["4 tiles, 9 x 8 in each", "4 holders of your choice", "No drilling", "PETG"],
     price: 89.99, ship: 7,
-    images: ["0b235d/8838040102_imby", "aae725/8811225894_3jw8", "828307/8729163176_4bct", "cb6769/8768336891_kkxo"].map(img),
+    images: ["photos/safe-door-setup-front.jpg", "photos/safe-door-setup-angle.jpg"].concat(["0b235d/8838040102_imby", "aae725/8811225894_3jw8", "828307/8729163176_4bct", "cb6769/8768336891_kkxo"].map(img)),
     options: [
       { label: "Tile backing", choices: [ { name: "Magnetic (steel doors)" }, { name: "Velcro (felt-lined safes)" } ] },
       { label: "Tile color", choices: [ { name: "Black" }, { name: "Gray" }, { name: "Tan", add: 10 } ] },
@@ -148,7 +148,7 @@ const PRODUCTS = [
     blurb: "The easy way to start: 1 rigid MOLLE tile plus 2 clip-on mag holders you pick. Choose any AR or pistol mag holder that holds 1 or 2 mags, or upgrade to a 3-mag holder for +$5 or a pistol 4-mag holder for +$8. Sticks on with magnets or heavy-duty Velcro, no drilling. Add more tiles and holders anytime.",
     specs: ["1 tile, 9 x 8 in", "2 mag holders of your choice", "No drilling", "PETG"],
     price: 39.99, ship: 7,
-    images: ["2384e0/8719472474_atcp", "00d94e/8767301731_56r7", "83b1d2/8767301739_p97f", "0b235d/8838040102_imby"].map(img),
+    images: ["photos/safe-door-setup-front.jpg", "photos/safe-door-setup-angle.jpg"].concat(["2384e0/8719472474_atcp", "00d94e/8767301731_56r7", "83b1d2/8767301739_p97f", "0b235d/8838040102_imby"].map(img)),
     options: [
       { label: "Tile backing", choices: [ { name: "Magnetic (steel doors)" }, { name: "Velcro (felt-lined safes)" } ] },
       { label: "Tile color", choices: [ { name: "Black" }, { name: "Gray" }, { name: "Tan", add: 5 } ] },
@@ -162,7 +162,7 @@ const PRODUCTS = [
     blurb: "The 9 x 8 in rigid MOLLE tile on its own, ready for any of our clip-on holders. Magnetic back for bare steel or Velcro back for felt-lined safes, plus built-in screw holes.",
     specs: ["9 x 8 in", "Magnetic or Velcro", "Screw holes"],
     price: 22.99, ship: 7,
-    images: ["2384e0/8719472474_atcp", "83b1d2/8767301739_p97f", "0b235d/8838040102_imby"].map(img),
+    images: ["photos/safe-door-setup-front.jpg", "photos/safe-door-setup-angle.jpg"].concat(["2384e0/8719472474_atcp", "83b1d2/8767301739_p97f", "0b235d/8838040102_imby"].map(img)),
     options: [
       { label: "Tile backing", choices: [ { name: "Magnetic (steel doors)" }, { name: "Velcro (felt-lined safes)" } ] },
       { label: "Tile color", choices: [ { name: "Black" }, { name: "Gray" }, { name: "Tan", add: 5 } ] }
@@ -174,7 +174,7 @@ const PRODUCTS = [
     blurb: "Add to a tile you already have. Spring-grip mag holders hold loaded mags securely, and every holder comes with its clips and lock pin. Black.",
     specs: ["Fits our MOLLE tiles", "Clips + pin included"],
     price: 12.99, ship: 7,
-    images: ["00d94e/8767301731_56r7", "0b235d/8838040102_imby", "828307/8729163176_4bct"].map(img),
+    images: ["photos/safe-door-setup-front.jpg", "photos/safe-door-setup-angle.jpg"].concat(["00d94e/8767301731_56r7", "0b235d/8838040102_imby", "828307/8729163176_4bct"].map(img)),
     options: [
       { label: "Holder", choices: [
         { name: "AR 3-Mag Holder", price: 18.99 },
