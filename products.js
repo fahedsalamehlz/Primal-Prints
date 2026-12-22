@@ -131,7 +131,7 @@ const PRODUCTS = [
     name: "Gun Safe Door Organizer — Full Set",
     blurb: "4 rigid MOLLE tiles plus 4 clip-on holders you pick: AR or pistol mag holders (1 or 2 mags included; upgrade to a 3-mag holder for +$5 or a pistol 4-mag holder for +$8), a flashlight holder or a battery caddy. Sticks on with magnets or heavy-duty Velcro — no drilling, no sagging fabric. Works on a safe door, fridge or tool box too.",
     specs: ["4 tiles, 9 x 8 in each", "4 holders of your choice", "No drilling", "PETG"],
-    price: 64.99, ship: 7,
+    price: 89.99, ship: 7,
     images: ["0b235d/8838040102_imby", "aae725/8811225894_3jw8", "828307/8729163176_4bct", "cb6769/8768336891_kkxo"].map(img),
     options: [
       { label: "Tile backing", choices: [ { name: "Magnetic (steel doors)" }, { name: "Velcro (felt-lined safes)" } ] },
