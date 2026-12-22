@@ -49,6 +49,14 @@ const CATEGORIES = [
 ];
 
 // Holder choices for the Full Set: up to 2 mags included; 3-mag holder +$5, 4-mag holder +$8
+// Holder choices for the Starter Kit: mag holders only; 1-2 mags included, bigger ones cost extra
+function STARTER_HOLDERS() {
+  return [
+    { name: "AR 1-Mag Holder" }, { name: "AR 2-Mag Holder" }, { name: "AR 3-Mag Holder", add: 5 },
+    { name: "Pistol 1-Mag Holder" }, { name: "Pistol 2-Mag Holder" }, { name: "Pistol 3-Mag Holder", add: 5 },
+    { name: "Pistol 4-Mag Holder", add: 8 } ];
+}
+
 function SET_HOLDERS() {
   return [
     { name: "AR 1-Mag Holder" }, { name: "AR 2-Mag Holder" }, { name: "AR 3-Mag Holder", add: 5 },
@@ -132,6 +140,20 @@ const PRODUCTS = [
       { label: "Holder 2", choices: SET_HOLDERS() },
       { label: "Holder 3", choices: SET_HOLDERS() },
       { label: "Holder 4", choices: SET_HOLDERS() }
+    ]
+  },
+  {
+    id: "safe-starter", cat: "safe", featured: true,
+    name: "Gun Safe Door Organizer — Starter Kit",
+    blurb: "The easy way to start: 1 rigid MOLLE tile plus 2 clip-on mag holders you pick. Choose any AR or pistol mag holder that holds 1 or 2 mags, or upgrade to a 3-mag holder for +$5 or a pistol 4-mag holder for +$8. Sticks on with magnets or heavy-duty Velcro, no drilling. Add more tiles and holders anytime.",
+    specs: ["1 tile, 9 x 8 in", "2 mag holders of your choice", "No drilling", "PETG"],
+    price: 39.99, ship: 7,
+    images: ["2384e0/8719472474_atcp", "00d94e/8767301731_56r7", "83b1d2/8767301739_p97f", "0b235d/8838040102_imby"].map(img),
+    options: [
+      { label: "Tile backing", choices: [ { name: "Magnetic (steel doors)" }, { name: "Velcro (felt-lined safes)" } ] },
+      { label: "Tile color", choices: [ { name: "Black" }, { name: "Gray" }, { name: "Tan", add: 5 } ] },
+      { label: "Holder 1", choices: STARTER_HOLDERS() },
+      { label: "Holder 2", choices: STARTER_HOLDERS() }
     ]
   },
   {
@@ -608,6 +630,7 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "bundle-mancave":        { oz: 36, l: 12, w: 10, h: 4 },
     "bundle-desk":           { oz: 40, l: 12, w: 10, h: 5 },   // estimate: valet tray + coasters + coin rack
     "safe-set":              { oz: 56, l: 12, w: 10, h: 4 },
+    "safe-starter":          { oz: 20, l: 10, w: 9,  h: 4 },   // estimate: tile + 2 holders
     "safe-tile":             { oz: 12, l: 10, w: 9,  h: 3 },
     "safe-holders":          { oz: 8,  l: 8,  w: 5,  h: 3 },   // estimate: holders without the tile
     "ar-6pack":              { oz: 18, l: 10, w: 6,  h: 5 },   // estimate: ~12 oz part + clips, plus box
@@ -654,6 +677,7 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "bundle-shield-set": "4633186920",
     "bundle-mancave": "4633200520",
     "safe-set": "4600524482",
+    "safe-starter": "4600524482",
     "safe-tile": "4615283000",
     "safe-holders": "4615283000",
     "cr2032-keychain": "4629909521",
