@@ -199,6 +199,14 @@ const PRODUCTS = [
     images: ["photos/ar-6pack-1.jpg", "photos/ar-6pack-2.jpg", "photos/ar-6pack-3.jpg", "photos/ar-6pack-2row-mockup.jpg"]
   },
   {
+    id: "upper-mount", cat: "safe",
+    name: "Magnetic Cabinet Mount for AR-15 Uppers",
+    blurb: "Hangs a complete AR-15 upper inside a steel cabinet or safe with no drilling. Four rubber-coated neodymium magnets grip the steel without bare metal against your paint, and the upper hangs muzzle up on a solid hook that fits a handguard slot about 1-1/4 in long and 1/4 in wide. Magnets come installed. Two extra screw holes let you bolt it down for more hold (bolts not included). Pictures are 3D renderings, with the hook shown in orange so you can see it. Weight limit: for one complete upper up to 8 lb on magnets alone. Not for full rifles. Magnets hold less on thin, painted, dirty or uneven steel, so pull down firmly to test your spot before you hang anything, and bolt it down if it slips at all. Won't stick to aluminum, most stainless steel, or felt-lined walls. Safety & liability: Clear the chamber and remove all ammunition before storing. This is a storage mount, not a lock or a child-safe device. Keep the magnets away from pacemakers and other medical implants. Primal Prints is not responsible for injury, damage or loss from the use, misuse or installation of this product.",
+    specs: ["Holds 1 complete upper, up to 8 lb", "4 magnets installed", "No drilling", "4 x 5 in", "Black PETG"],
+    price: 44.99, ship: 7,
+    images: ["photos/upper-mount-front.jpg", "photos/upper-mount-back.jpg"]
+  },
+  {
     id: "wall-pistol-holder", cat: "safe",
     name: "Wall-Mount Pistol Holder with Spare Mag Pouch",
     blurb: "Keeps your pistol and a spare mag within reach on the wall, beside the bed, or inside a safe. The pistol sits muzzle-down with the trigger guard fully enclosed by rigid walls, and a built-in spring tongue holds the slide snug so it won't rattle but draws with a firm pull. The grip stands clear of the wall for a full firing grip, and the side pouch holds a spare mag base-up with its own spring retention. Mounts with 4 screws (not included). Mounting tip: snug the screws by hand until the holder sits flat, then stop. Overtightening, especially with a drill, can crack the plastic. Use wall anchors in drywall. Safety & liability: Always unload your firearm and clear the chamber before test-fitting, holstering or mounting. This holder keeps a firearm within reach. It is not a lock or a child-safe storage device. Mount it only where children and unauthorized people can't reach it, and follow your state's safe-storage laws. Primal Prints is not responsible for injury, damage or loss from the use, misuse or installation of this product. By purchasing, you accept responsibility for safe storage and handling.",
@@ -635,6 +643,7 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "safe-tile":             { oz: 12, l: 10, w: 9,  h: 3 },
     "safe-holders":          { oz: 8,  l: 8,  w: 5,  h: 3 },   // estimate: holders without the tile
     "ar-6pack":              { oz: 18, l: 10, w: 6,  h: 5 },   // estimate: ~12 oz part + clips, plus box
+    "upper-mount":           { oz: 14, l: 8,  w: 6,  h: 3 },   // 4 magnets ~5.1 oz + PETG ~3.2 oz + screws, plus 5 oz packing
     "wall-pistol-holder":    { oz: 12, l: 9,  w: 6,  h: 4 },   // estimate
     "cr2032-keychain":       { oz: 6,  l: 3,  w: 2,  h: 1 },
     "target-stand-brackets": { oz: 16, l: 6,  w: 4,  h: 4 },
