@@ -373,10 +373,10 @@ const PRODUCTS = [
   {
     id: "vest-coin", cat: "duty",
     name: "Tactical Vest Challenge Coin Display (10 Coins, Custom Nameplate)",
-    blurb: "A challenge coin desk display shaped like a police vest, with shoulder straps, side wraps, rows of webbing and a raised nameplate over a thin blue line. Holds 10 coins on three shelves and leans back slightly so every coin faces you. Choose POLICE, SHERIFF or your own text (FBI, DETENTION, ARMY, NAVY, a last name, anything up to 12 letters). A strong academy graduation, promotion or retirement gift. Decorative display only, not body armor. Coins not included.",
+    blurb: "A challenge coin desk display shaped like a police vest, with shoulder straps, side wraps, rows of webbing and a raised white-on-black nameplate. Holds 10 coins on three shelves and leans back slightly so every coin faces you. Choose POLICE, SHERIFF or your own text (FBI, DETENTION, ARMY, NAVY, a last name, anything up to 12 letters). A strong academy graduation, promotion or retirement gift. Decorative display only, not body armor. Coins not included.",
     specs: ["Holds 10 coins", "Coins up to 2 in", "About 8.7 x 9.8 x 6.1 in", "Desk or shelf", "Custom nameplate"],
     price: 49.99, ship: 7,
-    images: ["photos/vest_1.jpg", "photos/vest_2.jpg", "photos/vest_3.jpg", "photos/vest_4.jpg"],
+    images: ["photos/vest_1.jpg", "photos/vest_2.jpg", "photos/vest_3.jpg"],
     options: [
       { label: "Nameplate", choices: [ { name: "POLICE" }, { name: "SHERIFF" }, { name: "Custom text", requiresNotes: true } ] }
     ],
