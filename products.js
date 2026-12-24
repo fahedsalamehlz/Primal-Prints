@@ -371,6 +371,18 @@ const PRODUCTS = [
     notes: true, notesHint: "Custom nameplate text, up to 12 letters (e.g. FBI, ATF, DETENTION, ARMY)"
   },
   {
+    id: "vest-coin", cat: "duty",
+    name: "Tactical Vest Challenge Coin Display (10 Coins, Custom Nameplate)",
+    blurb: "A challenge coin desk display shaped like a police vest, with shoulder straps, side wraps, rows of webbing and a raised white-on-black nameplate. Holds 10 coins on three shelves and leans back slightly so every coin faces you. Choose POLICE, SHERIFF or your own text (FBI, DETENTION, ARMY, NAVY, a last name, anything up to 12 letters). A strong academy graduation, promotion or retirement gift. Decorative display only, not body armor. Coins not included.",
+    specs: ["Holds 10 coins", "Coins up to 2 in", "About 8.7 x 9.8 x 6.1 in", "Desk or shelf", "Custom nameplate"],
+    price: 49.99, ship: 7,
+    images: ["photos/vest_1.jpg", "photos/vest_2.jpg", "photos/vest_3.jpg"],
+    options: [
+      { label: "Nameplate", choices: [ { name: "POLICE" }, { name: "SHERIFF" }, { name: "Custom text", requiresNotes: true } ] }
+    ],
+    notes: true, notesHint: "Custom nameplate text, up to 12 letters (e.g. FBI, DETENTION, ARMY)"
+  },
+  {
     id: "shield-coin-11", cat: "duty",
     name: "Thin Line Challenge Coin Display Stand (11 Coins, Custom Name)",
     blurb: "A shield-shaped desk stand that holds 11 challenge coins on three shelves, with a thin line across the top and your name and badge or unit number on a raised nameplate. Pick the nameplate, lettering and thin line colors. Top row fits coins up to about 2 in and shaped coins; the middle and bottom rows fit standard coins up to 1.75 in only. Coins not included.",
@@ -673,6 +685,7 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "tbl-flag":              { oz: 15, l: 10.5, w: 6.5, h: 2.5 },
     "shield-coin":           { oz: 16, l: 11, w: 8,  h: 3 },
     "shield-coin-xl":        { oz: 24, l: 14, w: 10, h: 3 },
+    "vest-coin":             { oz: 24, l: 12, w: 12, h: 8 },
     "shield-coin-11":        { oz: 19, l: 12, w: 10, h: 4 },
     "halligan-coin":         { oz: 21, l: 13, w: 6,  h: 8 },
     "coin-rack":             { oz: 6,  l: 9,  w: 3,  h: 2 },
