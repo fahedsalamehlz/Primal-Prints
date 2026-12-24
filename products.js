@@ -45,7 +45,8 @@ const CATEGORIES = [
   { id: "christmas", name: "Christmas & Gifts" },
   { id: "desk",      name: "Coasters & Desk" },
   { id: "vehicle",   name: "Vehicle MOLLE" },
-  { id: "home",      name: "Home & Health" }
+  { id: "home",      name: "Home & Health" },
+  { id: "signs",     name: "Custom Business Signs" }
 ];
 
 // Holder choices for the Full Set: up to 2 mags included; 3-mag holder +$5, 4-mag holder +$8
@@ -216,6 +217,21 @@ const PRODUCTS = [
     options: [
       { label: "Grip points", choices: [ { name: "Left (as pictured)" }, { name: "Right" } ] }
     ]
+  },
+
+  {
+    id: "custom-qr-sign", cat: "signs", featured: false,
+    name: "Custom QR Code Sign with Your Logo (3D Printed)",
+    blurb: "Turn foot traffic into customers. Your QR code, logo and business name are 3D printed right into a rigid multi-color plate, not a sticker or a print that peels or fades. Link it to your website, Instagram, Google reviews, payment page, menu or Wi-Fi. How it works: order, type your link, business name and colors in the box, then email your logo (PNG or SVG) to hello@primalprints3d.com. We send you a digital proof within 1-2 business days and print after you approve it. Every QR code is test-scanned before it ships. Static QR code: no subscription, never expires, no scan limit. Great for vendor and craft-show booths, salons and barbershops, food trucks, restaurants, open houses, contractors and gyms. Only send logos you own or have permission to use. For indoor use; keep out of long direct sun.",
+    specs: ["Your QR code + logo + name", "Up to 3 colors", "4 mm rigid plate", "Proof before printing", "PLA"],
+    price: 29.99, ship: 7,
+    images: ["photos/custom-qr-sign-1.jpg", "photos/custom-qr-sign-2.jpg"],
+    options: [
+      { label: "Size", choices: [ { name: "Small - 5.5 x 7 in (counter)", price: 29.99 }, { name: "Medium - 9 x 11 in (table / front desk)", price: 44.99 }, { name: "Large - 10.5 x 13.5 in (booth / wall)", price: 55.99 } ] },
+      { label: "Counter stand", choices: [ { name: "No stand" }, { name: "Add counter stand", add: 6.99 } ] }
+    ],
+    notes: true, notesRequired: true,
+    notesHint: "Your QR link, business name and colors (then email your logo to hello@primalprints3d.com)"
   },
 
   /* ---------------- RANGE & AMMO ---------------- */
@@ -647,6 +663,7 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "wall-pistol-holder":    { oz: 12, l: 9,  w: 6,  h: 4 },   // estimate
     "cr2032-keychain":       { oz: 6,  l: 3,  w: 2,  h: 1 },
     "target-stand-brackets": { oz: 16, l: 6,  w: 4,  h: 4 },
+    "custom-qr-sign":        { oz: 24, l: 15, w: 12, h: 3 },   // sized for the large plate + stand
     "ammo-can":              { oz: 52, l: 12, w: 8,  h: 6 },
     "223-can-set":           { oz: 32, l: 12, w: 6,  h: 7 },
     "30cal-556-set":         { oz: 32, l: 12, w: 6,  h: 8 },
