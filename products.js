@@ -709,6 +709,7 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "safe-holders": "4615283000",
     "cr2032-keychain": "4629909521",
     "target-stand-brackets": "4630841188",
+    "custom-qr-sign": "4647500763",
     "ammo-can": "4591281149",
     "223-can-set": "4641907924",
     "9mm-can-set": "4617333749",
