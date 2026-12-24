@@ -224,10 +224,10 @@ const PRODUCTS = [
     name: "Custom QR Code Sign with Your Logo (3D Printed)",
     blurb: "Turn foot traffic into customers. Your QR code, logo and business name are 3D printed right into a rigid multi-color plate, not a sticker or a print that peels or fades. Link it to your website, Instagram, Google reviews, payment page, menu or Wi-Fi. How it works: order, type your link, business name and colors in the box, then email your logo (PNG or SVG) to hello@primalprints3d.com. We send you a digital proof within 1-2 business days and print after you approve it. Every QR code is test-scanned before it ships. Static QR code: no subscription, never expires, no scan limit. Great for vendor and craft-show booths, salons and barbershops, food trucks, restaurants, open houses, contractors and gyms. Only send logos you own or have permission to use. For indoor use; keep out of long direct sun.",
     specs: ["Your QR code + logo + name", "Up to 3 colors", "4 mm rigid plate", "Proof before printing", "PLA"],
-    price: 29.99, ship: 7,
+    price: 25.00, ship: 7,
     images: ["photos/custom-qr-sign-1.jpg", "photos/custom-qr-sign-2.jpg"],
     options: [
-      { label: "Size", choices: [ { name: "Small - 5.5 x 7 in (counter)", price: 29.99 }, { name: "Medium - 9 x 11 in (table / front desk)", price: 44.99 }, { name: "Large - 10.5 x 13.5 in (booth / wall)", price: 55.99 } ] },
+      { label: "Size", choices: [ { name: "Small - 5.5 x 7 in (counter)", price: 25.00 }, { name: "Medium - 9 x 11 in (table / front desk)", price: 35.00 }, { name: "Large - 10.5 x 13.5 in (booth / wall)", price: 45.00 } ] },
       { label: "Counter stand", choices: [ { name: "No stand" }, { name: "Add counter stand", add: 6.99 } ] }
     ],
     notes: true, notesRequired: true,
