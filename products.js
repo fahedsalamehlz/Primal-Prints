@@ -462,25 +462,6 @@ const PRODUCTS = [
 
   /* ---------------- CHRISTMAS & GIFTS ---------------- */
   {
-    id: "tbl-tree", cat: "christmas",
-    name: "Thin Blue Line Spiral Christmas Tree",
-    blurb: "A tabletop spiral tree in black with a thin blue line, with ornaments included.",
-    specs: ["Tabletop", "Ornaments included"],
-    price: 38.99, ship: 7,
-    images: ["d5a98a/8792599377_2cc3", "a1371f/8744771928_rb2t", "e0893e/8744771930_4y0w", "922993/8792599379_c0u4"].map(img),
-    options: [ { label: "Ornaments", choices: [ { name: "16 ornaments", price: 38.99 }, { name: "32 ornaments (full)", price: 47.99 } ] } ]
-  },
-  {
-    id: "tbl-tree-name", cat: "christmas",
-    name: "Personalized Thin Blue Line Mantel Tree",
-    blurb: "A slat tree for the mantel with an optional custom-engraved base — a strong retirement gift.",
-    specs: ["Mantel decor", "Engraved base option"],
-    price: 43.99, ship: 7,
-    images: ["e9079e/8783706909_552v", "94c289/8735879398_a2ih", "e138f0/8783706879_ewrc", "748938/8735879402_qrla"].map(img),
-    options: [ { label: "Base", choices: [ { name: "No engraving", price: 43.99 }, { name: "Custom engraved base", price: 55.99, requiresNotes: true } ] } ],
-    notes: true, notesHint: "Engraving text (if you chose the engraved base)"
-  },
-  {
     id: "gift-card-can", cat: "christmas",
     name: "Mini Ammo Can Gift Card Holder",
     blurb: "A mini ammo can that holds a gift card or cash, with a holiday saying on the front. Great stocking stuffer.",
@@ -679,8 +660,6 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "narcan-visor":          { oz: 5,  l: 7,  w: 4,  h: 3 },
     "tbl-switch-plate":      { oz: 6,  l: 6,  w: 4,  h: 1 },
     "card-holder":           { oz: 10.5, l: 11, w: 6, h: 6 },
-    "tbl-tree":              { oz: 24, l: 10, w: 10, h: 8 },
-    "tbl-tree-name":         { oz: 18, l: 10, w: 5,  h: 4 },
     "gift-card-can":         { oz: 8,  l: 5,  w: 3,  h: 4 },
     "edc-valet-tray":        { oz: 16, l: 10, w: 8,  h: 4 },   // estimate (Etsy uses fixed shipping)
     "edc-valet-tray-xl":     { oz: 24, l: 12, w: 9,  h: 4 },   // estimate (Etsy uses fixed shipping)
@@ -722,8 +701,6 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "narcan-visor": "4610699249",
     "tbl-switch-plate": "4622250734",
     "card-holder": "4572398753",
-    "tbl-tree": "4603462307",
-    "tbl-tree-name": "4601869823",
     "gift-card-can": "4596937388",
     "edc-valet-tray": "4624880741",
     "edc-valet-tray-xl": "4625187553",
