@@ -205,7 +205,7 @@ const PRODUCTS = [
     blurb: "Hangs your AR-15 inside a steel cabinet or safe, or on the outside of a steel safe, with no drilling. Four rubber-coated neodymium magnets grip the steel without bare metal against your paint, and it hangs muzzle up on a solid hook that fits a handguard slot about 1-1/4 in long and 1/4 in wide. Magnets come installed. Two extra screw holes let you bolt it down for more hold (bolts not included). Weight limit: 8 lb on magnets alone. Magnets hold less on thin, painted, dirty or uneven steel, so pull down firmly to test your spot before you hang anything, and bolt it down if it slips at all. Won't stick to aluminum, most stainless steel, or felt-lined walls. Safety & liability: Clear the chamber and remove all ammunition before storing. This is a storage mount, not a lock or a child-safe device. Keep the magnets away from pacemakers and other medical implants. Primal Prints is not responsible for injury, damage or loss from the use, misuse or installation of this product.",
     specs: ["8 lb weight limit", "4 magnets installed", "No drilling", "4 x 5 in", "Black PETG"],
     price: 44.99, ship: 7,
-    images: ["photos/upper-mount-rifle-1.jpg", "photos/upper-mount-rifle-2.jpg", "photos/upper-mount-front.jpg", "photos/upper-mount-back.jpg"]
+    images: ["photos/upper-mount-1.jpg", "photos/upper-mount-2.jpg", "photos/upper-mount-3.jpg", "photos/upper-mount-4.jpg", "photos/upper-mount-5.jpg", "photos/upper-mount-6.jpg", "photos/upper-mount-front.jpg", "photos/upper-mount-back.jpg"]
   },
   {
     id: "wall-pistol-holder", cat: "safe",
