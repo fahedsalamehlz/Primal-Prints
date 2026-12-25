@@ -529,10 +529,10 @@ const PRODUCTS = [
     name: "IPSC Target Coaster Set",
     blurb: "Four silhouette coasters with A, C and D zones in a target-shaped caddy with your name on the plate. PETG, cork backed.",
     specs: ["PETG", "Cork backed", "Custom name"],
-    price: 27.99, ship: 7,
+    price: 24.99, ship: 7,
     images: ["8919ad/8756722973_mqt1", "19c5f4/8756722971_5web", "023bc8/8756722975_75ln", "2a4267/8708906496_6vzl"].map(img),
     options: [
-      { label: "Set", choices: [ { name: "Caddy + 4 coasters", price: 27.99 }, { name: "Caddy only", price: 18.99 } ] },
+      { label: "Set", choices: [ { name: "Caddy + 4 coasters", price: 24.99 }, { name: "Caddy only", price: 18.99 } ] },
       { label: "Caddy color", choices: COASTER_COLORS() },
       { label: "Target color", choices: COASTER_COLORS() },
       { label: "Outline color", choices: COASTER_COLORS() }
@@ -553,7 +553,7 @@ const PRODUCTS = [
     name: "Subdued American Flag Coaster Set",
     blurb: "Four tan subdued American flag coasters in a round caddy with a custom two-line name plate, like SGT. J. SMITH / U.S. ARMY or THE MARTINEZ FAMILY / EST. 2026. PETG, cork backed.",
     specs: ["4 tan coasters", "Cork backed", "2-line name plate", "PETG"],
-    price: 30.00, ship: 7,
+    price: 24.99, ship: 7,
     images: ["photos/mancave_coasters.jpg", "photos/mancave_coaster.jpg"],
     texts: [
       { label: "Name plate line 1", short: "Line 1", hint: "e.g. SGT. J. SMITH (up to 18)", max: 18 },
