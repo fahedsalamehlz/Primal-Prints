@@ -540,21 +540,6 @@ const PRODUCTS = [
     notes: true, notesRequired: true, notesHint: "Name for the plate (2 lines max)"
   },
   {
-    id: "ammo-coasters", cat: "desk",
-    name: "Ammo Can Coaster Set",
-    blurb: "Coasters that live in their own .30 cal-style ammo can with a custom plaque. Red dot reticle or bullseye designs, cork backed.",
-    specs: ["PETG", "Cork backed", "Custom plaque"],
-    price: 24.99, ship: 7,
-    images: ["cf2f6a/8650359806_1v6t", "9b660e/8650359804_jltn", "ef16ef/8698187301_9act", "aacc9d/8650359808_etpz"].map(img),
-    options: [
-      { label: "Set", choices: [ { name: "Can + 4 coasters", price: 24.99 }, { name: "Can only", price: 16.99 } ] },
-      { label: "Main color", choices: COASTER_COLORS() },
-      { label: "Font / outline color", choices: COASTER_COLORS() },
-      { label: "Plate background", choices: COASTER_COLORS() }
-    ],
-    notes: true, notesRequired: true, notesHint: "Plaque text + reticle or bullseye"
-  },
-  {
     id: "tbl-coasters", cat: "desk",
     name: "Thin Blue Line Coaster Set",
     blurb: "Four thin blue line flag coasters in a round caddy with a custom two-line name plate: name, rank, badge number or department. PETG, cork backed.",
@@ -700,7 +685,6 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "edc-valet-tray":        { oz: 16, l: 10, w: 8,  h: 4 },   // estimate (Etsy uses fixed shipping)
     "edc-valet-tray-xl":     { oz: 24, l: 12, w: 9,  h: 4 },   // estimate (Etsy uses fixed shipping)
     "ipsc-coasters":         { oz: 16, l: 6,  w: 6,  h: 4 },
-    "ammo-coasters":         { oz: 16, l: 6,  w: 6,  h: 4 },
     "tbl-coasters":          { oz: 16, l: 6,  w: 6,  h: 4 },
     "subdued-coasters":      { oz: 16, l: 6,  w: 6,  h: 4 },   // same box as the other coaster sets
     "name-coasters":         { oz: 16, l: 6,  w: 6,  h: 4 },
@@ -744,7 +728,6 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "edc-valet-tray": "4624880741",
     "edc-valet-tray-xl": "4625187553",
     "ipsc-coasters": "4590410110",
-    "ammo-coasters": "4590386871",
     "tbl-coasters": "4622858499",
     "name-coasters": "4590216800",
     "syringe-stand": "4611954835",
