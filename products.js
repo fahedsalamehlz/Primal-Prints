@@ -513,12 +513,12 @@ const PRODUCTS = [
     price: 24.99, ship: 7,
     images: ["8919ad/8756722973_mqt1", "19c5f4/8756722971_5web", "023bc8/8756722975_75ln", "2a4267/8708906496_6vzl"].map(img),
     options: [
-      { label: "Set", choices: [ { name: "Caddy + 4 coasters", price: 24.99 }, { name: "Caddy only", price: 18.99 } ] },
+      { label: "Set", choices: [ { name: "Caddy + 4 coasters", price: 24.99, requiresNotes: true }, { name: "4 coasters only (no caddy)", price: 19.99 }, { name: "Caddy only", price: 18.99, requiresNotes: true } ] },
       { label: "Caddy color", choices: COASTER_COLORS() },
       { label: "Target color", choices: COASTER_COLORS() },
       { label: "Outline color", choices: COASTER_COLORS() }
     ],
-    notes: true, notesRequired: true, notesHint: "Name for the plate (2 lines max)"
+    notes: true, notesHint: "Name for the plate (2 lines max)"
   },
   {
     id: "tbl-coasters", cat: "desk",
@@ -527,7 +527,10 @@ const PRODUCTS = [
     specs: ["PETG", "Cork backed", "2-line name plate"],
     price: 24.99, ship: 7,
     images: ["photos/tbl-coasters-1.jpg", "photos/tbl-coasters-2.jpg", "photos/tbl-coasters-3.jpg", "photos/tbl-coasters-4.jpg"],
-    notes: true, notesRequired: true, notesHint: "Name plate text, 2 lines (e.g. Ofc. J. Smith / Badge 1234)"
+    options: [
+      { label: "Set", choices: [ { name: "Caddy + 4 coasters", price: 24.99, requiresNotes: true }, { name: "4 coasters only (no caddy)", price: 19.99 } ] }
+    ],
+    notes: true, notesHint: "Name plate text, 2 lines (e.g. Ofc. J. Smith / Badge 1234)"
   },
   {
     id: "subdued-coasters", cat: "desk",
@@ -549,7 +552,7 @@ const PRODUCTS = [
     price: 24.99, ship: 7,
     images: ["851f1e/8756696427_ffow", "0e8b9a/8756692973_912y", "5a5ef4/8756692971_hm2f", "8aab7a/8756692981_3kx0"].map(img),
     options: [
-      { label: "Set", choices: [ { name: "Caddy + 4 coasters", price: 24.99 }, { name: "Caddy only", price: 16.99 } ] },
+      { label: "Set", choices: [ { name: "Caddy + 4 coasters", price: 24.99 }, { name: "4 coasters only (no caddy)", price: 19.99 }, { name: "Caddy only", price: 16.99 } ] },
       { label: "Main color", choices: COASTER_COLORS() },
       { label: "Font / outline color", choices: COASTER_COLORS() }
     ],
