@@ -677,6 +677,7 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
 /* Etsy listing for each product (international buyers order there) */
 (function () {
   const ETSY = {
+    "upper-mount": "4648417079",
     "bundle-retirement": "4629215070",
     "bundle-shield-set": "4633186920",
     "bundle-mancave": "4633200520",
