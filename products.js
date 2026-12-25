@@ -73,7 +73,7 @@ const PRODUCTS = [
     name: "Police Retirement Gift Bundle",
     blurb: "Our two most-gifted pieces in one box, both personalized: the large Shield Challenge Coin Display (12 coins, with a POLICE, SHERIFF or custom nameplate) and the Personalized EDC Valet Tray XL with charging phone stand and sunglasses stand. Ships together in one box.",
     specs: ["Shield coin display (12 coins)", "EDC tray XL", "Both personalized"],
-    price: 74.99, ship: 7,
+    price: 64.99, ship: 7,
     images: ["photos/shield_coins.jpg", "edc-tray-xl_1.jpg", "photos/shield_1.jpg", "edc-tray-xl_2.jpg"],
     options: [
       { label: "Tray name text color", choices: [ { name: "Blue (on black plate)" }, { name: "Red (on black plate)" }, { name: "Gray (on black plate)" }, { name: "Black (on gray plate)" } ] }
@@ -86,9 +86,9 @@ const PRODUCTS = [
   {
     id: "bundle-shield-set", cat: "bundles",
     name: "Challenge Coin Collector Set — Large + Small Shields",
-    blurb: "Both sizes of our Shield Challenge Coin Display in one box: the large shield (12 coins) and the small shield (9 coins), 21 coins in all. Each one gets its own nameplate: POLICE, SHERIFF, a last name, an agency, anything up to 12 letters. Stands on its kickstand or hangs on the wall. Great for a big coin collection, or one for the office and one for home. Bought separately it's $82.98. Ships together in one box.",
-    specs: ["Large shield (12 coins)", "Small shield (9 coins)", "21 coins total", "2 custom nameplates", "Save $7.99 vs. separate"],
-    price: 74.99, ship: 7,
+    blurb: "Both sizes of our Shield Challenge Coin Display in one box: the large shield (12 coins) and the small shield (9 coins), 21 coins in all. Each one gets its own nameplate: POLICE, SHERIFF, a last name, an agency, anything up to 12 letters. Stands on its kickstand or hangs on the wall. Great for a big coin collection, or one for the office and one for home. Bought separately it's $75.98. Ships together in one box.",
+    specs: ["Large shield (12 coins)", "Small shield (9 coins)", "21 coins total", "2 custom nameplates", "Save $10.99 vs. separate"],
+    price: 64.99, ship: 7,
     images: ["photos/shield_bundle.jpg", "photos/shield_coins.jpg", "photos/shield_6.jpg", "photos/shield_sheriff.jpg", "photos/shield_4.jpg"],
     options: [],
     texts: [
@@ -353,7 +353,7 @@ const PRODUCTS = [
     price: 34.99, ship: 7,
     images: ["photos/shield_coins.jpg", "photos/shield_sheriff.jpg", "photos/shield_1.jpg", "photos/shield_2.jpg", "photos/shield_3.jpg", "photos/shield_4.jpg", "photos/shield_5.jpg", "photos/shield_6.jpg"],
     options: [
-      { label: "Size", choices: [ { name: "Small - 9 coins (6.3 x 9.8 in)", price: 34.99 }, { name: "Large - 12 coins (6.9 x 11.6 in)", price: 47.99 } ] },
+      { label: "Size", choices: [ { name: "Small - 9 coins (6.3 x 9.8 in)", price: 34.99 }, { name: "Large - 12 coins (6.9 x 11.6 in)", price: 40.99 } ] },
       { label: "Nameplate", choices: [ { name: "POLICE" }, { name: "SHERIFF" }, { name: "Custom text", requiresNotes: true } ] }
     ],
     notes: true, notesHint: "Custom nameplate text, up to 12 letters (e.g. DETENTION, ARMY, NAVY)"
@@ -363,7 +363,7 @@ const PRODUCTS = [
     name: "XL Shield Challenge Coin Display (16 Coins, Custom Nameplate)",
     blurb: "Our biggest shield: a challenge coin display built like a real tactical shield that holds 16 coins in 4 rows of 4. Bolted viewport, wide raised nameplate and heavy edge trim. Choose POLICE, SHERIFF or your own text (FBI, ATF, DETENTION, ARMY, NAVY, a last name, anything up to 12 letters). Stands on its kickstand or hangs on the wall. A strong academy graduation, promotion or retirement gift. Coins not included.",
     specs: ["Holds 16 coins", "Coins up to 1.75 in", "About 8.9 x 11.6 in", "Desk or wall", "Custom nameplate"],
-    price: 59.99, ship: 7,
+    price: 49.99, ship: 7,
     images: ["photos/shield-xl_1.jpg", "photos/shield-xl_2.jpg", "photos/shield-xl_3.jpg", "photos/shield-xl_4.jpg", "photos/shield-xl_5.jpg", "photos/shield-xl_6.jpg", "photos/shield-xl_7.jpg", "photos/shield-xl_8.jpg", "photos/shield-xl_9.jpg"],
     options: [
       { label: "Nameplate", choices: [ { name: "POLICE" }, { name: "SHERIFF" }, { name: "Custom text", requiresNotes: true } ] }
@@ -375,7 +375,7 @@ const PRODUCTS = [
     name: "Tactical Vest Challenge Coin Display (10 Coins, Custom Nameplate)",
     blurb: "A challenge coin desk display shaped like a police vest, with shoulder straps, side wraps, rows of webbing and a raised white-on-black nameplate with a color line under it in blue, red, green or black. Holds 10 coins on three shelves and leans back slightly so every coin faces you. Choose POLICE, SHERIFF or your own text (FBI, DETENTION, ARMY, NAVY, a last name, anything up to 12 letters). A strong academy graduation, promotion or retirement gift. Decorative display only, not body armor. Coins not included.",
     specs: ["Holds 10 coins", "Coins up to 2 in", "About 8.7 x 9.8 x 6.1 in", "Desk or shelf", "Custom nameplate", "Choice of line color"],
-    price: 44.99, ship: 7,
+    price: 39.99, ship: 7,
     images: ["photos/vest_1.jpg", "photos/vest_2.jpg", "photos/vest_3.jpg"],
     options: [
       { label: "Nameplate", choices: [ { name: "POLICE" }, { name: "SHERIFF" }, { name: "Custom text", requiresNotes: true } ] },
