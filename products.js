@@ -338,14 +338,6 @@ const PRODUCTS = [
 
   /* ---------------- POLICE & FIRST RESPONDER ---------------- */
   {
-    id: "tbl-flag", cat: "duty", featured: true,
-    name: "Light-Up Thin Blue Line Flag",
-    blurb: "A glowing thin blue line flag for a desk, shelf or wall. A strong retirement or academy-graduation gift.",
-    specs: ["LED", "Desk or wall"],
-    price: 43.99, ship: 7,
-    images: ["photos/flag-lit.jpg"].concat(["966528/8869116283_ww2w", "6f7680/8821308930_2s3z", "07974d/8821308932_gkin"].map(img))
-  },
-  {
     id: "shield-coin", cat: "duty", featured: true, featuredRank: 1,
     name: "Shield Challenge Coin Display (Custom Nameplate)",
     blurb: "A challenge coin display built like a real tactical shield: bolted clear viewport, raised nameplate and heavy edge trim. Choose POLICE, SHERIFF or your own text (DETENTION, CORRECTIONS, ARMY, NAVY, a last name, anything up to 12 letters). Stands on its kickstand or hangs on the wall. A strong academy graduation, promotion or retirement gift.",
@@ -652,7 +644,6 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "9mm-can-set":           { oz: 56, l: 12, w: 8,  h: 6 },
     "9mm-can-parts":         { oz: 15, l: 7,  w: 7,  h: 3 },
     "9mm-box":               { oz: 7,  l: 6,  w: 4,  h: 2 },
-    "tbl-flag":              { oz: 15, l: 10.5, w: 6.5, h: 2.5 },
     "shield-coin":           { oz: 16, l: 11, w: 8,  h: 3 },
     "shield-coin-xl":        { oz: 24, l: 14, w: 10, h: 3 },
     "vest-coin":             { oz: 24, l: 12, w: 12, h: 8 },
@@ -696,7 +687,6 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "9mm-can-set": "4617333749",
     "9mm-can-parts": "4617335721",
     "9mm-box": "4592086667",
-    "tbl-flag": "4612804280",
     "shield-coin": "4617384551",
     "shield-coin-11": "4635706586",
     "halligan-coin": "4620656453",
