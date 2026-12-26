@@ -498,6 +498,20 @@ const PRODUCTS = [
     notesHint: "Name and/or badge # for the name plate, up to 20 characters (e.g. J. SMITH #12345)"
   },
   {
+    id: "spinning-target", cat: "desk",
+    name: "Spinning Target Desk Toy",
+    blurb: "Give it a flick and watch it spin. A mini competition-style target on a snap-together stand for your desk, workbench or reloading table, with target lines on both sides. Pick your stand and target colors, and add a custom name plate for $1. A great gift for shooters. This is a desk toy, not a shooting target. Keep it out of hot cars and direct sun. Small parts, not for children.",
+    specs: ["Spins with a flick", "3.3 x 2.2 x 3.7 in", "Optional name plate +$1", "PLA"],
+    price: 10.99, ship: 7,
+    images: ["photos/spinning-target_1.jpg", "photos/spinning-target_2.jpg", "photos/spinning-target_3.jpg"],
+    options: [
+      { label: "Stand color", choices: [ { name: "Black" }, { name: "White" }, { name: "Gray" } ] },
+      { label: "Target color", choices: [ { name: "White / Black Lines" }, { name: "Gray / Black Lines" }, { name: "Black / White Lines" }, { name: "Black / Gray Lines" }, { name: "White / Gray Lines" } ] },
+      { label: "Name plate", choices: [ { name: "Plain (no text)" }, { name: "Custom text", add: 1, requiresNotes: true } ] }
+    ],
+    notes: true, notesOnlyIfNeeded: true, notesLabel: "Custom name plate text", notesHint: "Up to 13 characters, spaces included. Prints in your target colors."
+  },
+  {
     id: "ipsc-coasters", cat: "desk",
     name: "IPSC Target Coaster Set",
     blurb: "Four silhouette coasters with A, C and D zones in a target-shaped caddy with your name on the plate. PETG, cork backed.",
@@ -657,6 +671,7 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "gift-card-can":         { oz: 8,  l: 5,  w: 3,  h: 4 },
     "edc-valet-tray":        { oz: 16, l: 10, w: 8,  h: 4 },   // estimate (Etsy uses fixed shipping)
     "edc-valet-tray-xl":     { oz: 24, l: 12, w: 9,  h: 4 },   // estimate (Etsy uses fixed shipping)
+    "spinning-target":       { oz: 5,  l: 6,  w: 4,  h: 4 },
     "ipsc-coasters":         { oz: 16, l: 6,  w: 6,  h: 4 },
     "tbl-coasters":          { oz: 16, l: 6,  w: 6,  h: 4 },
     "subdued-coasters":      { oz: 16, l: 6,  w: 6,  h: 4 },   // same box as the other coaster sets
@@ -698,6 +713,7 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "gift-card-can": "4596937388",
     "edc-valet-tray": "4624880741",
     "edc-valet-tray-xl": "4625187553",
+    "spinning-target": "4649102006",
     "ipsc-coasters": "4590410110",
     "tbl-coasters": "4622858499",
     "name-coasters": "4590216800",
