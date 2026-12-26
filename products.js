@@ -503,7 +503,7 @@ const PRODUCTS = [
     blurb: "Give it a flick and watch it spin. A mini competition-style target on a snap-together stand for your desk, workbench or reloading table, with target lines on both sides. Pick your stand and target colors, and add a custom name plate for $1. A great gift for shooters. This is a desk toy, not a shooting target. Keep it out of hot cars and direct sun. Small parts, not for children.",
     specs: ["Spins with a flick", "3.3 x 2.2 x 3.7 in", "Optional name plate +$1", "PLA"],
     price: 10.99, ship: 7,
-    images: ["photos/spinning-target_1.jpg", "photos/spinning-target_2.jpg", "photos/spinning-target_3.jpg"],
+    images: ["photos/spinning-target_4.jpg", "photos/spinning-target_1.jpg", "photos/spinning-target_2.jpg", "photos/spinning-target_3.jpg"],
     options: [
       { label: "Stand color", choices: [ { name: "Black" }, { name: "White" }, { name: "Gray" } ] },
       { label: "Target color", choices: [ { name: "White / Black Lines" }, { name: "Gray / Black Lines" }, { name: "Black / White Lines" }, { name: "Black / Gray Lines" }, { name: "White / Gray Lines" } ] },
