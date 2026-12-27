@@ -99,12 +99,11 @@ const PRODUCTS = [
   {
     id: "bundle-mancave", cat: "bundles",
     name: "Man Cave Gift Bundle — Safe Door Tile, 3 Holders + Custom Flag Coasters",
-    blurb: "One gift that covers the safe and the bar. A rigid 9 x 8 in MOLLE gun safe door tile with a single AR mag holder, a single pistol mag holder and a flashlight holder (clips and lock pins included), plus our subdued American flag coaster set: 4 tan cork-backed coasters in a round caddy with a custom 2-line name plate, like SGT. J. SMITH / U.S. ARMY or THE MARTINEZ FAMILY / EST. 2026. Pick a magnetic back for bare steel safe doors or Velcro for felt-lined safes, in Black, Gray or Tan.",
+    blurb: "One gift that covers the safe and the bar. A rigid 9 x 8 in MOLLE gun safe door tile with a single AR mag holder, a single pistol mag holder and a flashlight holder (clips and lock pins included), plus our subdued American flag coaster set: 4 tan cork-backed coasters in a round caddy with a custom 2-line name plate, like SGT. J. SMITH / U.S. ARMY or THE MARTINEZ FAMILY / EST. 2026. Magnetic back for bare steel safe doors, plus screw holes for felt-lined doors, in Black, Gray or Tan.",
     specs: ["9 x 8 in MOLLE tile", "AR, pistol & flashlight holders", "4 cork-backed coasters", "Custom 2-line name plate", "PETG"],
     price: 49.99, ship: 7,
     images: ["photos/mancave_bundle.jpg", "photos/mancave_included.jpg", "photos/mancave_colors.jpg", "photos/mancave_coasters.jpg", "photos/mancave_coaster.jpg"],
     options: [
-      { label: "Tile backing", choices: [ { name: "Magnetic (steel doors)" }, { name: "Velcro (felt-lined safes)" } ] },
       { label: "Tile color", choices: [ { name: "Black" }, { name: "Gray" }, { name: "Tan", add: 5 } ] }
     ],
     texts: [
@@ -130,12 +129,11 @@ const PRODUCTS = [
   {
     id: "safe-set", cat: "safe", featured: true,
     name: "Gun Safe Door Organizer — Full Set",
-    blurb: "4 rigid MOLLE tiles plus 4 clip-on holders you pick: AR or pistol mag holders (1 or 2 mags included; upgrade to a 3-mag holder for +$5 or a pistol 4-mag holder for +$8), a flashlight holder, an ear pro holder or a battery caddy. Sticks on with magnets or heavy-duty Velcro — no drilling, no sagging fabric. Works on a safe door, fridge or tool box too.",
+    blurb: "4 rigid MOLLE tiles plus 4 clip-on holders you pick: AR or pistol mag holders (1 or 2 mags included; upgrade to a 3-mag holder for +$5 or a pistol 4-mag holder for +$8), a flashlight holder, an ear pro holder or a battery caddy. Sticks on with strong magnets — no drilling, no sagging fabric. Felt-lined door? Use the built-in screw holes. Works on a safe door, fridge or tool box too.",
     specs: ["4 tiles, 9 x 8 in each", "4 holders of your choice", "No drilling", "PETG"],
     price: 89.99, ship: 7,
     images: ["photos/safe-door-setup-main.jpg", "photos/safe-door-setup-front.jpg", "photos/safe-door-setup-angle.jpg"].concat(["0b235d/8838040102_imby", "aae725/8811225894_3jw8", "828307/8729163176_4bct", "cb6769/8768336891_kkxo"].map(img)),
     options: [
-      { label: "Tile backing", choices: [ { name: "Magnetic (steel doors)" }, { name: "Velcro (felt-lined safes)" } ] },
       { label: "Tile color", choices: [ { name: "Black" }, { name: "Gray" }, { name: "Tan", add: 10 } ] },
       { label: "Holder 1", choices: SET_HOLDERS() },
       { label: "Holder 2", choices: SET_HOLDERS() },
@@ -146,12 +144,11 @@ const PRODUCTS = [
   {
     id: "safe-starter", cat: "safe", featured: true,
     name: "Gun Safe Door Organizer — Starter Kit",
-    blurb: "The easy way to start: 1 rigid MOLLE tile plus 2 clip-on holders you pick: any AR or pistol mag holder that holds 1 or 2 mags, or an ear pro holder for your headphones. Sticks on with magnets or heavy-duty Velcro, no drilling. Add more tiles and holders anytime.",
+    blurb: "The easy way to start: 1 rigid MOLLE tile plus 2 clip-on holders you pick: any AR or pistol mag holder that holds 1 or 2 mags, or an ear pro holder for your headphones. Sticks on with strong magnets, no drilling. Felt-lined door? Use the built-in screw holes. Add more tiles and holders anytime.",
     specs: ["1 tile, 9 x 8 in", "2 holders of your choice", "No drilling", "PETG"],
     price: 39.99, ship: 7,
     images: ["aae725/8811225894_3jw8"].map(img).concat(["photos/safe-door-setup-front.jpg", "photos/safe-door-setup-angle.jpg", "photos/safe-door-setup-main.jpg"], ["2384e0/8719472474_atcp", "00d94e/8767301731_56r7", "83b1d2/8767301739_p97f", "0b235d/8838040102_imby"].map(img)),
     options: [
-      { label: "Tile backing", choices: [ { name: "Magnetic (steel doors)" }, { name: "Velcro (felt-lined safes)" } ] },
       { label: "Tile color", choices: [ { name: "Black" }, { name: "Gray" }, { name: "Tan", add: 5 } ] },
       { label: "Holder 1", choices: STARTER_HOLDERS() },
       { label: "Holder 2", choices: STARTER_HOLDERS() }
@@ -160,12 +157,11 @@ const PRODUCTS = [
   {
     id: "safe-tile", cat: "safe",
     name: "Magnetic MOLLE Safe Panel — Tile Only",
-    blurb: "The 9 x 8 in rigid MOLLE tile on its own, ready for any of our clip-on holders. Magnetic back for bare steel or Velcro back for felt-lined safes, plus built-in screw holes.",
-    specs: ["9 x 8 in", "Magnetic or Velcro", "Screw holes"],
+    blurb: "The 9 x 8 in rigid MOLLE tile on its own, ready for any of our clip-on holders. Magnetic back for bare steel doors, plus built-in screw holes for felt-lined doors.",
+    specs: ["9 x 8 in", "Magnetic back", "Screw holes"],
     price: 22.99, ship: 7,
     images: ["2384e0/8719472474_atcp"].map(img).concat(["photos/safe-door-setup-angle.jpg", "photos/safe-door-setup-front.jpg", "photos/safe-door-setup-main.jpg"], ["83b1d2/8767301739_p97f", "0b235d/8838040102_imby"].map(img)),
     options: [
-      { label: "Tile backing", choices: [ { name: "Magnetic (steel doors)" }, { name: "Velcro (felt-lined safes)" } ] },
       { label: "Tile color", choices: [ { name: "Black" }, { name: "Gray" }, { name: "Tan", add: 5 } ] }
     ]
   },
