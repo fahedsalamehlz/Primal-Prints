@@ -496,16 +496,19 @@ const PRODUCTS = [
   {
     id: "spinning-target", cat: "desk",
     name: "Spinning Target Desk Toy",
-    blurb: "Give it a flick and watch it spin. A mini competition-style target on a snap-together stand for your desk, workbench or reloading table, with target lines on both sides. Pick your stand and target colors, and add a custom name plate for $1. A great gift for shooters. This is a desk toy, not a shooting target. Keep it out of hot cars and direct sun. Small parts, not for children.",
-    specs: ["Spins with a flick", "3.3 x 2.2 x 3.7 in", "Optional name plate +$1", "PLA"],
+    blurb: "Give it a flick and watch it spin. A mini competition-style target on a snap-together stand for your desk, workbench or reloading table, with target lines on both sides. Pick your stand and target colors, and add a custom name plate for $1. Buy two for $15.99. A great gift for shooters. This is a desk toy, not a shooting target. Keep it out of hot cars and direct sun. Small parts, not for children.",
+    specs: ["Spins with a flick", "3.3 x 2.2 x 3.7 in", "Optional name plate +$1", "2 for $15.99", "PLA"],
     price: 10.99, ship: 7,
     images: ["photos/spinning-target_4.jpg", "photos/spinning-target_1.jpg", "photos/spinning-target_2.jpg", "photos/spinning-target_3.jpg"],
     options: [
       { label: "Stand color", choices: [ { name: "Black" }, { name: "White" }, { name: "Gray" } ] },
       { label: "Target color", choices: [ { name: "White / Black Lines" }, { name: "Gray / Black Lines" }, { name: "Black / White Lines" }, { name: "Black / Gray Lines" }, { name: "White / Gray Lines" } ] },
-      { label: "Name plate", choices: [ { name: "Plain (no text)" }, { name: "Custom text", add: 1, requiresNotes: true } ] }
+      { label: "Quantity & name plate", choices: [
+        { name: "1 spinner, plain plate" }, { name: "1 spinner, custom text", add: 1, requiresNotes: true },
+        { name: "2-Pack, plain plates", price: 15.99, pkg: { oz: 8, l: 8, w: 6, h: 4 } },
+        { name: "2-Pack, custom text on both", price: 17.99, pkg: { oz: 8, l: 8, w: 6, h: 4 }, requiresNotes: true } ] }
     ],
-    notes: true, notesOnlyIfNeeded: true, notesLabel: "Custom name plate text", notesHint: "Up to 13 characters, spaces included. Prints in your target colors."
+    notes: true, notesOnlyIfNeeded: true, notesLabel: "Custom name plate text", notesHint: "Up to 13 characters per plate, spaces included. For a 2-Pack, enter both names."
   },
   {
     id: "ipsc-coasters", cat: "desk",

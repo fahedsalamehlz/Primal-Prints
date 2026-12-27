@@ -392,7 +392,8 @@ let shipQuote = null; try { shipQuote = JSON.parse(localStorage.getItem("pp_ship
 function liveShipOn() { return !!SETTINGS.SHIP_RATE_URL && cart.length > 0 && cart.every(l => (lineInfo(l).p || {}).pkg) && !hasFreeShipItem(); }
 function cartPkg() {
   let oz = 0, L = 0, W = 0, H = 0;
-  cart.forEach(x => { const k = lineInfo(x).p.pkg, d = [k.l, k.w, k.h].sort((a, b) => b - a);
+  cart.forEach(x => { const xp = lineInfo(x).p, xc = (xp.options || []).map((o, i) => o.choices[x.picks[i] || 0]).find(c => c && c.pkg);
+    const k = (xc && xc.pkg) || xp.pkg, d = [k.l, k.w, k.h].sort((a, b) => b - a);
     oz += k.oz * x.qty; L = Math.max(L, d[0]); W = Math.max(W, d[1]); H += d[2] * x.qty; });
   return { oz, l: L, w: W, h: Math.min(H, 60) };
 }
