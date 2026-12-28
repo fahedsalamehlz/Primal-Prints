@@ -142,11 +142,12 @@ const PRODUCTS = [
   {
     id: "safe-tile", cat: "safe",
     name: "Magnetic MOLLE Safe Panel — Tile Only",
-    blurb: "The 9 x 8 in rigid MOLLE tile on its own, ready for any of our clip-on holders. Magnetic back for bare steel doors, plus built-in screw holes for felt-lined doors.",
-    specs: ["9 x 8 in", "Magnetic back", "Screw holes"],
+    blurb: "The rigid MOLLE tile on its own, ready for any of our clip-on holders. Pick the standard 9 x 8 in tile (12 magnets) or the Heavy-Duty 11.75 x 8 in tile with 26 magnets and 8 screw holes, built to carry loaded mag holders like our 10-mag AR holder. Magnetic back for bare steel doors, plus built-in screw holes for felt-lined doors.",
+    specs: ["9 x 8 in or 11.75 x 8 in", "12 or 26 magnets", "Screw holes"],
     price: 29.99, ship: 7,
-    images: ["2384e0/8719472474_atcp"].map(img).concat(["photos/safe-door-setup-angle.jpg", "photos/safe-door-setup-front.jpg", "photos/safe-door-setup-main.jpg"], ["83b1d2/8767301739_p97f", "0b235d/8838040102_imby"].map(img)),
+    images: ["2384e0/8719472474_atcp"].map(img).concat(["photos/heavy-tile-front.jpg", "photos/heavy-tile-back.jpg", "photos/safe-door-setup-angle.jpg", "photos/safe-door-setup-front.jpg", "photos/safe-door-setup-main.jpg"], ["83b1d2/8767301739_p97f", "0b235d/8838040102_imby"].map(img)),
     options: [
+      { label: "Tile size", choices: [ { name: "Standard 9 x 8 in (12 magnets)" }, { name: "Heavy-Duty 11.75 x 8 in (26 magnets)", add: 10 } ] },
       { label: "Tile color", choices: [ { name: "Black" }, { name: "Gray" }, { name: "Tan", add: 5 } ] }
     ]
   },
@@ -627,7 +628,7 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "bundle-mancave":        { oz: 36, l: 12, w: 10, h: 4 },
     "bundle-desk":           { oz: 40, l: 12, w: 10, h: 5 },   // estimate: valet tray + coasters + coin rack
     "safe-starter":          { oz: 20, l: 10, w: 9,  h: 4 },   // estimate: tile + 2 holders
-    "safe-tile":             { oz: 12, l: 10, w: 9,  h: 3 },
+    "safe-tile":             { oz: 14, l: 13, w: 10, h: 3 },   // box fits the 11.75 in heavy tile too
     "safe-holders":          { oz: 8,  l: 8,  w: 5,  h: 3 },   // estimate: holders without the tile
     "ar-6pack":              { oz: 18, l: 10, w: 6,  h: 5 },   // estimate: ~12 oz part + clips, plus box
     "upper-mount":           { oz: 14, l: 8,  w: 6,  h: 3 },   // 4 magnets ~5.1 oz + PETG ~3.2 oz + screws, plus 5 oz packing
