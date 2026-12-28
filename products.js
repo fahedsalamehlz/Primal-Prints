@@ -127,21 +127,6 @@ const PRODUCTS = [
 
   /* ---------------- GUN SAFE ORGANIZER ---------------- */
   {
-    id: "safe-set", cat: "safe", featured: true,
-    name: "Gun Safe Door Organizer — Full Set",
-    blurb: "4 rigid MOLLE tiles plus 4 clip-on holders you pick: AR or pistol mag holders (1 or 2 mags included; upgrade to a 3-mag holder for +$5 or a pistol 4-mag holder for +$8), a flashlight holder, an ear pro holder or a battery caddy. Sticks on with strong magnets — no drilling, no sagging fabric. Felt-lined door? Use the built-in screw holes. Works on a safe door, fridge or tool box too.",
-    specs: ["4 tiles, 9 x 8 in each", "4 holders of your choice", "No drilling", "PETG"],
-    price: 89.99, ship: 7,
-    images: ["photos/safe-door-setup-main.jpg", "photos/safe-door-setup-front.jpg", "photos/safe-door-setup-angle.jpg"].concat(["0b235d/8838040102_imby", "aae725/8811225894_3jw8", "828307/8729163176_4bct", "cb6769/8768336891_kkxo"].map(img)),
-    options: [
-      { label: "Tile color", choices: [ { name: "Black" }, { name: "Gray" }, { name: "Tan", add: 10 } ] },
-      { label: "Holder 1", choices: SET_HOLDERS() },
-      { label: "Holder 2", choices: SET_HOLDERS() },
-      { label: "Holder 3", choices: SET_HOLDERS() },
-      { label: "Holder 4", choices: SET_HOLDERS() }
-    ]
-  },
-  {
     id: "safe-starter", cat: "safe", featured: true,
     name: "Gun Safe Door Organizer — Starter Kit",
     blurb: "The easy way to start: 1 rigid MOLLE tile plus 2 clip-on holders you pick: any AR or pistol mag holder that holds 1 or 2 mags, or an ear pro holder for your headphones. Sticks on with strong magnets, no drilling. Felt-lined door? Use the built-in screw holes. Add more tiles and holders anytime.",
@@ -641,7 +626,6 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "bundle-shield-set":     { oz: 26, l: 13, w: 12, h: 4 },
     "bundle-mancave":        { oz: 36, l: 12, w: 10, h: 4 },
     "bundle-desk":           { oz: 40, l: 12, w: 10, h: 5 },   // estimate: valet tray + coasters + coin rack
-    "safe-set":              { oz: 56, l: 12, w: 10, h: 4 },
     "safe-starter":          { oz: 20, l: 10, w: 9,  h: 4 },   // estimate: tile + 2 holders
     "safe-tile":             { oz: 12, l: 10, w: 9,  h: 3 },
     "safe-holders":          { oz: 8,  l: 8,  w: 5,  h: 3 },   // estimate: holders without the tile
@@ -689,7 +673,6 @@ SECONDS.forEach(s => PRODUCTS.push(Object.assign({
     "bundle-retirement": "4629215070",
     "bundle-shield-set": "4633186920",
     "bundle-mancave": "4633200520",
-    "safe-set": "4600524482",
     "safe-starter": "4646532239",
     "safe-tile": "4615283000",
     "safe-holders": "4615283000",
