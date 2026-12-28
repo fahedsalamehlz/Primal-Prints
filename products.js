@@ -178,7 +178,7 @@ const PRODUCTS = [
     name: "AR-15 6-Pack Mag Holder (2 Rows of 3)",
     blurb: "Six AR-15 mags in the footprint of our 3-mag holder: a front row of 3 and a back row of 3, with the back row raised so those mags are easy to grab. Spring-grip pockets fit PMAGs and GI aluminum mags. Clips onto our MOLLE safe door tile and comes with its 2 clips and lock pin. Black PETG. Tip: 6 loaded mags is about 7 lb, so we recommend screwing the tile to the door liner, not magnets alone.",
     specs: ["Holds 6 AR-15 mags", "2 rows of 3", "Clips + pin included", "8.6 x 2.4 x 3.4 in", "PETG"],
-    price: 32.99, ship: 7,
+    price: 39.99, ship: 7,
     images: ["photos/ar-6pack-1.jpg", "photos/ar-6pack-2.jpg", "photos/ar-6pack-3.jpg", "photos/ar-6pack-2row-mockup.jpg"]
   },
   {
@@ -244,11 +244,11 @@ const PRODUCTS = [
     name: "5.56 Ammo Can Organizer System",
     blurb: "Snap trays and vertical inserts that stack and mix inside a steel 50 cal M2A1 can — up to 732 rounds. Each round clicks into place, so a tipped tray doesn't spill.",
     specs: ["M2A1 50 cal can", "Up to 732 rds", "Ammo not included"],
-    price: 67.99, ship: 7,
+    price: 84.99, ship: 7,
     images: ["8a09bf/8756732253_gr1q", "15aa0a/8756732257_gz0n", "2b5330/8756732259_fyqj", "54198a/8644755854_419o"].map(img),
     options: [
       { label: "Configuration", choices: [
-        { name: "Full Can Kit — 732 rds", price: 67.99 },
+        { name: "Full Can Kit — 732 rds", price: 84.99 },
         { name: "4 Vert Plates — 572 rds", price: 50.99 },
         { name: "2 Vert Plates — 286 rds", price: 33.99 },
         { name: "1 Vert Plate — 143 rds", price: 22.99 },
@@ -263,7 +263,7 @@ const PRODUCTS = [
     name: ".223 / 5.56 Ammo Can Organizer — Full-Length Trays with T-Key",
     blurb: "Two full-length trays for one steel 50 cal M2A1 can, 285 rounds each and 570 in all, standing upright case-head down. A lock-down lid keeps every round seated even if the can tips, and the T-key lifts each tray straight out: drop it in, quarter turn, lift.",
     specs: ["M2A1 50 cal can", "570 rds", "T-key lift", "Lock-down lid", "ASA", "Ammo not included"],
-    price: 79.99, ship: 7,
+    price: 84.99, ship: 7,
     images: ["photos/223-set-tray-in-can.jpg", "photos/223-set-loaded.jpg", "photos/223-set-included.jpg", "photos/223-set-tray.jpg", "photos/223-set-tray-2.jpg", "photos/223-set-tray-bottom.jpg", "photos/223-set-lid-top.jpg", "photos/223-set-lid-inside.jpg"]
   },
   {
@@ -282,7 +282,7 @@ const PRODUCTS = [
     name: "9mm Ammo Can Organizer — Full Set with T-Key",
     blurb: "Everything for one steel 50 cal M2A1 can: 10 stacking trays, 2 top lids and a twist-lock T-key. Every 9mm round stands upright in its own pocket. Drop the key through the keyhole, quarter turn, and lift any layer straight out.",
     specs: ["M2A1 50 cal can", "1,190 rds", "T-key lift", "ASA", "Ammo not included"],
-    price: 99.99, ship: 7,
+    price: 84.99, ship: 7,
     images: ["photos/9mm-tkey-in-stack.jpg", "photos/9mm-tray-empty.jpg", "photos/9mm-stack-in-can.jpg", "photos/9mm-tray-in-can.jpg", "photos/9mm-tray-loaded.jpg", "photos/9mm-tkey.jpg", "photos/9mm-lid.jpg"]
   },
   {
@@ -380,7 +380,7 @@ const PRODUCTS = [
     images: ["halligan_5.jpg", "halligan_1.jpg", "halligan_6.jpg", "halligan_2.jpg", "halligan_3.jpg", "halligan_4.jpg"],
     options: [
       { label: "Size", choices: [ { name: "Small - 5 coins (9.4 x 5.2 in)", price: 29.99 }, { name: "Large - 10 coins (10.3 x 6.4 in)", price: 36.99 } ] },
-      { label: "Color", choices: [ { name: "Red" }, { name: "Gray" }, { name: "Wood Tone", adds: [5, 4] } ] },
+      { label: "Color", choices: [ { name: "Red" }, { name: "Gray" }, { name: "Wood Tone", adds: [4, 4] } ] },
       { label: "Nameplate", choices: [ { name: "FIRE" }, { name: "Custom text", add: 5, requiresNotes: true } ] }
     ],
     notes: true, notesOnlyIfNeeded: true, notesLabel: "Custom nameplate text", notesHint: "Up to 14 letters (e.g. ENGINE 7, LADDER 12, STATION 3)"
@@ -428,9 +428,9 @@ const PRODUCTS = [
     name: "Tactical Pistol Business Card Holder",
     blurb: "The pistol sits inverted on its stand and cards feed up through a slot in the frame. Add a name or badge number on the base.",
     specs: ["6 or 8 in", "Custom name"],
-    price: 20.99, ship: 7,
+    price: 25.00, ship: 7,
     images: ["ec6d8b/8650364252_q8u9", "8ef965/8549941773_to5f", "3c013f/8502069528_8agw", "83214e/8502069526_2f8j"].map(img),
-    options: [ { label: "Size", choices: [ { name: "Large (about 8 in)", price: 20.99 }, { name: "Small (about 6 in)", price: 11.99 } ] } ],
+    options: [ { label: "Size", choices: [ { name: "Large (about 8 in)", price: 25.00 }, { name: "Small (about 6 in)", price: 15.00 } ] } ],
     notes: true, notesHint: "Name or badge number (optional)"
   },
 
@@ -564,7 +564,7 @@ const PRODUCTS = [
     name: "Weekly Syringe & Vial Organizer",
     blurb: "A fridge organizer with Mon–Sun columns for 28 syringes plus 6 vial wells.",
     specs: ["Mon–Sun labels", "28 syringes + 6 vials", "PETG"],
-    price: 32.99, ship: 7,
+    price: 38.99, ship: 7,
     images: ["e0354d/8863572841_5wfi", "2375ae/8863572843_gdiw", "94cfc1/8863572845_nmxp"].map(img)
   },
   {
