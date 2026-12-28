@@ -159,7 +159,7 @@ const PRODUCTS = [
     name: "Magnetic MOLLE Safe Panel — Tile Only",
     blurb: "The 9 x 8 in rigid MOLLE tile on its own, ready for any of our clip-on holders. Magnetic back for bare steel doors, plus built-in screw holes for felt-lined doors.",
     specs: ["9 x 8 in", "Magnetic back", "Screw holes"],
-    price: 22.99, ship: 7,
+    price: 29.99, ship: 7,
     images: ["2384e0/8719472474_atcp"].map(img).concat(["photos/safe-door-setup-angle.jpg", "photos/safe-door-setup-front.jpg", "photos/safe-door-setup-main.jpg"], ["83b1d2/8767301739_p97f", "0b235d/8838040102_imby"].map(img)),
     options: [
       { label: "Tile color", choices: [ { name: "Black" }, { name: "Gray" }, { name: "Tan", add: 5 } ] }
