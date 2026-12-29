@@ -275,7 +275,7 @@ const PRODUCTS = [
     options: [
       { label: "Caliber", choices: [ { name: "5.56 / .223 (364 rds)" }, { name: ".308 Win (184 rds)" }, { name: ".270 Win (142 rds)", add: 5 } ] }
     ],
-    images: ["photos/30cal-556-snap-tray-in-can.jpg", "photos/30cal-556-vertical-loaded.jpg", "photos/30cal-556-snap-tray.jpg", "photos/30cal-556-vertical-tray.jpg"]
+    images: ["photos/30cal-556-snap-tray-in-can.jpg", "photos/30cal-556-full-can-top.jpg", "photos/30cal-556-full-can-side.jpg", "photos/30cal-556-vertical-loaded.jpg", "photos/30cal-556-snap-tray.jpg", "photos/30cal-556-vertical-tray.jpg"]
   },
   {
     id: "9mm-can-set", cat: "range", featured: true,
