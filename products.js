@@ -268,14 +268,14 @@ const PRODUCTS = [
   },
   {
     id: "30cal-556-set", cat: "range",
-    name: "30 Cal Ammo Can Organizer — 5.56, .308 or .270 — Vertical + Snap Trays with T-Key",
-    blurb: "Turns one steel 30 cal M19A1 can into a rifle ammo organizer. Pick your caliber: 5.56 / .223 (364 rounds), .308 Win (184 rounds) or .270 Win (142 rounds). Two vertical trays hold rounds standing upright, case-head down, and two lay-down snap trays on top click every round into its own cradle. The T-key lifts each vertical tray straight out: drop it in, quarter turn, lift.",
-    specs: ["M19A1 30 cal can", "5.56, .308 or .270", "T-key lift", "Snap trays", "ASA", "Ammo not included"],
-    price: 64.99, ship: 7,
+    name: "30 Cal Ammo Can Organizer — 5.56, 9mm, .308 or .270 — Vertical + Snap Trays with T-Key",
+    blurb: "Turns one steel 30 cal M19A1 can into a rifle ammo organizer. Pick your caliber: 5.56 / .223 (364 rounds), 9mm (650 rounds), .308 Win (184 rounds) or .270 Win (142 rounds). Two vertical trays hold rounds standing upright, case-head down, and two lay-down snap trays on top click every round into its own cradle. The 9mm set is 5 vertical trays (130 rounds each) stacked to the lid. The T-key lifts each vertical tray straight out: drop it in, quarter turn, lift.",
+    specs: ["M19A1 30 cal can", "5.56, 9mm, .308 or .270", "T-key lift", "Snap trays", "ASA", "Ammo not included"],
+    price: 59.99, ship: 7,
     options: [
-      { label: "Caliber", choices: [ { name: "5.56 / .223 (364 rds)" }, { name: ".308 Win (184 rds)" }, { name: ".270 Win (142 rds)", add: 5 } ] }
+      { label: "Caliber", choices: [ { name: "5.56 / .223 (364 rds)" }, { name: "9mm (650 rds)" }, { name: ".308 Win (184 rds)", add: 5 }, { name: ".270 Win (142 rds)", add: 10 } ] }
     ],
-    images: ["photos/30cal-556-snap-tray-in-can.jpg", "photos/30cal-556-full-can-top.jpg", "photos/30cal-556-full-can-side.jpg", "photos/30cal-556-vertical-loaded.jpg", "photos/30cal-556-snap-tray.jpg", "photos/30cal-556-vertical-tray.jpg"]
+    images: ["photos/30cal-556-snap-tray-in-can.jpg", "photos/30cal-556-full-can-top.jpg", "photos/30cal-556-full-can-side.jpg", "photos/30cal-556-vertical-loaded.jpg", "photos/30cal-556-snap-tray.jpg", "photos/30cal-556-vertical-tray.jpg", "photos/30cal-9mm-can-open.jpg", "photos/30cal-9mm-tray-top.jpg"]
   },
   {
     id: "9mm-can-set", cat: "range", featured: true,
