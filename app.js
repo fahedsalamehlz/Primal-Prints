@@ -339,9 +339,9 @@ function useCart5() { coupon = { code: CART5.code }; lsSet("pp_coupon", coupon);
 const COUPONS = [
   { h: "b1a84f796f327f1fcb3d902bfad3659669b296f09852001545dfb57f2e2c8d85", off: 40, min: 0 },  /* one-time $40 code, Dec 2026 — remove after it is used */
   { h: "ecddeb60a3fe2da02aca0f27182e3a540eca88f0ebb0c8b50872a5a0e04f3598", pct: 10, min: 0, ids: ["bundle-retirement"], fullPriceOnly: true },  /* 10% off the Police Retirement Gift Bundle only, website only */
-  { h: "22b0493861832fff303c27eb48a8c1436174fb13675ced0361a01ae698154379", pct: 10, min: 0, fullPriceOnly: true },  /* WELCOME10: 10% off full-price items, from the Omnisend signup popup */
+  { h: "22b0493861832fff303c27eb48a8c1436174fb13675ced0361a01ae698154379", pct: 10, min: 0, fullPriceOnly: true, noBundles: true },  /* WELCOME10: 10% off full-price items, from the Omnisend signup popup */
   { h: "2bc7d4744f090be480812b8acee55c3e6766a95770d6f221b4b360dba7e04082", pct: 10, min: 0, ids: ["ar-6pack"], idsLabel: "the AR-15 6-Pack Mag Holder", fullPriceOnly: true },  /* SIXPACK10: 10% off the AR-15 6-Pack Mag Holder only, Dec 2026 ad */
-  { h: "c076a3b7d4e6822a1fd90a6ca166fbe358dfdaa37a7f38fdaad6e416ae897976", pct: 10, min: 0, fullPriceOnly: true, exp: Date.parse("2027-02-28T23:59:59-07:00") }  /* TEXT10: 10% off full-price items, giveaway text subscribers, ends Feb 28, 2027 */
+  { h: "c076a3b7d4e6822a1fd90a6ca166fbe358dfdaa37a7f38fdaad6e416ae897976", pct: 10, min: 0, fullPriceOnly: true, noBundles: true, exp: Date.parse("2027-02-28T23:59:59-07:00") }  /* TEXT10: 10% off full-price items, giveaway text subscribers, ends Feb 28, 2027 */
 ];
 let coupon = null;
 try { coupon = JSON.parse(localStorage.getItem("pp_coupon") || "null"); } catch (e) {}
@@ -382,7 +382,7 @@ async function applyCoupon() {
 function removeCoupon() { coupon = null; try { localStorage.removeItem("pp_coupon"); } catch (e) {} renderCart(); }
 function couponInfo() {
   if (!coupon) return null;
-  if (coupon.code === CART5.code) return cart5Offer() ? { pct: CART5.pct, min: 0, fullPriceOnly: true } : null;
+  if (coupon.code === CART5.code) return cart5Offer() ? { pct: CART5.pct, min: 0, fullPriceOnly: true, noBundles: true } : null;
   const c = coupon.server ? coupon.rules : (COUPONS.find(c => c.h === coupon.h) || null);
   const exp = c && c.exp ? (typeof c.exp === "number" ? c.exp : Date.parse(c.exp)) : 0;
   return c && exp && Date.now() > exp ? null : c;
@@ -426,7 +426,7 @@ function totals() {
   sub = Math.round(sub * 100) / 100;
   const c = couponInfo();
   let disc = 0;
-  if (c && c.pct) cart.forEach(l => { const { p, unit } = lineInfo(l); if (!(c.fullPriceOnly && onSale(p)) && !(c.ids && !c.ids.includes(l.id))) disc += unit * (c.oneUnit ? Math.min(1, l.qty) : l.qty) * c.pct / 100; });
+  if (c && c.pct) cart.forEach(l => { const { p, unit } = lineInfo(l); if (!(c.fullPriceOnly && onSale(p)) && !(c.noBundles && p.cat === "bundles") && !(c.ids && !c.ids.includes(l.id))) disc += unit * (c.oneUnit ? Math.min(1, l.qty) : l.qty) * c.pct / 100; });
   else if (c && sub >= c.min) disc = Math.min(c.off, sub);
   disc = Math.round(disc * 100) / 100;
   return { sub, ship, disc, total: Math.round((sub - disc + ship) * 100) / 100 };
@@ -494,7 +494,7 @@ function renderCart() {
     if (c) {
       $("#c-disc-label").innerHTML = "Coupon " + esc(coupon.code) + ' <button type="button" data-rm-coupon style="background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:12px;padding:0 4px">remove</button>';
       $("#c-disc").textContent = t.disc ? "−" + money(t.disc) : "—";
-      msg.textContent = t.disc ? "" : (c.pct ? "Code " + coupon.code + (c.ids ? " only applies to " + (c.idsLabel || "the Police Retirement Gift Bundle") + " (full price)." : " only applies to items that aren't already on sale.") : "Code " + coupon.code + " needs a subtotal of " + money(c.min) + " or more.");
+      msg.textContent = t.disc ? "" : (c.pct ? "Code " + coupon.code + (c.ids ? " only applies to " + (c.idsLabel || "the Police Retirement Gift Bundle") + " (full price)." : " only applies to full-price items (not sale items or bundles).") : "Code " + coupon.code + " needs a subtotal of " + money(c.min) + " or more.");
     } else if (msg.textContent.startsWith("Code ")) msg.textContent = "";
   }
 }
