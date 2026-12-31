@@ -426,8 +426,11 @@ function totals() {
   sub = Math.round(sub * 100) / 100;
   const c = couponInfo();
   let disc = 0;
-  if (c && c.pct) cart.forEach(l => { const { p, unit } = lineInfo(l); if (!(c.fullPriceOnly && onSale(p)) && !(c.noBundles && p.cat === "bundles") && !(c.ids && !c.ids.includes(l.id))) disc += unit * (c.oneUnit ? Math.min(1, l.qty) : l.qty) * c.pct / 100; });
-  else if (c && sub >= c.min) disc = Math.min(c.off, sub);
+  /* NO STACKING: every code (percent or dollar, local or server) skips sale-priced items and OH SHOOT Bin items.
+     Only one code can be on an order at a time. Bundles are skipped unless the code is made for that bundle. */
+  const okLine = (l, p) => !onSale(p) && !p.second && !(c.noBundles && p.cat === "bundles") && !(c.ids && !c.ids.includes(l.id));
+  if (c && c.pct) cart.forEach(l => { const { p, unit } = lineInfo(l); if (okLine(l, p)) disc += unit * (c.oneUnit ? Math.min(1, l.qty) : l.qty) * c.pct / 100; });
+  else if (c) { let elig = 0; cart.forEach(l => { const { p, unit } = lineInfo(l); if (okLine(l, p)) elig += unit * l.qty; }); if (elig > 0 && elig >= (c.min || 0)) disc = Math.min(c.off, elig); }
   disc = Math.round(disc * 100) / 100;
   return { sub, ship, disc, total: Math.round((sub - disc + ship) * 100) / 100 };
 }
@@ -494,7 +497,7 @@ function renderCart() {
     if (c) {
       $("#c-disc-label").innerHTML = "Coupon " + esc(coupon.code) + ' <button type="button" data-rm-coupon style="background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:12px;padding:0 4px">remove</button>';
       $("#c-disc").textContent = t.disc ? "−" + money(t.disc) : "—";
-      msg.textContent = t.disc ? "" : (c.pct ? "Code " + coupon.code + (c.ids ? " only applies to " + (c.idsLabel || "the Police Retirement Gift Bundle") + " (full price)." : " only applies to full-price items (not sale items or bundles).") : "Code " + coupon.code + " needs a subtotal of " + money(c.min) + " or more.");
+      msg.textContent = t.disc ? "" : (c.ids ? "Code " + coupon.code + " only applies to " + (c.idsLabel || "the Police Retirement Gift Bundle") + " (full price)." : (c.pct || !c.min) ? "Code " + coupon.code + " only applies to full-price items (not sale items, OH SHOOT Bin items" + (c.noBundles ? " or bundles" : "") + ")." : "Code " + coupon.code + " needs " + money(c.min) + " or more in full-price items.");
     } else if (msg.textContent.startsWith("Code ")) msg.textContent = "";
   }
 }
