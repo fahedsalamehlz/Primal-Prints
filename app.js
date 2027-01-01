@@ -337,7 +337,7 @@ function showCart5Banner(o) {
 function useCart5() { coupon = { code: CART5.code }; lsSet("pp_coupon", coupon); renderCart(); }
 
 const COUPONS = [
-  { h: "390e240b126ce5787b5b0e472e003c01ccf98ae0d192282539fcc68b0521c0cc", pct: 15, min: 0, fullPriceOnly: true, noBundles: true, exp: "2027-01-02T00:00:00-07:00" },  /* NYE15: 15% off full-price items (not bundles), New Year's Eve post, ends Jan 1, 2027 11:59 PM Arizona */
+  { h: "390e240b126ce5787b5b0e472e003c01ccf98ae0d192282539fcc68b0521c0cc", pct: 15, min: 0, fullPriceOnly: true, noBundles: true, exp: "2027-01-16T00:00:00-07:00" },  /* NYE15: 15% off full-price items (not bundles), New Year promo, extended: ends Jan 15, 2027 11:59 PM Arizona */
   { h: "b1a84f796f327f1fcb3d902bfad3659669b296f09852001545dfb57f2e2c8d85", off: 40, min: 0 },  /* one-time $40 code, Dec 2026 — remove after it is used */
   { h: "ecddeb60a3fe2da02aca0f27182e3a540eca88f0ebb0c8b50872a5a0e04f3598", pct: 10, min: 0, ids: ["bundle-retirement"], fullPriceOnly: true },  /* 10% off the Police Retirement Gift Bundle only, website only */
   { h: "22b0493861832fff303c27eb48a8c1436174fb13675ced0361a01ae698154379", pct: 10, min: 0, fullPriceOnly: true, noBundles: true },  /* WELCOME10: 10% off full-price items, from the Omnisend signup popup */
